@@ -217,3 +217,16 @@ the teaching version.
 and native viewpoint-only motion. This timing is specific to the course recipe.
 
 **Owner.** [biochem.py](../examples/groel_rotation/biochem.py).
+
+### Molecular animation builders
+
+**Decision.** Give each showcase animation a builder under `builders/`.
+Keep shared coordinate handling, camera geometry, rendering and delivery in `protein_animator/`.
+
+**Why.** Each example needs its own scientific selections, colors and motion. They share the
+same coordinate, framing and playback checks.
+
+**Consequence.** Builders can run individually through the showcase command. The independent
+encoder in `tools/` exposes its frame checks and encoding through the command line.
+
+**Owner.** [Builder guide](USAGE.md) and [showcase command](../examples/showcase/render.py).

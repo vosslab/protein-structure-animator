@@ -8,10 +8,9 @@ import subprocess
 
 import numpy
 
-from examples.groel_rotation.render_oxillustrate import (
-	fixed_framing, input_coordinates, restore_canvas, rotated, sha256,
-)
-from tools.encode_loop import check_frames
+from protein_animator.groel import input_coordinates
+from protein_animator.native import fixed_framing, restore_canvas, rotated, sha256
+import protein_animator.delivery as delivery
 
 
 def main() -> None:
@@ -60,7 +59,7 @@ def main() -> None:
 			'--output', str(frame_path), '--metadata', str(bounds_path)], check=True)
 		restore_canvas(frame_path, bounds_path, alpha=False)
 		print(f'Rendered {index + 1}/{frame_count}', flush=True)
-	width, height = check_frames(frames, expected_count=frame_count)
+	width, height = delivery.check_frames(frames, frame_count)
 	subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
 		'-framerate', '25', '-i', str(frames / 'frame_%03d.png'),
 		'-c:v', 'libwebp_anim', '-lossless', '0', '-quality', '82', '-loop', '0',

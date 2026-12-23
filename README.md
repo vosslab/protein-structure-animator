@@ -5,6 +5,12 @@ Reproducible native-tool workflows for protein illustrations and teaching animat
 Use the sibling goodsell-oxillustrate-rs native Rust renderer for canonical Goodsell figures and
 animations, and Mol* for smooth molecular surfaces and interactive views.
 
+## Twelve classroom animations
+
+[Browse the collection and build instructions](examples/showcase/README.md). Explore assembly,
+binding pockets, DNA and RNA, and single chains. The local gallery includes a shared pause
+control and an enlarged view. Each [builder](builders/) uses the [shared library](docs/USAGE.md).
+
 <!-- screenshots:begin (managed by screenshot-docs) -->
 ## Animation gallery
 
@@ -131,6 +137,7 @@ evidence are recorded separately in the
 ## Choose an example
 
 - [ATP synthase motor](examples/atp_synthase_motor/README.md): stage rotor motion against a stationary cutaway housing with a fixed camera and schematic membrane.
+- [Quaternary structure](examples/quaternary/README.md) pairs deoxyhemoglobin with a collagen-like triple helix for a chain-counting exercise.
 - [GroEL rotation](examples/groel_rotation/README.md): render the complete biological assembly and inspect its structural selections and rotation.
 - [Hexokinase closure](examples/hexokinase_closure/README.md): prepare matched experimental structures with ChimeraX, then render the explicitly interpolated teaching illustration.
 - [3N0G appearance comparison](examples/appearance_3n0g/README.md): render the canonical Rust still alongside the historical Fortran and Mol* comparison.

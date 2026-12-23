@@ -35,3 +35,11 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 
 - The current hexokinase protein is too transparent to see movement; make it more opaque so
   closure is clearer.
+
+- I want more animations inspired by the BIOL 301 and biochemistry decks in
+  `~/djot-slide-builder/`.
+- I want a dozen or more animations to show off the repository. Give each animation its own
+  builder and put shared functions in a dedicated import package.
+- I handle Git and staging myself.
+- Keep the library and builders in separate folders. The exam-formatting-tools repository is
+  a useful example.

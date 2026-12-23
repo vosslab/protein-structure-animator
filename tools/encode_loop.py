@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Encode a 125-frame, five-second teaching loop into MP4, WebP, and GIF."""
+"""Encode a teaching loop into MP4, WebP, and GIF."""
 
 import pathlib
 import argparse
@@ -29,14 +29,26 @@ def check_frames(directory: pathlib.Path, expected_count: int = 125) -> tuple[in
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__)
 	parser.add_argument('frames', type=pathlib.Path)
+	parser.add_argument('--check-only', action='store_true', help='Print validated width and height')
+	parser.add_argument("--count", type=int, default=125)
+	parser.add_argument("--fps", type=int, default=25)
 	args = parser.parse_args()
-	width, height = check_frames(args.frames)
-	out = args.frames.parent
-	command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-framerate', '25',
-		'-i', str(args.frames / 'frame_%03d.png')]
+	if args.count < 1 or args.fps < 1:
+		parser.error("Frame count and frame rate must be positive")
+	if args.check_only:
+		print(*check_frames(args.frames, args.count))
+		return
+	encode(args.frames, args.count, args.fps)
+
+
+def encode(frames: pathlib.Path, count: int, fps: int) -> None:
+	width, height = check_frames(frames, count)
+	out = frames.parent
+	command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-framerate', str(fps),
+		'-i', str(frames / 'frame_%03d.png')]
 	# Opaque delivery formats need a matte before alpha is discarded.
 	opaque_command = command + ['-f', 'lavfi', '-i',
-		f'color=c=white:s={width}x{height}:r=25']
+		f'color=c=white:s={width}x{height}:r={fps}']
 	composite = '[1:v][0:v]overlay=shortest=1:format=auto'
 	# ASVS 1.2.5: pass paths as argv, without an interpolated shell command.
 	subprocess.run(opaque_command + ['-filter_complex', composite,
@@ -48,7 +60,7 @@ def main() -> None:
 		composite + ',split[a][b];[a]palettegen=stats_mode=full[p];'
 		'[b][p]paletteuse=dither=sierra2_4a',
 		'-loop', '0', str(out / 'animation.gif')], check=True)
-	with PIL.Image.open(args.frames / 'frame_000.png') as image:
+	with PIL.Image.open(frames / 'frame_000.png') as image:
 		image.save(out / 'poster.webp', lossless=True)
 
 

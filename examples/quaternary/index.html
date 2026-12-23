@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Quaternary structure &middot; Follow one chain</title>
+<style>
+body{background:#f6f5ef;color:#163849;font:18px/1.45 system-ui;margin:4vh auto;width:min(92%,1000px)}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:1em}
+h1{font: bold clamp(26px,4vw,44px) Georgia;margin:0}h2{font-size:21px;margin:0}
+figure{background:white;border-radius:18px;flex:1.35;margin:12px 0;text-align:center;padding:20px 8px}
+figure+figure{flex:1}video{width:100%;height:min(50vh,480px);object-fit:contain}
+button{background:#163849;color:white;font:inherit;padding:8px 20px;border:0;border-radius:24px;cursor:pointer}
+p{margin:.5em 0}small{color:#426270} @media(max-width:660px){section{display:block}video{height:38vh}}
+</style>
+<header><h1>Follow one chain</h1><button>Pause</button></header>
+<p>How many chains make up each structure? Trace one color as it disappears behind the others.</p>
+<section>
+<figure><video autoplay muted loop playsinline src="2HHB/animation.mp4" aria-label="Four globin chains with burgundy hemes"></video><figcaption><h2>Deoxyhemoglobin</h2>Two blue &alpha; chains &middot; Two gold &beta; chains<br><small>Burgundy marks heme &middot; PDB 2HHB</small></figcaption></figure>
+<figure><video autoplay muted loop playsinline src="1BKV/animation.mp4" aria-label="Three differently colored chains in a triple helix"></video><figcaption><h2>Collagen-like peptide</h2>Three chains wind around one axis<br><small>Short model peptide &middot; PDB 1BKV</small></figcaption></figure>
+</section>
+<small>Each structure turns as a unit. The chains stay fixed relative to each other. Sizes are scaled independently.</small>
+<script>
+const button=document.querySelector("button")
+button.onclick=()=>{
+ const pause=button.textContent==="Pause"
+ for(const video of document.querySelectorAll("video")){
+  if(pause) video.pause()
+  else video.play()
+ }
+ button.textContent=pause?"Resume":"Pause"
+}
+</script></html>

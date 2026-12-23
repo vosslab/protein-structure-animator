@@ -2,6 +2,13 @@
 
 ## 2026-12-23
 
+### Additions and New Features
+
+- Add twelve course animations, a filterable gallery and a pausable chain comparison.
+  Separate directly runnable builders from the shared protein_animator package.
+  Share GroEL framing and validation and restore the standalone encoder import boundary.
+  Let the loop encoder accept frame count and playback rate while preserving its defaults.
+
 ### Fixes and Maintenance
 
 - Complete the switch to type-aware Oxlint with `oxlint-tsgolint` and one TypeScript compiler.
