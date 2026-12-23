@@ -19,7 +19,7 @@ Open `output/showcase/index.html` in a browser. The [quaternary pair](../quatern
 also has its own comparison at `output/quaternary/index.html`. Keep both output directories
 together. Each PDB directory contains a transparent WebP, poster, white MP4 and GIF, PNGs,
 native settings, bounds and a render record. For one animation, run a
-[standalone builder](../../docs/USAGE.md) or append the builder names to the command.
+[standalone builder](../../docs/USAGE.md).
 
 ## Teaching questions and selections
 

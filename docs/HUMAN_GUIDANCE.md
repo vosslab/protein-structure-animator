@@ -43,3 +43,6 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - I handle Git and staging myself.
 - Keep the library and builders in separate folders. The exam-formatting-tools repository is
   a useful example.
+- Keep the design simple. Add options, abstractions and permanent tests only for demonstrated
+  needs. Keep one-time verification separate and use the permanent test checklist in
+  [PYTEST_STYLE.md](PYTEST_STYLE.md).

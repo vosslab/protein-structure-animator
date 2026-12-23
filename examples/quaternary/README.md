@@ -30,8 +30,11 @@ binary path for your checkout. From the repository root run
 mkdir -p output/inputs
 curl -fL https://files.rcsb.org/download/1BKV.cif -o output/inputs/1BKV.cif
 curl -fL https://files.rcsb.org/download/2HHB.cif -o output/inputs/2HHB.cif
-source source_me.sh && python3 -m examples.showcase.render hemoglobin collagen \
+source source_me.sh && python3 builders/build_hemoglobin.py \
   --illustrate ../RUST/goodsell-oxillustrate-rs/target/release/illustrate
+source source_me.sh && python3 builders/build_collagen.py \
+  --illustrate ../RUST/goodsell-oxillustrate-rs/target/release/illustrate
+cp examples/quaternary/index.html output/quaternary/
 ```
 
 Open `output/quaternary/index.html`. Each PDB directory holds native scenes, crop metadata,

@@ -226,7 +226,7 @@ Keep shared coordinate handling, camera geometry, rendering and delivery in `pro
 **Why.** Each example needs its own scientific selections, colors and motion. They share the
 same coordinate, framing and playback checks.
 
-**Consequence.** Builders can run individually through the showcase command. The independent
+**Consequence.** Builders run directly or together through the showcase command. The independent
 encoder in `tools/` exposes its frame checks and encoding through the command line.
 
 **Owner.** [Builder guide](USAGE.md) and [showcase command](../examples/showcase/render.py).
