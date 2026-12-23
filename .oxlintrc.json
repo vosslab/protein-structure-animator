@@ -3,5 +3,14 @@
 	"extends": ["./oxlint.base.json"],
 	"options": {
 		"typeAware": true
-	}
+	},
+	"overrides": [
+		{
+			"files": ["examples/render_molstar.mjs"],
+			"globals": { "window": "readonly", "molstar": "readonly" },
+			"rules": {
+				"no-console": ["warn", { "allow": ["log", "error"] }]
+			}
+		}
+	]
 }

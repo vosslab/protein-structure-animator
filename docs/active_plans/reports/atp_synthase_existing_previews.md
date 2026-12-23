@@ -54,7 +54,7 @@ source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py --
 node examples/render_molstar.mjs hexokinase_closure --alpha
 ```
 
-Completed pre-render checks: Node syntax, Prettier, ESLint, Python pyflakes, existing fixed-rotation
+Completed pre-render checks: Node syntax, Prettier, Python pyflakes, existing fixed-rotation
 geometry test and an exact-RGBA reconstruction check with transparent, partial-alpha and opaque
 pixels at a nonzero crop origin. No whole-suite result is implied.
 
@@ -97,7 +97,7 @@ because saturation is not an atom-presence test. The scientific ligand record re
 GroEL's corresponding `source_contact_sheet.webp` shows all five sampled orientations over light
 and dark backgrounds. These are still-image observations, not live playback evidence.
 
-Final focused checks passed: Node syntax, Prettier, ESLint, pyflakes and two Python checks (existing
+Final focused checks passed: Node syntax, Prettier, pyflakes and two Python checks (existing
 rotation geometry plus temporary exact-RGBA canvas reconstruction). Temporary checks and probe
 source copies were removed after recording their observations. No full suite was run here.
 

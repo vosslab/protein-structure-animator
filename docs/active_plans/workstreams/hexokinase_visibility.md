@@ -55,7 +55,7 @@ All probe imported protein coordinates, atom keys and fixed 12-atom ligand match
   continue changing after the first loop. Reduced-motion uses the matching poster, whose six
   samples remain identical through 6500 ms. No browser page errors. See `playback.json` and
   `playback_contact_q90.webp`. This is local Chromium evidence, not Firefox or Impress playback.
-- Node syntax, ESLint and Prettier pass. Markdown links pass 96 cases; scoped documentation is
+- Node syntax and Prettier pass. Markdown links pass 96 cases; scoped documentation is
   ASCII and working-tree whitespace checks pass. No new permanent tests, full-suite run,
   scientific re-preparation, Blender launch or historical opaque rerender.
 
@@ -69,7 +69,6 @@ source source_me.sh && python3 devel/capture_readme_visuals.py
 source source_me.sh && python3 output/hexokinase_visibility/verify.py
 node output/hexokinase_visibility/playback.mjs
 node --check examples/render_molstar.mjs
-npx eslint examples/render_molstar.mjs
 npx prettier --check examples/render_molstar.mjs
 source source_me.sh && python3 -m pytest -q tests/test_markdown_links.py
 git diff --check

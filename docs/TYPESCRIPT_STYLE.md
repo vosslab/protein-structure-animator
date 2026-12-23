@@ -252,7 +252,7 @@ Use inline setup first. For fixture cases, see `PYTEST_AUTHORING_GUIDE.md`.
 ## Formatters and linters
 
 * Use Prettier for formatting. Let Prettier own whitespace, semicolons, and line breaks.
-* Use TypeScript 7 for type checking and typed Oxlint for code-quality diagnostics. This removes the TypeScript 6 compiler API dependency that held back the former ESLint stack.
+* Use TypeScript 7 for type checking and typed Oxlint for code-quality diagnostics.
 * Keep rules focused on correctness: unsafe `any`, unused values, unhandled promises, accidental coercion, mutable values, loose equality, and non-Error throws. Prettier owns cosmetic choices.
 * `oxlint.base.json` is propagated by the template. `.oxlintrc.json` is seeded once, extends that base, and remains consumer-owned, so a repository can add globals or narrow a rule without changing the shared default.
 * Browser contexts belong in the local Oxlint configuration. Generated output, `OTHER_REPOS`, scratch areas, and private build directories are excluded by the tool configuration that collects them.

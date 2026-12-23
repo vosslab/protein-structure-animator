@@ -9,7 +9,7 @@ evidence exists and has been reviewed.
 | scientific_verification | Structure preparation, scientific selections, coordinate fidelity; native replay | Complete | [Structural verification](../reports/structural_verification.md) confirms the fresh preparation replay, all 3,651 hexokinase protein identities, glucose registration, and imported identity/coordinate fidelity for hexokinase and all GroEL atoms. |
 | renderer_delivery | Final renders, visual review, browser playback, fresh-process replay and preview WebPs | Complete | [Render delivery verification](../reports/render_delivery_verification.md) records all final renders, media decoding, actual Chromium/Firefox playback and native scene restoration. |
 | impress_playback | Actual Impress slideshow playback | Complete within documented format limits | [Impress verification](../reports/impress_verification.md) records visible motion in GIF and MP4 for both examples; animated WebP embedded as an ODP image stays blank on this installation. |
-| typescript_runtime | Verify current dependency minimums, latest compiler and supported lint runtime | Verified with a separate repository gate limitation | [Dependency verification](../reports/dependency_verification.md) records clean install, TS7 compiler, TS6-backed ESLint integration and lint/format gates. Full shell gate stops at TS18003 because configured TypeScript source globs are empty; 10 moderate minimatch audit advisories remain. |
+| typescript_runtime | Check current dependencies and lint tooling | Verified | [Dependency verification](../reports/dependency_verification.md) records clean installation, TypeScript, typed Oxlint, Prettier and npm audit results. |
 | screenshot_dimensions_fix | Correct Mol* PNG output dimensions through the native viewport API | Complete | The correction report records 3N0G output; the final render report measures every animation frame and delivery at 640 x 640. |
 | closeout_cleanup | Remove only task-created disposable experiments after final evidence review | Complete | Removed the unused temporary npm copy at `LOCAL_ONLY/render/`. Kept ignored `LOCAL_ONLY/illustrate/`, generated evidence, native sessions, referenced logs, and `output/experiments/reference.jpg`. Final Markdown, README paragraph and guidance-format checks: 60 passed; `git diff --check` passed. |
 | fresh_specification_review | Review plan and documentation against acceptance criteria | PASS | [Specification review](../reports/specification_review.md) accepts M1-M4 within recorded limits. Quality and integration reviews also passed. |
@@ -28,8 +28,7 @@ evidence exists and has been reviewed.
   observations, not pins.
 - **D5:** Retain native atom keys, fixed-glucose keys and coordinates, and GroEL atom keys alongside
   imported coordinates so identity and ligand registration can be compared after import.
-- **D6:** Provide latest TypeScript as `@typescript/native` and a TypeScript 6 compatibility alias
-  as `typescript` for the current `typescript-eslint` compiler API. Verify each runtime independently.
+- **D6:** Use TypeScript for compilation and Oxlint with `oxlint-tsgolint` for typed checks.
 - **D7:** Set Mol* screenshot dimensions through its native viewport values setter; the former
   assignment produced 638 x 638 PNGs despite the intended 640 x 640 canvas. The corrected setter was
   reviewed, then all examples were rerendered and re-encoded with measured final dimensions.

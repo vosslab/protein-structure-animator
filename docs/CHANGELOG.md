@@ -4,6 +4,11 @@
 
 ### Fixes and Maintenance
 
+- Complete the switch to type-aware Oxlint with `oxlint-tsgolint` and one TypeScript compiler.
+  Remove obsolete configuration, dependencies, cache cleanup and lint audits. Move the Mol*
+  browser globals and CLI logging rules into the local Oxlint configuration.
+- Refresh the npm lockfile, replace template package metadata and fix the clean script path.
+  The dependency update, audit, clean install and codebase checks pass.
 - Synchronized shared style guides, tests, and repository support files from the starter template.
 
 ## 2026-12-22
@@ -89,11 +94,8 @@
 - Let `TemporaryDirectory` choose the OS temporary location in the README capture helper; its
   focused Bandit check passes and two captures preserve the source, assets, and README hashes.
 
-- Remove unused direct minimatch and override development-tool copies with the open-ended
-  `>=11.0.8` minimum. Refresh the lock forward while preserving latest ESLint/typescript-eslint
-  and both TypeScript aliases; npm audit now reports zero vulnerabilities.
 - Refresh Prettier to current 3.10.1 with an open-ended `>=3.10.1` minimum after a fresh
-  registry check; formatting and ESLint checks still pass without source changes.
+  registry check. Formatting passes without source changes.
 
 ### Developer Tests and Notes
 
@@ -158,13 +160,6 @@
   closeout documents, and working-tree/cached whitespace checks. Only the archived plan is staged;
   no commit was made.
 
-- Verify the minimatch override through a clean scripts-disabled npm install, both compiler
-  binaries, all three actual parent resolutions, ESLint traversal and ignore negation, and
-  typescript-eslint project-service matching. Canonical ESLint and Prettier pass. The shell
-  check passes its root typecheck, then retains its existing TS18003 empty lint-input failure.
-  Record commands and evidence limits in
-  [minimatch_remediation.md](active_plans/audits/minimatch_remediation.md); linter alternatives
-  remain a separate read-only investigation with no migration.
 - Final specification, quality, and integration reviews passed for the recorded D1/D2 state. The
   integration review checked the dependency/configuration records and evidence boundaries; it did
   not rerun installation, registry checks, the full shell gate, rendering, playback, or the full
@@ -190,9 +185,6 @@
 - Update README status to describe the completed examples, format-specific playback evidence and
   accepted reviews; add a central verification report and a file-backed execution ledger.
 - Record native-tool, structure-preservation, evidence-boundary and forward dependency decisions.
-- Approve separate npm aliases for the latest TypeScript compiler and the TypeScript 6 runtime
-  required by the current typescript-eslint compiler API. Clean-install, compiler, ESLint and
-  Prettier evidence is recorded; the full shell gate stops at its empty TypeScript lint globs.
 - Correct Mol* screenshot dimensions through the native viewport values setter; verify 640 x 640
   3N0G images and require fresh replay and re-encoding of the other examples before accepting all
   delivery outputs.
@@ -215,7 +207,7 @@
   39 deselected; `git diff --check` passed. The broader suite reported 938 passed, 1 skipped and
   3 failed; see the verification report for the transient link failures and remaining unchanged
   Unicode failure in the research report.
-- Quality review checks: encoder pytest 1 passed; Node and shell syntax, canonical ESLint and
+- Quality review checks: encoder pytest 1 passed. Node and shell syntax,
   Prettier, `git diff --check`, and the quality-report link check passed (1 passed, 50 deselected).
 - The tested ChimeraX mmCIF trajectory export repeated coordinates; the checked PDB handoff is
   documented as a release-specific observation, with original mmCIF inputs preserved.

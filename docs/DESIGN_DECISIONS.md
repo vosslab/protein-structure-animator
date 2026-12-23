@@ -159,34 +159,19 @@ verification run.
 
 **Owner.** [TOOLS.md](TOOLS.md) and dependency requirements.
 
-### Separate TypeScript runtime consumers
+### Use type-aware Oxlint
 
-**Decision.** Keep the latest TypeScript compiler available through `@typescript/native` and give
-`typescript-eslint` a separate TypeScript 6 compatibility alias through `typescript`.
+**Decision.** Use one TypeScript compiler and run Oxlint with `oxlint-tsgolint` for type-aware
+checks. Keep the Mol* browser globals and CLI progress and error logging scoped to
+`examples/render_molstar.mjs` in the local Oxlint configuration.
 
-**Why.** The latest compiler requirement is explicit, while the current `typescript-eslint` release
-rejects TypeScript 7 when loading its compiler API.
+**Why.** Installing TypeScript twice under different names can leave competing links for `tsc`.
+Oxlint uses its own backend for type-aware checks.
 
-**Consequence.** Keep both dependency floors open-ended and verify the latest compiler and the
-TypeScript 6-backed lint integration independently. Do not claim full TypeScript 7 compatibility
-for tools that consume the compatibility alias.
+**Consequence.** Keep a single compiler dependency. The current dependency tree has no
+minimatch consumers, so it requires no override.
 
-**Owner.** `package.json`, `package-lock.json` and
-[dependency verification](active_plans/reports/dependency_verification.md).
-
-### Override vulnerable development matching
-
-**Decision.** Remove unused direct minimatch and require `minimatch >=11.0.8` through a root npm
-override while retaining current ESLint, typescript-eslint and both TypeScript aliases.
-
-**Why.** Current parent ranges still select vulnerable v10; npm's forced remediation proposes
-downgrades. Their actual matching APIs pass focused v11 consumer checks and a clean installation.
-
-**Consequence.** This crosses parent major-version ranges. Reassess when current parents accept
-patched minimatch directly, and repeat consumer checks if an open-ended refresh changes its major.
-
-**Owner.** `package.json`, `package-lock.json` and
-[minimatch_remediation.md](active_plans/audits/minimatch_remediation.md).
+**Owner.** `package.json`, `package-lock.json` and `.oxlintrc.json`.
 
 ### Set screenshot dimensions through Mol* state
 

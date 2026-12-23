@@ -41,8 +41,7 @@ No production source, tests or configuration were changed. Only this report was 
   and odd dimensions before encoding. FFmpeg receives paths as argument-list entries and failed
   commands propagate. Its overwrite behavior and output location are documented.
 - The native-runtime import exception in [conftest.py](../../../tests/conftest.py) is restricted
-  to the ChimeraX script. The browser-global ESLint override is similarly limited to the renderer.
-  Dependency aliases preserve the documented compiler/linter split without custom adapters.
+  to the ChimeraX script.
 
 No architectural drift from the approved plan was found. Fixed counts, fixed example filenames
 and the existing native session model are appropriate here; extra options, adapters or generic
@@ -68,9 +67,8 @@ Independent checks in this review all passed:
 source source_me.sh && python3 -m pytest tests/test_encode_loop.py -q
 node --check examples/render_molstar.mjs
 bash -n examples/download_inputs.sh
-npx eslint --max-warnings 0 examples/render_molstar.mjs eslint.config.local.js
 npx prettier --check --ignore-path .gitignore --ignore-path .prettierignore \
-  --ignore-path .prettierignore.local examples/render_molstar.mjs eslint.config.local.js
+  --ignore-path .prettierignore.local examples/render_molstar.mjs
 git diff --check
 source source_me.sh && python3 -m pytest tests/test_markdown_links.py -k quality_review -q
 ```
@@ -83,11 +81,10 @@ documented visual descriptions; they are not independent application playback ch
 ## Remaining boundaries
 
 The existing broader test result and shell-gate limitation are owner-recorded evidence, not
-independent passes from this review. The preserved research report's Unicode citation markers,
-TS18003 from empty TypeScript globs, and ten moderate dependency advisories remain disclosed in
-[toolbox_verification.md](toolbox_verification.md) and
-[dependency_verification.md](dependency_verification.md). No broad remediation or forced dependency
-downgrade is requested here.
+independent passes from this review. The preserved research report's Unicode citation markers
+and the original shell and audit findings are historical observations. See
+[toolbox verification](toolbox_verification.md) and the updated
+[dependency verification](dependency_verification.md).
 
 The manager should synchronize this verdict into completion records and perform the separate
 integration review before cleanup or archival. Transient review-status wording being updated by

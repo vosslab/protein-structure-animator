@@ -32,7 +32,7 @@ delete_find_matches() {
 }
 
 delete_paths dist dist-single _site build out _bundle.js meta.json stats.html
-delete_paths .cache .eslintcache .prettiercache .nyc_output
+delete_paths .cache .prettiercache .nyc_output
 # Keep SwiftPM dependency checkouts and resolution state for the next build.
 delete_paths .build/debug .build/release .build/artifacts .build/build.db DerivedData
 delete_paths test-results playwright-report blob-report coverage

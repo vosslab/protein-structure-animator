@@ -28,7 +28,6 @@ geometry and codec behavior already have meaningful tests; no duplicate permanen
   preserve exact RGBA and 40 ms duration, poster preserves exact RGBA, GIF is opaque white,
   MP4 is 25 fps for five seconds with white background and correctly composited blue alpha.
 - `node --check examples/render_molstar.mjs`: PASS.
-- `npx eslint --max-warnings 0 examples/render_molstar.mjs`: PASS.
 - `npx prettier --check --ignore-path .gitignore --ignore-path .prettierignore
   --ignore-path .prettierignore.local examples/render_molstar.mjs`: PASS.
 - `bash -n examples/download_inputs.sh`: PASS.

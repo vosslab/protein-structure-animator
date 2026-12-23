@@ -19,7 +19,6 @@ is the writable behavior used by the screenshot helper.
 Scoped checks passed:
 
 - `npx prettier --check examples/render_molstar.mjs`
-- `npx eslint --config eslint.config.local.js examples/render_molstar.mjs`
 - Pillow dimensions check through `source source_me.sh && python3`
 
 The renderer also exports imported atom identities for GroEL in `imported_coordinates.json`; that

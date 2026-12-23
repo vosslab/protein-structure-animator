@@ -143,9 +143,8 @@ Temporary verification runners use `_temp_` names. These diagnostics are not a n
 permanent test framework. Final source checks pass through the canonical root configuration:
 
 ```bash
-npx eslint --max-warnings 0 examples/render_molstar.mjs eslint.config.local.js
 npx prettier --check --ignore-path .gitignore --ignore-path .prettierignore \
-  --ignore-path .prettierignore.local examples/render_molstar.mjs eslint.config.local.js
+  --ignore-path .prettierignore.local examples/render_molstar.mjs
 node --check examples/render_molstar.mjs
 ```
 

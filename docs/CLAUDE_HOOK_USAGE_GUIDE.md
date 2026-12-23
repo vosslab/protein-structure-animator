@@ -190,7 +190,7 @@ node script.js -e foo                # allowed (file arg before -e, not inline e
 ```
 
 **npx (whitelisted packages):**
-Allowed for: `tsc`, `tsx`, `eslint`, `prettier`, `playwright`, `esbuild`,
+Allowed for: `tsc`, `tsx`, `prettier`, `playwright`, `esbuild`,
 `vitest`, `jest`, `vite`, `http-server`, `serve`, `tailwindcss`,
 `@biomejs/biome`, `nodemon`, `concurrently`. Unknown packages require user
 approval (npx fetches and executes, beyond info-gathering, so this stays a
@@ -218,11 +218,11 @@ rustup toolchain list                # allowed
 rustup toolchain install stable      # passthrough (install)
 ```
 
-**eslint and prettier (direct):**
-`eslint` and `prettier` are allowed as direct commands for linting and formatting.
+**Prettier (direct)**
+
+`prettier` is allowed as a direct command for formatting.
 
 ```bash
-eslint src/app.ts
 prettier --write src/
 ```
 

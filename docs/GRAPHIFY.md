@@ -28,7 +28,7 @@ well-connected symbols provide useful starting points for source inspection.
 | license_migration.py | 36 | `repolib/license_migration.py` | `license_migration.py`, `_migrate_regular_file()`, `_migrate_generic_names()` |
 | reset_answers.py | 34 | `repolib/reset_answers.py` | `reset_answers.py`, `answers_from_config()`, `answers_from_interview()` |
 | TypeScript Configuration | 27 | `templates/typescript/noexist/tsconfig.json` | `compilerOptions`, `lib`, `include` |
-| Dev Dependencies | 23 | `templates/typescript/noexist/package.json` | `devDependencies`, `esbuild`, `eslint` |
+| Dev Dependencies | 23 | `templates/typescript/noexist/package.json` | `devDependencies`, `esbuild` |
 | header_sync.py | 22 | `repolib/header_sync.py` | `header_sync.py`, `render_synced_text()`, `compose_insertion()` |
 | requirements_sync.py | 20 | `repolib/requirements_sync.py` | `requirements_sync.py`, `render_synced_text()`, `managed_source()` |
 | plan.py | 18 | `repolib/plan.py`, `repolib/files.py` | `plan.py`, `compute_propagation_plan()`, `assert_not_meta_file()` |

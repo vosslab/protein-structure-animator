@@ -1,24 +1,22 @@
 {
-	"name": "__REPO_NAME__",
-	"version": "__REPO_VERSION__",
+	"name": "protein-structure-animator",
+	"version": "26.12.0",
 	"type": "module",
 	"private": true,
 	"scripts": {
 		"setup": "./devel/setup_typescript.sh",
 		"setup:playwright": "./devel/setup_playwright.sh",
 		"check": "./check_codebase.sh",
-		"clean": "./dist_clean.sh",
+		"clean": "./devel/dist_clean.sh",
 		"format:write": "npx prettier --write --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .prettierignore.local '**/*.{ts,tsx,mts,cts,js,mjs,cjs}'",
 		"test:playwright": "npx playwright test"
 	},
 	"devDependencies": {
-		"@eslint/js": ">=10.0.1",
 		"@playwright/test": ">=1.66.1",
 		"@types/node": ">=26.6.12",
-		"@typescript/native": "npm:typescript@>=7.1.2",
 		"esbuild": ">=0.28.2",
 		"oxlint": ">=1.99.0",
-		"globals": ">=17.15.1",
+		"oxlint-tsgolint": ">=7.1.2000",
 		"playwright": ">=1.66.1",
 		"prettier": ">=3.10.3",
 		"tsx": ">=4.23.16",
@@ -31,8 +29,5 @@
 	},
 	"dependencies": {
 		"molstar": ">=5.14.0"
-	},
-	"overrides": {
-		"minimatch": ">=11.0.22"
 	}
 }

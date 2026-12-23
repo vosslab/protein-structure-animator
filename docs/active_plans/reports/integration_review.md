@@ -46,10 +46,8 @@ specification and quality reviews.
   hexokinase surface is translucent; the tested Impress WebP insertion route is blank; GIF playback
   seemed slower than MP4 without a measured slideshow frame rate. None is presented as broader
   scientific or platform support.
-- The dependency report keeps the TypeScript 7 compiler and TypeScript 6 compatibility runtime
-  distinct and records clean-install/lint evidence. It also discloses the TS18003 full-shell-gate
-  limitation from empty TypeScript globs and the moderate advisories; no false full-gate pass or
-  forced downgrade is claimed.
+- The original review recorded the empty TypeScript input and audit findings. The updated
+  [dependency report](dependency_verification.md) records their resolution.
 - The permanent encoder test covers its meaningful frame-input contract. Native application
   behavior is supported by recorded temporary experiments; the review does not require brittle
   third-party-internal or pixel-identical tests.

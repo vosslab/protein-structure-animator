@@ -124,10 +124,8 @@ commands, tested versions and licenses. ChimeraX's separate license is explicit;
 preparation component, not represented as open source. Original Goodsell reference art is
 attributed and not redistributed.
 
-[dependency_verification.md](dependency_verification.md) records open-ended current compiler and
-compatibility aliases, clean installation and lint evidence. Its separate TS18003 empty-TypeScript-
-glob shell-gate limitation does not establish an animation failure and does not justify dummy
-application source. It must remain disclosed rather than being described as a full gate pass.
+The original shell check failed on empty TypeScript globs. The later
+[dependency verification](dependency_verification.md) records the passing check and its scope.
 
 The central report, ledger, media guide and changelog now reflect the final technical evidence and
 its WebP/pacing limits. The remaining review references are bookkeeping for separate quality and

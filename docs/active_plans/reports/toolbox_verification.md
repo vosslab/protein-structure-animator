@@ -46,8 +46,8 @@ is complete; exact timings, output sizes and application limits are in the owner
   media decoding, browser playback and fresh-process replay.
 - [Impress playback verification](impress_verification.md): actual GIF and MP4 slideshow playback
   passed; animated WebP as an ODP image shape showed a route-specific blank area.
-- [Dependency verification](dependency_verification.md): current TypeScript floor, lockfile refresh
-  and verified compiler/lint runtime split, with the full shell-gate limitation recorded.
+- [Dependency verification](dependency_verification.md) covers the compiler, typed lint, formatting,
+  clean installation and audit results.
 - [Screenshot dimensions fix](screenshot_dimensions_fix.md): native viewport correction and measured
   640 x 640 3N0G output; all examples were freshly rendered at final dimensions in the render report.
 - [Specification review](specification_review.md): PASS within the recorded scientific and

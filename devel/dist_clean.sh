@@ -32,7 +32,7 @@ delete_find_matches() {
 }
 
 delete_paths dist dist-single dist_browser_test dist_wasm generated _site build out
-delete_paths _bundle.js meta.json stats.html node_modules .cache .eslintcache
+delete_paths _bundle.js meta.json stats.html node_modules .cache
 delete_paths .prettiercache .nyc_output .build .swiftpm DerivedData test-results
 delete_paths playwright-report blob-report coverage cover_db .turbo .next .svelte-kit
 delete_paths .vite .parcel-cache env .tox .nox .hypothesis .coverage htmlcov
