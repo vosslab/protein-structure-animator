@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22
+
+### Additions and New Features
+
+- Add a portable `examples.groel_rotation.biochem` recipe for the two-tone course GroEL turn.
+  Reuse the deposited-assembly checks, canonical scene, fixed framing and crop restoration; render
+  500 native frames at 25 fps (20 seconds) and validate them before encoding an opaque WebP at
+  quality 82. The measured animation is 22,911,008 bytes, down from 76,006,976 bytes with lossless
+  encoding. Record the reproducible command and observed output in the slide-builder's GroEL
+  motion notes.
+
 ## 2026-11-12
 
 ### Additions and New Features

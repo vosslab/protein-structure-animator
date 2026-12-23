@@ -8,11 +8,12 @@ import subprocess
 import PIL.Image
 
 
-def check_frames(directory: pathlib.Path) -> tuple[int, int]:
+def check_frames(directory: pathlib.Path, expected_count: int = 125) -> tuple[int, int]:
 	"""Reject gaps, stale extra frames, odd dimensions, and changing image size."""
-	expected = [directory / f'frame_{i:03d}.png' for i in range(125)]
+	expected = [directory / f'frame_{i:03d}.png' for i in range(expected_count)]
 	if sorted(directory.glob('frame_*.png')) != expected:
-		raise ValueError('Expected exactly frame_000.png through frame_124.png')
+		last = expected_count - 1
+		raise ValueError(f'Expected exactly frame_000.png through frame_{last:03d}.png')
 	with PIL.Image.open(expected[0]) as image:
 		size = image.size
 	if any(d % 2 for d in size):

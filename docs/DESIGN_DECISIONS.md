@@ -219,3 +219,16 @@ and historical evidence. The external AGPL-3.0-only binary is not bundled or rel
 **Owner.** [OXILLUSTRATE.md](tools/OXILLUSTRATE.md),
 [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) and the
 [oxillustrate integration plan](archive/oxillustrate_integration.md).
+
+### Biochemistry course GroEL timing
+
+**Decision.** Sample 500 evenly spaced viewpoints for one complete GroEL viewpoint rotation and
+encode it at 25 fps for 20 seconds.
+
+**Why.** The human found the previous five-second course turn too fast and chose 20 seconds for
+the teaching version.
+
+**Consequence.** Keep the deposited 1OEL assembly, two-tone course colors, fixed 640 x 640 framing
+and native viewpoint-only motion. This timing is specific to the course recipe.
+
+**Owner.** [biochem.py](../examples/groel_rotation/biochem.py).

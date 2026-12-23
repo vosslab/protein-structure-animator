@@ -12,6 +12,8 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
   teaching animations; we do not need to design a perfect or mandatory workflow.
 - I want to request animations in natural language and wait for the result, including examples
   such as hexokinase closing around glucose and a spinning GroEL.
+- The five-second biochemistry course GroEL turn was too fast; I want its course version to run for
+  20 seconds, which is our design choice.
 - I like the Janet Iwasa and David Goodsell appearance and want to achieve it with free,
   open-source tools.
 - I find Blender powerful, but it can be unstable enough to require a reboot on my Mac.
