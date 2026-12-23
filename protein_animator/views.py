@@ -91,6 +91,7 @@ def render_views(binary: pathlib.Path, source: pathlib.Path, xyz: numpy.ndarray,
 	frames, scenes = out / 'frames', out / 'scenes'
 	frames.mkdir(parents=True, exist_ok=True)
 	scenes.mkdir(exist_ok=True)
+	source_hash, renderer_hash = native.sha256(source), native.sha256(binary)
 	boxes = []
 	for i in range(count):
 		orient(scene, angles, origin, scale, depth, i, count, swing)
@@ -103,10 +104,12 @@ def render_views(binary: pathlib.Path, source: pathlib.Path, xyz: numpy.ndarray,
 		native.restore_canvas(frame, bounds, alpha=True)
 		with PIL.Image.open(frame) as image:
 			boxes.append(image.getbbox())
+	if native.sha256(source) != source_hash or native.sha256(binary) != renderer_hash:
+		raise ValueError('Input or renderer changed during rendering. Repeat with stable files.')
 	crop = crop_frames(frames, boxes)
 	delivery.encode(frames, count, fps)
 	size = [crop[2] - crop[0], crop[3] - crop[1]]
 	(out / 'render.json').write_text(json.dumps({
-		'source': native.sha256(source), 'renderer': native.sha256(binary),
+		'source': source_hash, 'renderer': renderer_hash,
 		'selected_atoms': len(xyz), 'crop': crop, 'size': size, 'fps': fps, 'frames': count,
 	}, indent=2) + '\n')

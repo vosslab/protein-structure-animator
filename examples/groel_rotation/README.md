@@ -8,30 +8,43 @@ The earlier Mol* comparison remains in [preview.webp](preview.webp).
 
 ## Reproduce
 
-Build the sibling native Rust renderer as described in
-[OXILLUSTRATE.md](../../docs/tools/OXILLUSTRATE.md), then run from this repository root:
+Follow [INSTALL.md](../../docs/INSTALL.md) to set `illustrate` to the Rust executable.
+Use `bash examples/download_inputs.sh` for the original inputs on first setup.
+Run the commands below from the repository root.
+
+Both Rust scripts validate the expanded assembly with
+[groel.py](../../protein_animator/groel.py) and use
+[native.py](../../protein_animator/native.py) for framing and crop restoration.
+They share [oxillustrate.json](oxillustrate.json) and keep separate outputs.
+
+### Five-second turn
 
 ```bash
-bash -c 'cd ../goodsell-oxillustrate-rs && cargo build --release'
-bash examples/download_inputs.sh
-source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py
+source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py --illustrate "$illustrate"
 source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillustrate/frames
 ```
 
-[render_oxillustrate.py](render_oxillustrate.py) invokes the native `illustrate` CLI once per frame;
-`--illustrate /path/to/illustrate` overrides its sibling release-binary location. No bindings or
-rendering adapter is involved. [oxillustrate.json](oxillustrate.json) retains native scene settings.
-Outputs in `output/groel_rotation_oxillustrate/` include primary `animation.webp`, compatibility
-`animation.gif` and `animation.mp4`, `poster.webp`, 125 PNG frames, each effective native JSON scene,
-`illustrate.log` and `render.json`. The encoder supplies five seconds at 25 fps.
+[render_oxillustrate.py](render_oxillustrate.py) invokes the native CLI once per frame.
+The encoder uses 125 frames at 25 fps. The folder `output/groel_rotation_oxillustrate/`
+contains `animation.webp`, `animation.gif`, `animation.mp4`, `poster.webp`, the PNG frames
+and native JSON scenes, `illustrate.log` and `render.json`.
 
-The previous Mol* route remains available with `node examples/render_molstar.mjs groel_rotation`
-and outputs to `output/groel_rotation/`; existing Mol* media are preserved.
-
-For the transparent gallery variant, run:
+### Twenty-second course turn
 
 ```bash
-source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py --alpha
+source source_me.sh && python3 -m examples.groel_rotation.biochem --illustrate "$illustrate"
+```
+
+[biochem.py](biochem.py) colors one heptamer ring gold and the other blue. It renders
+500 viewpoints, checks the PNG sequence and runs FFmpeg at 25 fps. Open
+`output/biochem_groel/animation.webp`. This version uses an opaque white background and
+lossy WebP at quality 82. The 640 x 640 frames, scenes and `render.json` stay beside it.
+
+### Transparent README source
+
+```bash
+source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py \
+  --illustrate "$illustrate" --alpha
 ```
 
 This writes 125 true-alpha PNG frames to `output/groel_rotation_alpha/frames/`, with native
@@ -40,6 +53,9 @@ copies each native crop at its exact `crop_origin` into the original 640 by 640 
 resampling. Each `scenes/frame_*_bounds.json` retains that native offset. The gallery derives one
 fixed union crop from all 125 frames and presents them in one 4:3 canvas. Historical opaque media
 remain under `output/groel_rotation_oxillustrate/`.
+
+The earlier Mol* version remains available with `node examples/render_molstar.mjs groel_rotation`
+and writes to `output/groel_rotation/`.
 
 ## Structure and assembly
 
@@ -56,7 +72,7 @@ The deposited construct reports R13G and A126V mutations. Its unobserved C-termi
 not an asserted wild-type model. Omit the 298 assembly waters. There is no GroES, nucleotide or
 invented ligand. 1AON is a different GroEL/GroES complex and is not substituted.
 
-## Rotation and settings
+## Five-second rotation settings
 
 [render_oxillustrate.py](render_oxillustrate.py) checks fourteen chain identities and 53,858 protein
 atoms in the expanded mmCIF. Native default selection omits its 298 waters; `assembly: null`

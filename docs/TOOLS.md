@@ -1,45 +1,33 @@
 # Molecular animation tools
 
-Use the smallest demonstrated capability that fits the request. The examples use native tool
-interfaces; there is no common scene language or renderer API.
+For the classroom collection, start with [INSTALL.md](INSTALL.md) and [USAGE.md](USAGE.md).
+Choose other tools according to the representation and the motion you want to teach.
 
-| Capability | Guide | Local evidence |
+| Goal | Tool guide | Example |
 | --- | --- | --- |
-| Canonical Goodsell figures and animations | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | 3N0G still, GroEL rotation and authored ATP motor |
-| Historical Fortran reference | [ILLUSTRATE.md](tools/ILLUSTRATE.md) | Earlier scripted 3N0G still |
-| Smooth surfaces, interactive views and retained illustrated spheres | [MOLSTAR.md](tools/MOLSTAR.md) | 3N0G comparison and animation examples |
-| Align structures and interpolate conformations | [CHIMERAX.md](tools/CHIMERAX.md) | Matched hexokinase endpoints and trajectory |
-| Encode teaching media | [MEDIA.md](tools/MEDIA.md) | Five-second MP4, WebP and GIF from 125 frames |
+| Turn a fixed structure or look into a pocket | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [showcase/README.md](../examples/showcase/README.md) |
+| Show a complete assembly at two speeds | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [groel_rotation/README.md](../examples/groel_rotation/README.md) |
+| Turn a rotor inside a stationary cutaway | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md) |
+| Interpolate aligned structures and render a smooth surface | [CHIMERAX.md](tools/CHIMERAX.md) and [MOLSTAR.md](tools/MOLSTAR.md) | [hexokinase_closure/README.md](../examples/hexokinase_closure/README.md) |
+| Compare native spheres, a Mol* surface and the original Fortran illustration | [ILLUSTRATE.md](tools/ILLUSTRATE.md) | [appearance_3n0g/README.md](../examples/appearance_3n0g/README.md) |
+| Check PNGs or encode a loop | [MEDIA.md](tools/MEDIA.md) | [tools/encode_loop.py](../tools/encode_loop.py) |
 
-The accepted [atp_synthase_alpha.md](archive/atp_synthase_alpha.md) adds a rigid-rotor
-motor illustration, native transparent sources and tighter gallery framing. Native rendering,
-coordinate checks and decoded gallery-alpha evidence are recorded; follow its
-[atp_synthase_alpha.md](active_plans/workstreams/atp_synthase_alpha.md) ledger for current evidence;
-the historical still/GroEL integration retains its separate recorded scope.
+The Rust CLI renders individual Goodsell-style frames. Python controls the sequence.
+Mol* provides smooth surfaces and editable browser views. The examples use each tool's
+native settings. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) describes the functions
+shared by the classroom builders and GroEL.
 
-Start with [examples/appearance_3n0g/README.md](../examples/appearance_3n0g/README.md),
-[examples/hexokinase_closure/README.md](../examples/hexokinase_closure/README.md),
-[examples/groel_rotation/README.md](../examples/groel_rotation/README.md), or
-[examples/atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md).
-See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for scientific and delivery checks.
+## Verification records
 
-## Install only what you use
+See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for what to check before teaching
+with a clip. Each example records its own scientific interpretation and limits.
 
-For canonical Goodsell rendering, build the current sibling Rust checkout as described in
-[OXILLUSTRATE.md](tools/OXILLUSTRATE.md); Node.js, Chromium and Fortran are not needed for that
-route. FFmpeg and repository Python encode its frames. Install browser dependencies only for Mol*.
-
-Run commands from the repository root. On this Mac, Python runs through:
-
-```bash
-source source_me.sh && python3 -m pip install --upgrade -r pip_requirements.txt
-npm install
-./devel/setup_playwright.sh
-bash examples/download_inputs.sh
-```
-
-Dependencies use current releases and open-ended `>=` minimums. The npm lockfile records the
-resolved installation; refresh it forward with `npm update`. Tested versions belong in example
-records, not exact dependency requirements. ChimeraX and the external rendering tools are separate installations.
-Original RCSB mmCIF files, large trajectories, native sessions, frames and delivery files live in
-ignored `output/`. Small selected reference previews live beside the example sources.
+- [examples/showcase/README.md](../examples/showcase/README.md#verification-on-2026-12-23)
+  records selections, visibility, decoded media, Chrome playback and sampled fresh renders.
+- [oxillustrate_integration.md](active_plans/workstreams/oxillustrate_integration.md)
+  covers the original 3N0G still and GroEL turn.
+- [atp_synthase_alpha.md](active_plans/workstreams/atp_synthase_alpha.md) records the
+  authored motor, transparent sources and README previews for the
+  [accepted plan](archive/atp_synthase_alpha.md).
+- [toolbox_verification.md](active_plans/reports/toolbox_verification.md) preserves
+  the earlier Mol* and Fortran results.

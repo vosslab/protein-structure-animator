@@ -11,6 +11,12 @@
 
 ### Fixes and Maintenance
 
+- Check the classroom input and renderer hashes around frame rendering. A renderer rebuild
+  during encoding could otherwise put the wrong executable hash in `render.json`.
+- Document the twelve builders and shared library with a trypsin quick start, setup guide,
+  file map and input-to-media walkthrough. Add a looping trypsin preview, its reduced-motion
+  poster, a labeled overview and a gallery screenshot. Clarify the separate downloaders
+  and playback timings. Rebuild all twelve clips and verify both local galleries in Chrome.
 - Complete the switch to type-aware Oxlint with `oxlint-tsgolint` and one TypeScript compiler.
   Remove obsolete configuration, dependencies, cache cleanup and lint audits. Move the Mol*
   browser globals and CLI logging rules into the local Oxlint configuration.

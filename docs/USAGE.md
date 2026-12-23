@@ -1,31 +1,69 @@
 # Building teaching animations
 
-The [showcase](../examples/showcase/README.md) describes inputs and native dependencies.
-From the repository root, run one builder directly, for example
+Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root and set `illustrate`
+to your native executable. The commands below assume the classroom inputs are in
+`output/inputs/`. Run `bash examples/showcase/download_inputs.sh` to fetch missing files.
+
+## Render one animation
+
+Each file in [builders/](../builders/) runs on its own. For example, use
+[build_trypsin.py](../builders/build_trypsin.py) to look into a binding pocket.
 
 ```bash
-source source_me.sh && python3 builders/build_trypsin.py \
-  --illustrate ../RUST/goodsell-oxillustrate-rs/target/release/illustrate
+source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
-## Where changes belong
+Open `output/showcase/3PTB/animation.mp4`. The camera rocks around the pink ligand over
+ten seconds. The other files in that directory serve different purposes.
 
-- [builders/](../builders/) contains one runnable script per new animation. Its `build()`
-  function owns molecular selection, color, camera, duration and the motion to teach.
-- [structures.py](../protein_animator/structures.py) checks source hashes, filters atom rows
-  and compares every field after reloading the generated mmCIF. The two direct-input builders
-  pass the original deposit to the renderer and omit unwanted residues through native rules.
-- [native.py](../protein_animator/native.py) shares rotation math, sphere framing, hashing
-  and crop restoration with GroEL. [groel.py](../protein_animator/groel.py) checks that assembly.
-- [views.py](../protein_animator/views.py) supplies colors, camera alignment, the per-frame
-  orientation, native rendering and a single padded crop over all frames.
-- [delivery.py](../protein_animator/delivery.py) calls the independently runnable
-  [encoder](../tools/encode_loop.py) through its CLI. Use `--check-only` to check the PNG
-  sequence and print its dimensions. Defaults remain 125 frames at 25 fps.
-- [cli.py](../protein_animator/cli.py) parses the common renderer argument.
-  The [collection command](../examples/showcase/render.py) calls the same builder functions.
+| File | Use |
+| --- | --- |
+| `animation.mp4` | H.264 video on white for a player or slide deck |
+| `animation.webp` | Transparent loop for a browser |
+| `animation.gif` | Loop on white with a limited palette |
+| `poster.webp` | Transparent first frame for a static slide |
+| `render.json` | Source and executable hashes, atom count, crop, dimensions and timing |
 
-To add a molecule, review the original deposit, record the hash and start with the closest
-builder. Register the builder in the collection and add its teaching question to the gallery.
-Keep the library independent of the builder scripts. Follow the
-[animation guidance](ANIMATION_GUIDANCE.md) for scientific and playback checks.
+[examples/showcase/README.md](../examples/showcase/README.md) pairs every builder with its
+PDB ID. Substitute the script you want. Hemoglobin and collagen write to
+`output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other ten use
+`output/showcase/<ID>/`. Rebuilding a clip replaces its generated media.
+
+If the input or renderer changes during frame rendering, the builder stops before
+encoding. Rerun that builder once both files are stable.
+
+## Compare several molecules
+
+The collection command renders all twelve clips, including any you already built. It then
+copies the two gallery pages beside the media.
+
+```bash
+source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
+```
+
+Open `output/showcase/index.html`. Select **Binding sites** and **Pause all**. Choose
+**Enlarge** to scrub through one clip. Can students tell which pink highlight is a bound
+ligand and which marks two residues of the protein?
+
+<!-- screenshots:begin (managed by screenshot-docs) -->
+[![Paused binding-site gallery showing trypsin, lysozyme and myoglobin](screenshots/showcase_binding_sites.webp)](screenshots/showcase_binding_sites.webp)
+<!-- screenshots:end -->
+
+[Enlarge the comparison](screenshots/showcase_binding_sites.webp). Trypsin shows bound
+benzamidine. Lysozyme highlights Glu35 and Asp52. Myoglobin shows heme in burgundy.
+The gallery starts paused if your browser requests reduced motion.
+
+To compare hemoglobin with collagen, open `output/quaternary/index.html`. To build
+just that pair, follow [examples/quaternary/README.md](../examples/quaternary/README.md).
+
+## Change a camera angle
+
+In [build_trypsin.py](../builders/build_trypsin.py), `face_site` aims at benzamidine.
+`angles[0] += 26` offsets the center of the view. `swing=22` sets how far the camera moves
+in degrees on each side. For a smaller arc, try `swing=12` and rerun just that script.
+Check the ligand at both extremes and watch the loop restart. A wider swing can hide it.
+
+For a full turn, see [build_dna.py](../builders/build_dna.py). It omits `swing`.
+Keep molecule-specific choices in the builder. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md)
+explains the shared rendering steps and how to add an example. [MEDIA.md](tools/MEDIA.md)
+covers checking or encoding existing frames.

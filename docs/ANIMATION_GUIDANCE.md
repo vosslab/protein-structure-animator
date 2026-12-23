@@ -1,8 +1,15 @@
 # Agent animation guidance
 
-Discover demonstrated capabilities in [TOOLS.md](TOOLS.md) and adapt the closest example. Read
-the human's request and [HUMAN_GUIDANCE.md](HUMAN_GUIDANCE.md). Existing examples are references;
-the agent chooses tools for the requested representation, science and delivery.
+Read the request and [HUMAN_GUIDANCE.md](HUMAN_GUIDANCE.md). Use [TOOLS.md](TOOLS.md)
+to find the closest example for the requested representation, science and delivery.
+
+For a changing view of a fixed structure, start with the
+[classroom examples](../examples/showcase/README.md). Keep the selection, colors, motion
+and timing in one script in [builders/](../builders/). Shared functions live in
+[protein_animator/](../protein_animator/). The classroom downloader reads
+[inputs.sha256](../examples/showcase/inputs.sha256). The original examples use
+[input_hashes.sha256](../examples/input_hashes.sha256). See
+[CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) for how builders call the library.
 
 Use the native Rust CLI from sibling `goodsell-oxillustrate-rs` as the canonical renderer and visual
 gold standard for Goodsell figures and animations. See [OXILLUSTRATE.md](tools/OXILLUSTRATE.md).

@@ -1,0 +1,64 @@
+# Install the animation tools
+
+Run commands from this project's checkout root in Bash. The classroom animations use
+Python, the external Rust renderer and FFmpeg. Only the Mol* examples need a browser
+for rendering.
+
+## Python and media tools
+
+Use a Git checkout with Git on the path. [source_me.sh](../source_me.sh) sources
+`~/.bashrc` and locates the checkout root to make [protein_animator/](../protein_animator/)
+importable. Install NumPy, Biopython and Pillow in your Python 3 environment.
+
+```bash
+source source_me.sh && python3 -m pip install -r pip_requirements.txt
+```
+
+The download scripts use `curl` and `shasum`. Install FFmpeg with the `libx264`,
+`libwebp_anim` and GIF encoders for the classroom media. You can check the installed
+encoders with `ffmpeg -hide_banner -encoders`.
+
+## Native Rust renderer
+
+Use a separate checkout of `goodsell-oxillustrate-rs`. Set `renderer_dir` to its location
+and build the release executable with Rust and Cargo.
+
+```bash
+renderer_dir=../RUST/goodsell-oxillustrate-rs
+cargo build --release --locked --manifest-path "$renderer_dir/Cargo.toml"
+illustrate="$renderer_dir/target/release/illustrate"
+"$illustrate" --help
+```
+
+If you already have the executable, set `illustrate` to its path and skip the build.
+Look for `--metadata` in the help output. The builders use it to put each trimmed image
+back on a fixed canvas. See [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) for the scene format.
+
+## Choose the input set
+
+Both downloaders keep original structures in `output/inputs/` and check SHA-256 hashes.
+The commands serve different examples.
+
+- For the twelve classroom builders, run `bash examples/showcase/download_inputs.sh`.
+  It fetches missing files and checks every entry in
+  [inputs.sha256](../examples/showcase/inputs.sha256). Continue to [USAGE.md](USAGE.md).
+- For GroEL, ATP synthase, hexokinase or 3N0G, run `bash examples/download_inputs.sh`
+  on first setup. It downloads all seven files again on every run. To verify an existing
+  set without replacing it, run `shasum -a 256 -c examples/input_hashes.sha256`.
+
+If a hash differs, preserve the file and review the deposit and selected atoms before
+changing the recorded hash.
+
+## Optional Mol* and ChimeraX setup
+
+Install Node.js and npm for the Mol* examples. The setup script installs Playwright
+browsers. The renderer uses Chromium.
+
+```bash
+npm install
+./devel/setup_playwright.sh
+```
+
+Hexokinase also uses a separate ChimeraX installation for alignment and interpolation.
+Run its preparation script inside ChimeraX. See [CHIMERAX.md](tools/CHIMERAX.md) and
+[MOLSTAR.md](tools/MOLSTAR.md) for the handoff and commands.

@@ -1,51 +1,49 @@
 # Canonical Goodsell rendering
 
-Use the native CLI from sibling `goodsell-oxillustrate-rs` as the canonical renderer and visual
-gold standard for Goodsell figures and animations. Its native output is static atom-sphere PNG
-or lossless WebP. This repository scripts native scenes for GroEL rotation and an authored ATP motor;
-the renderer itself does not implement an animation timeline or molecular surfaces.
+The external `goodsell-oxillustrate-rs` CLI is the canonical Goodsell renderer for
+this project. It draws atom spheres in a single PNG or lossless WebP. Python supplies
+the camera or moving coordinates for each frame. Use [MOLSTAR.md](MOLSTAR.md) for
+smooth surfaces and interactive views.
 
-The initial integration covers the 3N0G still and complete GroEL rotation. The ATP synthase motor
-example adds authored mechanical staging with a fixed camera, stator cutaway and schematic membrane.
-Native rendering and coordinate-handoff reports are recorded; see the accepted
-[atp_synthase_alpha.md](../archive/atp_synthase_alpha.md) for its acceptance status.
-Mol* remains the route for smooth surfaces and interactive views: see [MOLSTAR.md](MOLSTAR.md).
-Hexokinase preparation and interpolation remain unchanged; its native alpha delivery is separate.
+## Build and run
 
-## Build current source
+Follow [INSTALL.md](../INSTALL.md) to build the renderer, set `illustrate` to its
+executable path and choose an input set. Use a build with `--metadata` for animations.
+Keep the executable hash and source details with the render record. Tested versions
+describe the runs that used them.
 
-From this repository root, with a current Rust toolchain and sibling checkout present:
+For the classroom inputs, run one builder from the project root.
 
 ```bash
-cargo build --release --manifest-path ../goodsell-oxillustrate-rs/Cargo.toml
-source source_me.sh && python3 -m pip install --upgrade -r pip_requirements.txt
-bash examples/download_inputs.sh
+source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
-The default external binary is `../goodsell-oxillustrate-rs/target/release/illustrate`.
-The GroEL helper accepts `--illustrate PATH` for another built binary. Do not add a fixed revision
-requirement: retain tested revision/version, dirty-source provenance and binary hashes as
-observations. No Node.js, browser, Fortran compiler or Blender is needed for this route.
+The classroom builders require `--illustrate`. They invoke the CLI once per frame and
+encode the finished sequence. [USAGE.md](../USAGE.md) describes the outputs.
+[CODE_ARCHITECTURE.md](../CODE_ARCHITECTURE.md) explains the common camera, crop and
+coordinate checks.
 
-## Render the examples
+## Original examples
 
-From the repository root after building and downloading:
+Use the separate input set from [examples/download_inputs.sh](../../examples/download_inputs.sh)
+for these commands. The GroEL and ATP scripts default to
+`../goodsell-oxillustrate-rs/target/release/illustrate` if you omit `--illustrate`.
 
 ```bash
 source source_me.sh && python3 examples/appearance_3n0g/prepare.py
 mkdir -p output/appearance_3n0g/oxillustrate
-../goodsell-oxillustrate-rs/target/release/illustrate output/appearance_3n0g/selected.cif \
+"$illustrate" output/appearance_3n0g/selected.cif \
   --scene examples/appearance_3n0g/oxillustrate.json \
   --output output/appearance_3n0g/oxillustrate/still.png
-source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py
+source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py --illustrate "$illustrate"
 source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillustrate/frames
 ```
 
-For new transparent GroEL source frames, use
-`source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py --alpha`.
-These go to `output/groel_rotation_alpha/`, preserving the existing opaque deliveries. The default
-route remains opaque. Rebuild the current sibling source before using the updated helper: it
-requires the crop-origin metadata interface.
+Add `--alpha` to the GroEL rendering command for transparent source frames under
+`output/groel_rotation_alpha/`. The [GroEL guide](../../examples/groel_rotation/README.md)
+also covers the separate 20-second course version. See the
+[ATP synthase guide](../../examples/atp_synthase_motor/README.md) for the fixed camera,
+authored rotor motion and cutaway.
 
 The verification run preserved build provenance under
 `output/groel_rotation_oxillustrate/provenance/`: `build.json`, the source diff and a copy of native

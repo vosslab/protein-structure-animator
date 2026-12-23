@@ -13,21 +13,20 @@ does not establish physical clearance. Five seconds per turn is a presentation c
 
 ## Reproduce
 
-Build the sibling native renderer, preserving its current source and executable identity as
-described in [OXILLUSTRATE.md](../../docs/tools/OXILLUSTRATE.md). Its CLI must support `--metadata`.
-From this repository root:
+Use [INSTALL.md](../../docs/INSTALL.md) to build the native renderer, set `illustrate`
+to its path and get the original inputs with `bash examples/download_inputs.sh` on first
+setup. Keep the executable inside its native Git checkout so the script can record source
+and binary details. Run these commands from this repository root.
 
 ```bash
-cargo build --release --manifest-path ../goodsell-oxillustrate-rs/Cargo.toml
-bash examples/download_inputs.sh
 source source_me.sh && python3 examples/atp_synthase_motor/render_oxillustrate.py --prepare
-source source_me.sh && python3 examples/atp_synthase_motor/render_oxillustrate.py
+source source_me.sh && python3 examples/atp_synthase_motor/render_oxillustrate.py --illustrate "$illustrate"
 source source_me.sh && python3 tools/encode_loop.py output/atp_synthase_motor/frames
 ```
 
-Use `--frames 0 31 62` to render selected prepared frames for a visual checkpoint. `--illustrate`
-accepts a different executable within its native Git checkout. Preparation keeps all 125 complete
-moving mmCIF files plus all 125 camera-oriented cutaway mmCIF files; it can take several minutes.
+Use `--frames 0 31 62` to render selected prepared frames for a visual checkpoint.
+Preparation can take several minutes. It keeps 125 complete moving mmCIF files and
+125 camera-oriented cutaway mmCIF files.
 The original downloaded inputs remain unchanged. Two focused, offline geometry checks run with:
 
 ```bash
@@ -37,8 +36,8 @@ source source_me.sh && python3 -m pytest tests/test_atp_synthase_geometry.py -q
 All generated artifacts stay in ignored `output/atp_synthase_motor/`: `coordinates/full_000.cif`
 through `full_124.cif`, corresponding `cutaway_*.cif`, `identity_mask.json`, `preparation.json`,
 native `scenes/`, trimmed `native/` PNGs and registration sidecars, reconstructed `protein/`
-PNGs, composed `frames/`, `illustrate.log`, `render.json`, and `provenance/`. The unchanged
-encoder interface adds `animation.webp`, compatibility GIF/MP4, and `poster.webp`.
+PNGs, composed `frames/`, `illustrate.log`, `render.json`, and `provenance/`. The encoder
+defaults give a five-second `animation.webp`, compatibility GIF/MP4, and `poster.webp`.
 
 ## Structural source
 

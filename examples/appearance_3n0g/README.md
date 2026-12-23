@@ -8,15 +8,14 @@ background. This comparison preserves those cues without claiming a pixel match 
 
 ## Reproduce
 
-Build the sibling Rust renderer as described in [OXILLUSTRATE.md](../../docs/tools/OXILLUSTRATE.md),
-then run from this repository root:
+Use [INSTALL.md](../../docs/INSTALL.md) to set `illustrate` to the Rust executable
+and get the original inputs with `bash examples/download_inputs.sh` on first setup.
+Run the preparation and renderer from this repository root.
 
 ```bash
-bash -c 'cd ../goodsell-oxillustrate-rs && cargo build --release'
-bash examples/download_inputs.sh
 source source_me.sh && python3 examples/appearance_3n0g/prepare.py
 mkdir -p output/appearance_3n0g/oxillustrate
-../goodsell-oxillustrate-rs/target/release/illustrate output/appearance_3n0g/selected.cif \
+"$illustrate" output/appearance_3n0g/selected.cif \
   --scene examples/appearance_3n0g/oxillustrate.json \
   --output output/appearance_3n0g/oxillustrate/still.png
 ```

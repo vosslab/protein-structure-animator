@@ -223,10 +223,12 @@ and native viewpoint-only motion. This timing is specific to the course recipe.
 **Decision.** Give each showcase animation a builder under `builders/`.
 Keep shared coordinate handling, camera geometry, rendering and delivery in `protein_animator/`.
 
-**Why.** Each example needs its own scientific selections, colors and motion. They share the
-same coordinate, framing and playback checks.
+**Why.** Each example needs its own selections, colors and motion. Several builders use the
+same coordinate checks, camera math and frame encoding.
 
-**Consequence.** Builders run directly or together through the showcase command. The independent
-encoder in `tools/` exposes its frame checks and encoding through the command line.
+**Consequence.** Builders run directly or together through the showcase command. The library
+calls [encode_loop.py](../tools/encode_loop.py) through its command line so the tool also
+works independently.
 
-**Owner.** [Builder guide](USAGE.md) and [showcase command](../examples/showcase/render.py).
+**Owner.** [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) and
+[examples/showcase/render.py](../examples/showcase/render.py).

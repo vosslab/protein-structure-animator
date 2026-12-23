@@ -1,22 +1,40 @@
 # Delivery media
 
-FFmpeg encodes frame sequences; it does not establish correct science or successful playback.
-Sources: [FFmpeg documentation](https://ffmpeg.org/ffmpeg.html),
-[formats](https://ffmpeg.org/ffmpeg-formats.html), and
-[licensing](https://ffmpeg.org/legal.html). The local Homebrew build includes GPL components;
-no FFmpeg executable is bundled here.
+FFmpeg encodes frame sequences. Verify the science and playback separately.
+See the [FFmpeg documentation](https://ffmpeg.org/ffmpeg.html),
+[formats](https://ffmpeg.org/ffmpeg-formats.html) and [licensing](https://ffmpeg.org/legal.html).
+The local Homebrew build includes GPL components. This project distributes no FFmpeg binary.
 
-## Encode a five-second loop
+## Check or encode frames
+
+[encode_loop.py](../../tools/encode_loop.py) expects consecutive PNGs starting at
+`frame_000.png`. All frames must have the same even width and height. Missing or extra
+frames fail the count check. The defaults are 125 frames at 25 fps. Classroom builders
+supply `--count` and `--fps` automatically.
+
+| Sequence | Frames | Frames per second | Duration |
+| --- | --- | --- | --- |
+| ATP synthase, hexokinase or short GroEL | 125 | 25 | 5 seconds |
+| Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
+| Hemoglobin and collagen in `output/quaternary/` | 300 | 20 | 15 seconds |
+
+The first command prints the validated width and height without writing media.
+The other two re-encode trypsin and GroEL. Encoding replaces the media in the frame
+directory's parent.
 
 ```bash
-source source_me.sh && python3 tools/encode_loop.py output/hexokinase_closure/frames
+source source_me.sh && python3 tools/encode_loop.py output/showcase/3PTB/frames --count 160 --check-only
+source source_me.sh && python3 tools/encode_loop.py output/showcase/3PTB/frames --count 160 --fps 16
 source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillustrate/frames
 ```
 
-[encode_loop.py](../../tools/encode_loop.py) requires exactly 125 contiguous, equally sized PNGs
-with even dimensions. It writes H.264 MP4 with yuv420p and faststart, lossless animated WebP,
-palette GIF, and a static WebP poster. At 25 fps each frame occupies 40 ms, giving five seconds.
-GIF and WebP request infinite looping; an MP4 player must enable repeat separately.
+The standalone encoder writes H.264 MP4 with yuv420p and faststart, lossless animated
+WebP, palette GIF and a static WebP poster. GIF and WebP request continuous looping.
+Enable repeat in the MP4 player. For the separate 20-second GroEL course version,
+[biochem.py](../../examples/groel_rotation/biochem.py) checks 500 frames, then runs
+FFmpeg itself to encode an opaque, lossy WebP at 25 fps.
+
+## Transparency and previews
 
 Animated WebP and its poster retain source alpha. MP4 and GIF explicitly composite onto white
 before encoding; neither is the transparent delivery. Use native transparent source frames rather
@@ -30,7 +48,7 @@ identity at fully transparent pixels is not promised for native sources.
 
 Transparent source examples use `output/groel_rotation_alpha/frames` and
 `output/hexokinase_closure_alpha/frames`; ATP uses `output/atp_synthase_motor/frames`.
-The gallery uses 60 samples totaling five seconds at 12 fps average, quality-90 color and exact
+The three README loops each use 60 samples totaling five seconds at 12 fps average, quality-90 color and exact
 source alpha. Fixed canvases are 480 x 720 ATP, 640 x 480 GroEL and 360 x 540 hexokinase. See
 [atp_synthase_gallery.md](../active_plans/reports/atp_synthase_gallery.md) for crops and checks.
 A preview uses one union crop across the full motion, including outlines and labels, with one
@@ -39,8 +57,12 @@ coverage. Inspect all decoded frames and composites over light
 and dark backgrounds. Actual browser motion, reduced-motion fallback and replay remain separate
 acceptance checks; a synthetic codec pass does not establish them.
 
-The helper overwrites these generated media files in the frame directory's parent. Preserve edits
-elsewhere. Keep the input frames and native sessions until delivery and reproduction checks pass.
+The [trypsin preview](../../examples/showcase/README.md#look-inside-a-pocket) uses every
+other frame at half size, giving 80 frames at 8 fps. The classroom gallery itself plays
+the full MP4s. See the [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)
+for the measured durations and Chrome results.
+
+Keep the input frames and native sessions until delivery and reproduction checks pass.
 Modern FFmpeg versions can differ in animated WebP decoding; Pillow is also used to inspect frame
 count and per-frame durations. GIF palette conversion can introduce color changes and larger files.
 

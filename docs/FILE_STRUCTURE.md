@@ -1,0 +1,67 @@
+# File structure
+
+## Top-level layout
+
+| Location | What lives here |
+| --- | --- |
+| [builders/](../builders/) | One runnable Python script per classroom animation |
+| [protein_animator/](../protein_animator/) | Importable Python functions for structures, cameras, rendering and delivery |
+| [examples/](../examples/) | Input manifests, galleries, teaching notes and specialized examples |
+| [tools/](../tools/) | Standalone utilities, including [encode_loop.py](../tools/encode_loop.py) |
+| [devel/](../devel/) | Maintainer scripts for browser setup and README previews |
+| [tests/](../tests/) | Repository checks, geometry tests and media checks |
+| [docs/](.) | Guides, decisions, verification reports and selected previews |
+
+[source_me.sh](../source_me.sh) sets up Python imports from the checkout root.
+[pip_requirements.txt](../pip_requirements.txt) lists the Python dependencies.
+[package.json](../package.json) declares the JavaScript dependencies for Mol* and Playwright.
+
+## Example directories
+
+- [examples/showcase/](../examples/showcase/) holds the downloader, hashes, collection
+  command and twelve-card gallery. [examples/quaternary/](../examples/quaternary/) holds
+  a second page for comparing hemoglobin with a collagen-like peptide.
+- [examples/groel_rotation/](../examples/groel_rotation/) contains the short and course
+  rotations. Its [oxillustrate.json](../examples/groel_rotation/oxillustrate.json) also
+  supplies the starting scene for the classroom builders.
+- [examples/atp_synthase_motor/](../examples/atp_synthase_motor/),
+  [examples/hexokinase_closure/](../examples/hexokinase_closure/) and
+  [examples/appearance_3n0g/](../examples/appearance_3n0g/) each keep their own preparation
+  or rendering scripts. [render_molstar.mjs](../examples/render_molstar.mjs) serves the Mol*
+  examples.
+
+## Generated artifacts
+
+[.gitignore](../.gitignore) excludes `output/`. The gallery pages resolve media relative
+to their locations. Keep the two output directories side by side when copying them.
+
+| Path under `output/` | Contents |
+| --- | --- |
+| `inputs/` | Original RCSB mmCIF downloads, including expanded assemblies where requested |
+| `showcase/index.html` | All twelve animations |
+| `showcase/<ID>/` | Ten individual builds, each with a generated `selected.cif` |
+| `quaternary/index.html` | Two-structure comparison |
+| `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |
+| `biochem_groel/` | Separate 20-second course rotation |
+
+Each classroom build contains `frames/`, `scenes/`, `render.json`, `poster.webp`,
+`animation.mp4`, `animation.webp` and `animation.gif`. Selected documentation assets live
+in [screenshots/](screenshots/) and beside the original examples.
+
+## Where to add work
+
+- Start a new molecule beside [build_trypsin.py](../builders/build_trypsin.py).
+  Keep shared functions in [protein_animator/](../protein_animator/). See
+  [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) for the call sequence.
+- Add the source hash to [inputs.sha256](../examples/showcase/inputs.sha256) and record
+  selections and verification in [showcase/README.md](../examples/showcase/README.md).
+- Keep one-time checks in `output/` or `tests/_temp/`. Use [PYTEST_STYLE.md](PYTEST_STYLE.md)
+  to decide what belongs in [tests/](../tests/).
+
+## Documentation map
+
+Start at [README.md](../README.md) for previews and a first render. Follow
+[INSTALL.md](INSTALL.md) for prerequisites, [USAGE.md](USAGE.md) for commands and
+[TOOLS.md](TOOLS.md) for renderer guides. [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
+explains what to verify. [active_plans/reports/](active_plans/reports/) holds the detailed
+records for earlier examples.

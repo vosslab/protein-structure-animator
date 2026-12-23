@@ -12,7 +12,7 @@ The existing hexokinase example and its native state handoff remain unchanged.
 
 ## Native browser invocation
 
-Install current npm dependencies and Playwright browsers using [TOOLS.md](../TOOLS.md).
+Install current npm dependencies and Playwright browsers using [INSTALL.md](../INSTALL.md).
 The examples load the installed Mol* viewer bundle into a temporary Chromium page and use its
 native structure builders, representations, camera, screenshot and snapshot APIs:
 

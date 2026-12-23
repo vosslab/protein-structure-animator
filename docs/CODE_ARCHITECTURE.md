@@ -1,0 +1,90 @@
+# Code architecture
+
+## Overview
+
+Each classroom animation has a runnable script in [builders/](../builders/). The script
+chooses a structure, colors and motion. The Python library in
+[protein_animator/](../protein_animator/) handles work the builders share. The library
+does not import builders. A single clip and the full gallery use the same `build(binary)`
+function for each molecule.
+
+## Major components
+
+- [source_me.sh](../source_me.sh) puts the checkout root on `PYTHONPATH` so a directly
+  invoked script can import the library. [cli.py](../protein_animator/cli.py) resolves
+  the required `--illustrate` executable.
+- [examples/showcase/render.py](../examples/showcase/render.py) calls the twelve builders
+  in order, then copies the two HTML pages into their output directories. The pages play
+  local MP4s. A single builder produces its own media without assembling either page.
+- [structures.py](../protein_animator/structures.py) checks the original file hash and
+  selects atom rows with Biopython. [views.py](../protein_animator/views.py) creates the
+  native JSON scenes and invokes the external Rust renderer once per frame.
+- [native.py](../protein_animator/native.py) supplies NumPy rotation and framing math,
+  SHA-256 hashing and Pillow canvas restoration. Both GroEL scripts also use it.
+- [delivery.py](../protein_animator/delivery.py) runs [tools/encode_loop.py](../tools/encode_loop.py)
+  as a command. The encoder checks the PNG sequence, calls FFmpeg and saves the poster.
+  This keeps the encoder usable on its own, as described in
+  [tools/TOOLS_README.md](../tools/TOOLS_README.md).
+
+## Data flow through trypsin
+
+1. [download_inputs.sh](../examples/showcase/download_inputs.sh) fetches missing mmCIF
+   files and checks [inputs.sha256](../examples/showcase/inputs.sha256).
+   [build_trypsin.py](../builders/build_trypsin.py) requests `output/inputs/3PTB.cif`.
+2. The library drops waters and zero-occupancy rows. It writes `selected.cif` under
+   `output/showcase/3PTB/` and compares every selected atom field after reading it back.
+   Hemoglobin and collagen use a different handoff. Their native scenes omit unwanted
+   residues while the renderer reads the original files directly.
+3. The builder points the camera at benzamidine and offsets the viewing angle by 26 degrees.
+   A 22-degree swing to either side keeps the pocket visible. The atoms stay fixed.
+4. The library starts from [oxillustrate.json](../examples/groel_rotation/oxillustrate.json).
+   It sets a transparent background, atom rules, orientation and framing. Each rotation
+   has determinant +1, preserving handedness. One origin, scale and depth cover the motion.
+5. The renderer trims each PNG. The library pastes it at the recorded crop origin on a
+   640 x 640 transparent canvas. One padded rectangle enclosing all frames then sets the
+   final size. Centering each trimmed frame separately would make the molecule drift.
+6. The library compares the coordinate and renderer hashes before and after rendering.
+   If either changed, it stops before encoding. Otherwise the encoder receives 160 frames
+   at 16 fps. The library writes the saved hashes, selected atom count, crop, size and timing
+   to `render.json`. Here the coordinate hash identifies `selected.cif`. The manifest
+   identifies the deposit.
+
+## Other animation paths
+
+- [examples/groel_rotation/README.md](../examples/groel_rotation/README.md) covers two
+  rotation scripts. Both validate the expanded assembly with
+  [groel.py](../protein_animator/groel.py). The course version checks its frames through
+  the encoder CLI and uses its own FFmpeg command for a 20-second WebP.
+- [examples/atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md)
+  describes how the rotor changes coordinates while the camera stays fixed. The example
+  keeps the full structures separate from the cutaway used for display.
+- [examples/hexokinase_closure/README.md](../examples/hexokinase_closure/README.md)
+  uses ChimeraX to prepare a multi-model PDB trajectory. Glucose remains a separate
+  structure. [render_molstar.mjs](../examples/render_molstar.mjs) runs Mol* in Chromium
+  through Playwright and saves frames and editable viewer state.
+
+## Testing and verification
+
+[test_oxillustrate_rotation.py](../tests/test_oxillustrate_rotation.py) checks rotation
+and framing. [test_encode_loop.py](../tests/test_encode_loop.py) checks frame numbering.
+[e2e_encode_alpha.py](../tests/e2e/e2e_encode_alpha.py) exercises real codecs on synthetic
+frames. These checks address different questions from a visual inspection or slideshow test.
+
+The [showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
+records structural selections, a visual correction, decoding, Chrome playback and a
+complete rebuild. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for the evidence to
+collect when adapting a builder.
+
+## Extension points
+
+Start with the closest builder. Keep the molecule's omissions, colors, teaching view and
+timing there. Add its reviewed input to [inputs.sha256](../examples/showcase/inputs.sha256).
+For the gallery, import and call the builder in [render.py](../examples/showcase/render.py).
+Add its PDB ID, title, topic and question to the rows in
+[index.html](../examples/showcase/index.html) and update the visible collection count.
+See [FILE_STRUCTURE.md](FILE_STRUCTURE.md) for file placement.
+
+## Known gaps
+
+Verify the classroom clips in an Impress slideshow before claiming support for that
+delivery. The earlier GroEL and ATP playback results apply to those particular files.

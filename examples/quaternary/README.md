@@ -8,7 +8,7 @@ views have independent scales. Neither shows assembly, oxygen binding or conform
 ## Molecular selections
 
 Both original mmCIF files specify assembly 1 by identity. The renderer reads them directly.
-The script checks the exact input hashes before applying the reviewed selections. Neither record
+Each builder checks its input hash before applying the reviewed selections. Neither record
 lists alternate atom positions or flagged mutations. Missing coordinates stay missing.
 
 - [Human deoxyhemoglobin, 2HHB](https://www.rcsb.org/structure/2HHB) has alpha chains A and C
@@ -23,20 +23,22 @@ lists alternate atom positions or flagged mutations. Missing coordinates stay mi
 
 ## Render the pair
 
-Use the [native build instructions](../../docs/tools/OXILLUSTRATE.md) and FFmpeg. Adjust the
-binary path for your checkout. From the repository root run
+Follow [INSTALL.md](../../docs/INSTALL.md) and set `illustrate` to the renderer's path.
+The shared downloader fetches missing inputs for all twelve classroom examples. These
+commands run just [build_hemoglobin.py](../../builders/build_hemoglobin.py) and
+[build_collagen.py](../../builders/build_collagen.py) from the repository root.
 
 ```bash
-mkdir -p output/inputs
-curl -fL https://files.rcsb.org/download/1BKV.cif -o output/inputs/1BKV.cif
-curl -fL https://files.rcsb.org/download/2HHB.cif -o output/inputs/2HHB.cif
-source source_me.sh && python3 builders/build_hemoglobin.py \
-  --illustrate ../RUST/goodsell-oxillustrate-rs/target/release/illustrate
-source source_me.sh && python3 builders/build_collagen.py \
-  --illustrate ../RUST/goodsell-oxillustrate-rs/target/release/illustrate
+bash examples/showcase/download_inputs.sh
+source source_me.sh && python3 builders/build_hemoglobin.py --illustrate "$illustrate"
+source source_me.sh && python3 builders/build_collagen.py --illustrate "$illustrate"
 cp examples/quaternary/index.html output/quaternary/
 ```
 
 Open `output/quaternary/index.html`. Each PDB directory holds native scenes, crop metadata,
 RGBA frames, a poster, transparent WebP, white MP4 and GIF, and a render record. One fixed
 origin and scale per structure, proper rotations and a single padded crop preserve registration.
+
+See the [collection verification](../showcase/README.md#verification-on-2026-12-23) for
+reproduction and playback evidence. Chrome also played both clips on the comparison page,
+held both timestamps when paused and advanced both on resume.

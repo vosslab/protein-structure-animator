@@ -8,10 +8,11 @@ Preview: [preview.webp](preview.webp).
 
 ## Reproduce
 
-Start at the repository root with the installations in [TOOLS.md](../../docs/TOOLS.md):
+Follow the Mol* and ChimeraX setup in [INSTALL.md](../../docs/INSTALL.md).
+On first use, run `bash examples/download_inputs.sh` for the original structures.
+Prepare the trajectory and render the loop from the repository root.
 
 ```bash
-bash examples/download_inputs.sh
 /Applications/ChimeraX-1.10.1.app/Contents/bin/ChimeraX --nogui --exit examples/hexokinase_closure/prepare.py
 node examples/render_molstar.mjs hexokinase_closure
 source source_me.sh && python3 tools/encode_loop.py output/hexokinase_closure/frames
