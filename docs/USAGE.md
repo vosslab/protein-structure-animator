@@ -25,6 +25,10 @@ ten seconds. The other files in that directory serve different purposes.
 | `poster.webp` | Transparent first frame for a static slide |
 | `render.json` | Source and executable hashes, atom count, crop, dimensions and timing |
 
+In LibreOffice Impress, insert one MP4 per slide. Only the first movie played when we
+put all twelve on one slide. Use the [browser gallery](#compare-several-molecules) for
+side-by-side motion. See the [playback notes](tools/MEDIA.md#check-each-delivery-separately).
+
 [examples/showcase/README.md](../examples/showcase/README.md) pairs every builder with its
 PDB ID. Substitute the script you want. Hemoglobin and collagen write to
 `output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other ten use

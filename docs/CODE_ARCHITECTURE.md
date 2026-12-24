@@ -84,8 +84,8 @@ and framing. [test_encode_loop.py](../tests/test_encode_loop.py) checks frame nu
 frames. These checks address different questions from a visual inspection or slideshow test.
 
 The [showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
-records structural selections, a visual correction, decoding, Chrome playback and a
-complete rebuild. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for the evidence to
+records structural selections, visual corrections, decoding, browser and Impress playback
+and a complete rebuild. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for the evidence to
 collect when adapting a builder.
 
 ## Extension points
@@ -99,5 +99,5 @@ See [FILE_STRUCTURE.md](FILE_STRUCTURE.md) for file placement.
 
 ## Known gaps
 
-Verify the classroom clips in an Impress slideshow before claiming support for that
-delivery. The earlier GroEL and ATP playback results apply to those particular files.
+Only the first video played when all twelve classroom MP4s shared one slide in Impress.
+Use one movie per slide or compare clips in the HTML gallery.

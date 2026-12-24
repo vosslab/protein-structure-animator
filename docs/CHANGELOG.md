@@ -22,7 +22,8 @@
   during encoding could otherwise put the wrong executable hash in `render.json`.
 - Document the builders and library with a trypsin quick start, setup guide, file map
   and input-to-media walkthrough. Add a labeled overview and a gallery screenshot.
-  Clarify the two downloaders and verify both local galleries in Chrome.
+  Clarify the two downloaders and verify both local galleries in Chrome. Record the
+  Impress check and recommend one classroom MP4 per slide.
 - Complete the switch to type-aware Oxlint with `oxlint-tsgolint` and one TypeScript compiler.
   Remove obsolete configuration, dependencies, cache cleanup and lint audits. Move the Mol*
   browser globals and CLI logging rules into the local Oxlint configuration.

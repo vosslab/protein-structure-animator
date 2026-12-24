@@ -128,6 +128,15 @@ compares every field of the selected atom table after writing and reloading `sel
   WebPs loop continuously. WebPs retained transparent margins. All 48 classroom media files
   were under 20 MiB.
 - Chrome played all twelve local MP4s. Checked pause, four filters, enlargement, resume
-  and reduced-motion start. On a local rendering of the README, the twelve classroom
-  previews and three earlier loops continued past their first cycle. Reduced motion
-  selected stills. Impress playback of the classroom clips remains untested.
+  and reduced-motion start. A second hemoglobin build replaced an earlier 300-frame
+  sequence with 150 frames and left unrelated files in place.
+- On a local rendering of the README, Chrome 159 and Firefox 162 played all fifteen
+  loops past the first cycle and selected stills for reduced motion. The four tables
+  fit desktop and phone widths. All twelve classroom previews retained transparent
+  margins, and the largest preview was 1.89 MiB.
+- LibreOffice Impress 26.8.4.1 on macOS played all twelve embedded MP4s in a windowed
+  slideshow with one movie per slide. The slides advanced every four seconds.
+  Captures showed changing views on each slide. With all twelve movies on a single
+  slide, only the first (DNA) moved during a 17-second check. Use the browser for
+  side-by-side animation. These samples establish visible motion. They do not measure
+  exact playback speed or confirm a full loop in Impress.

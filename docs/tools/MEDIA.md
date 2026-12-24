@@ -102,11 +102,11 @@ FFmpeg; inspect GIF/WebP frame count, total duration, dimensions and loop flags 
 Then check real browser image animation and MP4 playback. A browser's successful image load alone
 does not establish animation playback.
 
-LibreOffice Impress slideshow is a separate check. Its media support depends on the installed
-application and operating system. Animated GIF is the first teaching-slide candidate; WebP can
-import as a still, and MP4 playback can depend on system codecs. In LibreOffice 26.2.7.3 on macOS,
-the tested GIF and MP4 probes visibly played in slideshow mode, while animated WebP embedded as an
-ODP image shape showed a blank area. This is specific to that insertion route and installation.
-GIF pacing appeared slower than MP4, so prefer MP4 when paced presentation matters; the actual
-slideshow frame rate was not measured. Record the observed application and format rather than
-claiming support from successful encoding or a document import.
+In LibreOffice Impress, start with **one MP4 per slide**. On macOS with Impress 26.8.4.1,
+all twelve classroom movies played individually in a windowed slideshow. When all twelve
+shared one slide, only the first started. Use the HTML gallery to play several at once.
+
+Media support depends on the installation. In [earlier tests](../active_plans/reports/impress_verification.md)
+with LibreOffice 26.2.7.3 on macOS, GIF and MP4 played. An animated WebP embedded as an
+ODP image shape showed a blank area. GIF pacing appeared slower than MP4. Neither test
+measured the slideshow frame rate.

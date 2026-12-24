@@ -305,9 +305,9 @@ source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustra
 ```
 
 Open `output/showcase/3PTB/animation.mp4`. Watch the pink ligand stay in the pocket as the
-blue protein turns. The coordinates stay fixed throughout the 160 frames. For a colored slide
-background, use the transparent `animation.webp` or `poster.webp` in the same folder.
-The MP4 and GIF have white backgrounds.
+blue protein turns. The coordinates stay fixed throughout the 160 frames. MP4 and GIF
+have white backgrounds. For a transparent loop in a browser, open `animation.webp`.
+Use `poster.webp` for a transparent still.
 
 ## Build the classroom gallery
 
@@ -325,10 +325,13 @@ two clips from it. The pair also has a separate comparison at `output/quaternary
 
 See [examples/showcase/README.md](examples/showcase/README.md) for classroom questions
 and [examples/quaternary/README.md](examples/quaternary/README.md) for the two-structure
-comparison. The [collection verification](examples/showcase/README.md#verification-on-2026-12-23) covers Chrome
-playback. Test the clips in your presentation software before class. Earlier GroEL and ATP
-synthase MP4s played in Impress, while an animated WebP inserted as an image appeared blank
-in an earlier test. See [docs/tools/MEDIA.md](docs/tools/MEDIA.md).
+comparison.
+
+**Showing these in class?** Use one MP4 per slide in LibreOffice Impress. All twelve
+played that way on our Mac. With twelve movies on one slide, only the first moved.
+Use the browser gallery for simultaneous playback. See the
+[playback checks](examples/showcase/README.md#verification-on-2026-12-23) and
+[media guide](docs/tools/MEDIA.md).
 
 ## Choose a workflow
 

@@ -23,7 +23,7 @@ See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for what to check before teac
 with a clip. Each example records its own scientific interpretation and limits.
 
 - [examples/showcase/README.md](../examples/showcase/README.md#verification-on-2026-12-23)
-  records selections, visibility, decoded media, Chrome playback and sampled fresh renders.
+  records selections, visibility, decoding, browser and Impress playback and sampled fresh renders.
 - [oxillustrate_integration.md](active_plans/workstreams/oxillustrate_integration.md)
   covers the original 3N0G still and GroEL turn.
 - [atp_synthase_alpha.md](active_plans/workstreams/atp_synthase_alpha.md) records the
