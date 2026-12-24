@@ -4,6 +4,19 @@
 
 ### Additions and New Features
 
+- Add seven connected, protein-centered DNA replication chapters for origin opening, fork opening,
+  priming, leading synthesis, lagging synthesis, maturation and termination. Add a named native
+  pose registry, shared DNA and RNA drawing primitives, individual builders and a chaptered film.
+- Add [replication teaching notes](../examples/replication/README.md) and a structural record for
+  the five new chapters. Keep deposited protein geometry, authored substrate drawings and staged
+  motion distinct.
+
+- Show how two helicases load at the [replication origin](../examples/replication_origin/README.md).
+  Pair a close-up of the DnaB-DnaC complex with a diagram of strand entry.
+  Follow helicase into the fork and reveal the DNA inside gyrase after it docks.
+  Share pose selection, frame export and preview timing between the two builders.
+  Add the 18-second loop and a reduced-motion still to the README.
+
 - Open a bacterial replication fork with schematic DNA, DnaB helicase and a gyrase core.
   Use native Rust SVG poses for a standalone vector loop, an editable still and slide media.
   Add the [animation](../README.md#opening-a-dna-replication-fork) and reduced-motion
@@ -17,10 +30,20 @@
 
 ### Fixes and Maintenance
 
-- Show overlapping enzyme arrivals and continuous fork movement during stress relief.
-  Distinguish activity at the same time from synchronized binding in the
-  [teaching notes](../examples/replication_fork/README.md#how-the-enzymes-cooperate).
-  Use the course labels Helicase and Topoisomerase.
+- Anchor primase, polymerases, clamp and ligase to the same primer or nick coordinates used by the
+  strand drawings. Correct premature primer appearance, reversed growth arrows and protein-label
+  collisions found in first visual pilots.
+- Reject editable-still names that would overwrite native pose SVG files. Reuse the selected still
+  for the vector fallback, full-size poster and reduced-motion README preview.
+- Build the chaptered replication MP4 from PNG frames and hold each completed state at a chapter
+  boundary. This avoids replaying the previous chapter's opener before the next teaching event.
+
+- Offset the DNA backbones to show wide major and narrow minor grooves. Label
+  both in the opening shot and export that view as an editable SVG.
+- Keep the visible duplex paired until helicase arrives. Show paired DNA passing
+  through a cutaway of topoisomerase as the turns spread out. Update the
+  [teaching notes](../examples/replication_fork/README.md#how-the-enzymes-cooperate)
+  and both README previews.
 - Use the main Rust `illustrate` command for SVG export and keep both editable enzyme
   drawings. All classroom builders now take the same `--illustrate` argument.
 - Rebuild the twelve gallery loops with the renderer's vector shading and hierarchical

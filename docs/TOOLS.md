@@ -5,7 +5,7 @@ Choose other tools according to the representation and the motion you want to te
 
 | Goal | Tool guide | Example |
 | --- | --- | --- |
-| Combine drawn DNA with two protein structures | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication fork](../examples/replication_fork/README.md) |
+| Combine drawn DNA with reviewed protein poses | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication series](../examples/replication/README.md) |
 | Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Twelve structures in motion](../README.md#twelve-structures-in-motion) |
 | Show a complete assembly at two speeds | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [groel_rotation/README.md](../examples/groel_rotation/README.md) |
 | Turn a rotor inside a stationary cutaway | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md) |
@@ -23,8 +23,9 @@ shared by the classroom builders and GroEL.
 See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for what to check before teaching
 with a clip. Each example records its own scientific interpretation and limits.
 
-- [Replication fork](../examples/replication_fork/README.md#verification-on-2026-12-23)
-  checks native SVG poses, the schematic helix, browser animation and the slide loop.
+- [Replication series](../examples/replication/README.md) identifies the seven lessons and links
+  the structure record. Run the evidence checks in [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
+  after a fresh delivery build.
 - [examples/showcase/README.md](../examples/showcase/README.md#verification-on-2026-12-23)
   records selections, visibility, decoding, browser and Impress playback and sampled fresh renders.
 - [oxillustrate_integration.md](active_plans/workstreams/oxillustrate_integration.md)

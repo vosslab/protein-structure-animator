@@ -35,7 +35,7 @@ coordinate checks.
 The [replication fork](../../examples/replication_fork/README.md) calls `illustrate`
 with an input mmCIF, a scene JSON and an `.svg` output path. Ambient lighting and
 hierarchical outlines are part of the vector artwork. See the
-[build command](../INSTALL.md#svg-tools-for-the-replication-fork).
+[build command](../INSTALL.md#svg-tools-for-the-replication-series).
 
 The export trims the SVG viewBox while leaving the circle coordinates in the full
 canvas. [svg.py](../../protein_animator/svg.py) uses those positions to keep the

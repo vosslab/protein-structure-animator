@@ -36,9 +36,9 @@ The [gallery previews](../README.md#twelve-structures-in-motion) use the build w
 help lists vector as the default style. See [OXILLUSTRATE.md](tools/OXILLUSTRATE.md)
 for the scene format.
 
-### SVG tools for the replication fork
+### SVG tools for the replication series
 
-The [fork](../examples/replication_fork/README.md) uses the same `illustrate` executable.
+The [replication series](../examples/replication/README.md) uses the same `illustrate` executable.
 Check that its help lists SVG output. [librsvg](https://gnome.pages.gitlab.gnome.org/librsvg/)
 renders the completed drawing for slides.
 Install `rsvg-convert` on your path. On macOS, `brew install librsvg` provides the command.
@@ -54,7 +54,8 @@ rsvg-convert --version
 Both downloaders keep original structures in `output/inputs/` and check SHA-256 hashes.
 The commands serve different examples.
 
-- For the twelve gallery builders and the fork, run `bash examples/showcase/download_inputs.sh`.
+- For the twelve gallery builders and the seven replication chapters, run
+  `bash examples/showcase/download_inputs.sh`.
   It fetches missing files and checks every entry in
   [inputs.sha256](../examples/showcase/inputs.sha256). Continue to [USAGE.md](USAGE.md).
 - For GroEL, ATP synthase, hexokinase or 3N0G, run `bash examples/download_inputs.sh`

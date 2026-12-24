@@ -7,16 +7,22 @@
 [![Gold helicase at the fork and purple topoisomerase on the tighter duplex ahead](../../docs/screenshots/replication_fork_poster.webp)](../../docs/screenshots/replication_fork_demo.webp)
 <!-- screenshots:end -->
 
+See [how the helicases load](../replication_origin/README.md) before following this fork.
+The [seven-step teaching guide](../replication/README.md#opening-a-dna-replication-fork)
+continues from this fork through priming, synthesis and chromosome separation.
+
 ## What to watch
 
-Watch the gold helicase while the purple topoisomerase relieves strain.
-Does the fork stop moving when the bracket starts to widen?
+First compare the wide major groove with the narrow minor groove.
+Where do the strands separate? Follow a turn of DNA ahead of the fork.
+What happens to its width when the purple enzyme grips both strands?
 
 | Time | Follow the DNA |
 | --- | --- |
-| 0-3 s | A short stretch opens. Helicase encircles the lower strand as topoisomerase binds paired DNA ahead. |
-| 3-8 s | The fork moves right. The solid bracket spans one turn. The dashed end shows its starting width. |
-| 8-11 s | The bracket widens as topoisomerase relieves strain. Helicase keeps separating the strands. |
+| 0-2.5 s | All visible DNA stays paired as gold helicase reaches the left edge. |
+| 2.5-6 s | Helicase separates the strands. The bracket narrows as the turns crowd together. |
+| 6-8 s | Purple topoisomerase grips the paired DNA ahead. Look for both strands in the cutaway. |
+| 8-11 s | The bracket widens toward the dashed mark for the original width. Helicase keeps moving. |
 | 11-14 s | The spacing holds as the fork advances. The scene fades for replay. |
 
 ## How the enzymes cooperate
@@ -29,7 +35,9 @@ The purple enzyme is DNA gyrase, a bacterial type II topoisomerase.
 
 **Opening the origin.** Negative supercoiling helps the strands separate at the origin.
 In *E. coli*, DnaA opens a short region and DnaC helps load DnaB onto exposed DNA.
-The clip leaves these proteins and the opposite fork out of view. See
+The clip starts downstream of that opening. The gold enzyme enters the picture
+already loaded. Its entrance represents arrival at the visible DNA segment.
+The origin, loading proteins and opposite fork are offscreen. See
 [origin opening](https://pubmed.ncbi.nlm.nih.gov/11254972/) and
 [helicase loading](https://pmc.ncbi.nlm.nih.gov/articles/PMC3189269/).
 
@@ -41,9 +49,15 @@ showed that topoisomerase IV can also support fork movement in *E. coli*.
 
 **What the timing means.** [Live-cell imaging](https://pmc.ncbi.nlm.nih.gov/articles/PMC6326794/)
 found gyrase enriched near active forks. The study measured proximity and binding
-duration. It did not establish synchronized loading with helicase. Overlapping arrivals
-illustrate the two jobs happening together. One purple protein stands in for the activity
-of several gyrase molecules.
+duration. It did not establish synchronized loading with helicase. The staged delay gives
+students time to see extra twist build up before relief begins. One purple protein
+stands in for the activity of several gyrase molecules.
+
+**Reading the grooves.** The two backbones of [B-DNA](https://pmc.ncbi.nlm.nih.gov/articles/PMC8465297/)
+leave unequal gaps around the helix. The opening marks span the wider and narrower
+gaps between the strands facing you. The drawing offsets the backbones by 32 degrees
+each from opposite positions to exaggerate the difference at classroom size.
+The marks fade before unwinding begins.
 
 **Reading the bracket.** DNA can store strain as extra twist of the strands or as
 writhe, where the whole duplex coils around itself. The diagram exaggerates only
@@ -70,6 +84,7 @@ Find the following in `output/replication_fork/`.
 | File | Use |
 | --- | --- |
 | `animation.svg` | Self-contained browser animation at 10 fps with a still fallback |
+| `grooves.svg` | Editable opening view with both grooves labeled |
 | `fork.svg` | Editable drawing of both enzymes at eight seconds |
 | `animation.mp4` | H.264 video on white at 20 fps for a slide |
 | `animation.webp`, `animation.gif` | Transparent quality-95 WebP and white-background GIF |
@@ -99,10 +114,12 @@ paths are independent illustration choices. No measured trajectory connects them
 The [SVG library](../../protein_animator/svg.py) places the projected binding sites
 on a 1280 x 640 canvas. The builder draws a right-handed helix with one continuous
 path per backbone, changes which strand passes in front and leaves the duplex to the
-right of gyrase fixed. The diagram uses screen units. Labels show polarity along the
-displayed segment. Protein silhouettes cover the schematic strands at the binding sites.
+right of the binding region fixed. The diagram uses screen units. Labels show polarity along the
+displayed segment. The camera moves in on helicase, then pulls back for gyrase.
+The duplex narrows near gyrase. Once the core docks at 7.5 seconds, two cutaways
+reveal the strands under a central bridge. These windows are an illustration aid.
 
-## Verification on 2026-12-23
+## Initial structural checks
 
 - **Source selection.** Both records report unmutated proteins. The six DnaB chains
   supply 2,552 alpha carbons. The four gyrase chains supply 1,416. The deposits list
@@ -111,21 +128,12 @@ displayed segment. Protein silhouettes cover the schematic strands at the bindin
   against the original coordinates with hidden disks retained for this check.
   Differences were under 0.001 SVG unit after rounding. Both camera rotations have
   determinant +1. All visible circles in the editable still mapped back to their chains.
-- **Appearance.** Inspected the developing fork, overlapping arrivals, bracket and restart.
-  The bracket spans 182 screen units at rest, about 145 at peak compression and 182
-  after relief. The direction arrow waits until there is room between the strands.
-- **Media.** Decoded the full MP4, WebP, GIF and README preview. Each ran for 14 seconds.
-  Alpha matched all 280 source frames, all 140 resized preview samples and both stills.
-  WebP combined identical frames during holds. The full-size WebP uses 17.8 MiB
-  at quality 95. The README preview uses 6.96 MiB at quality 90.
-- **Playback.** Chrome 159 and Firefox 162 played the vector loop and selected the
-  README still with reduced motion enabled. Checked the local README at desktop and
-  phone widths. One live pass sampled 140 of 140 states in Chrome and 138 in Firefox.
-  Seeking in Firefox reached all 140. Use the 20 fps MP4 for smoother slide playback.
-  LibreOffice Impress 26.8.4.1 on macOS played that file and restarted it in a windowed
-  slideshow with looping enabled.
-- **Rebuild.** Built `illustrate` from the sibling checkout, verified the input
-  hashes and ran the builder in a fresh process with an empty output folder. This run
-  used `illustrate` 26.12.0 with SVG output, Python 3.12.16, librsvg 2.63.5 and FFmpeg 9.1.
+- **Appearance.** Checked the labeled grooves at the paired start, helicase contact, cutaway and relief.
+  One turn spans 182 drawing units at rest, about 123 at peak compression and 182
+  after relief. The bracket measures the drawn helix outside the cutaway.
+- **Timing.** All 51 samples through 2.5 seconds have identical DNA geometry.
+
+The [seven-step teaching guide](../replication/README.md) carries the current series
+context and delivery instructions.
 
 Return to the [README showcase](../../README.md#opening-a-dna-replication-fork).

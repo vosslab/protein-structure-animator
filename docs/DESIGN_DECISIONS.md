@@ -22,21 +22,87 @@ authoritative code or contract document, rather than a person.
 **Owner.** <the authoritative code or contract doc>
 ```
 
+### Separate initiation from fork progression
+
+**Decision.** Use a wide origin view for two loading events. Zoom to the right-hand
+fork and revisit that fork separately for the twist prediction.
+
+**Why.** A side view of an opaque protein hides the gap through which DNA enters.
+Pair the experimental complexes with a diagram showing where the strand enters.
+
+**Consequence.** Keep the strand colors and travel directions consistent. Identify
+the species used as structural proxies and distinguish the staged motion from the
+experimental states. Let each builder choose its teaching still once so the SVG
+fallback and README poster show the same moment.
+
+**Owner.** [Origin builder](../builders/build_replication_origin.py) and
+[shared drawing functions](../protein_animator/replication.py).
+
 ### A schematic replication fork with native SVG proteins
 
 **Decision.** Draw the parental DNA and use Rust `illustrate` to export each enzyme
-pose as SVG. Overlap the enzymes' approaches and show one continuous fork advance.
+pose as SVG. Start the visible segment beyond the origin. Advance the fork only
+after helicase reaches the duplex. Show paired DNA through a cutaway of the gyrase core.
 
-**Why.** A pause before topoisomerase arrives suggests an obligatory wait. The evidence
-supports overlapping activity. The bracket shows how one turn of constrained DNA
-changes as helicase advances. Reusing the SVG poses keeps the vector loop under 20 MiB.
+**Why.** Students can follow separation at helicase and compare the width of one turn
+before and after gyrase binds. The fork keeps moving during relief. Origin opening
+and helicase loading take place outside the illustrated segment.
 
-**Consequence.** The protein scales and timing serve the diagram. Identify the structural
-sources, omissions and staged motion beside the example. Keep the fork separate from the
+**Consequence.** Offset the projected backbones around the helix to keep the two
+grooves distinct as the pitch changes. Mark the gaps between the front strands
+only during the opening view. The protein scales and timing serve the diagram.
+Identify the structural sources, omissions and staged motion beside the example. Keep the fork separate from the
 twelve single-structure gallery clips.
 
 **Owner.** [Fork builder](../builders/build_replication_fork.py) and
 [example notes](../examples/replication_fork/README.md).
+
+### A connected replication series
+
+**Decision.** Deliver seven independently runnable replication chapters in this order:
+origin, fork, priming, leading, lagging, maturation and termination. The chapter order is an
+implementation decision for the requested series.
+
+**Why.** Each stage needs room for its main protein action, while the ordered sequence gives
+instructors a coherent route from origin opening to chromosome separation.
+
+**Consequence.** Keep shared strand colors and polarity consistent across builders. Keep each
+chapter's scientific limits and source choices in
+[examples/replication/README.md](../examples/replication/README.md).
+
+**Owner.** [render.py](../examples/replication/render.py) and
+[README.md](../examples/replication/README.md).
+
+### Shared replication staging
+
+**Decision.** Store reviewed native protein poses in one named registry and draw common DNA and
+RNA geometry with shared synthesis primitives. Each teaching event remains in its own builder.
+
+**Why.** The same protein can recur at a defined molecular pivot with its reviewed author chains,
+optional asymmetric-unit selection, camera rotation, colors and scale. Strand polarity and primer
+appearance also need one durable representation across chapters.
+
+**Consequence.** Builders request named poses and place them on authored substrates. The shared
+export records each concrete native pose file and input hash. A selected editable still supplies the
+SVG fallback, full-size poster and reduced-motion README poster.
+
+**Owner.** [replication_proteins.py](../protein_animator/replication_proteins.py),
+[replication.py](../protein_animator/replication.py) and
+[synthesis.py](../protein_animator/synthesis.py).
+
+### A continuous classroom film
+
+**Decision.** Build a 104-second chaptered H.264 film directly from the seven PNG sequences.
+Hold the finished state during each standalone loop's replay second before cutting to the next
+chapter.
+
+**Why.** Directly joining standalone loop videos would show the opening state again at a chapter
+boundary, obscuring the completed teaching event.
+
+**Consequence.** The individual SVG, WebP and GIF deliveries retain their transparent replay
+seam. The chaptered MP4 uses the same recorded frame durations and names chapter starts for seeking.
+
+**Owner.** [render.py](../examples/replication/render.py).
 
 ### Fixed-aspect README motion previews
 

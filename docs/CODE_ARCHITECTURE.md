@@ -65,18 +65,23 @@ barrel. The second shows just residues 57-74. Both use the same origin, angle an
 blending with premultiplied alpha. This keeps the segment in place while the barrel fades.
 Myoglobin, crambin and triose phosphate isomerase use the same method.
 
-## Composing the replication fork
+## Composing the replication animations
 
-[build_replication_fork.py](../builders/build_replication_fork.py) uses two original
-mmCIF files. The Rust `illustrate` command writes an SVG for each distinct enzyme tilt.
-The SVG library keeps each binding site at the origin of its group and gives its
-gradients unique names. The builder can then move the group along the DNA without
-rendering the same protein again.
+The seven builders in [builders/](../builders/) stage origin, fork, priming, leading,
+lagging, maturation and termination. Each owns its lesson sequence and selects editable stills.
+[replication_proteins.py](../protein_animator/replication_proteins.py) maps a short role name to
+reviewed author chains, an optional asymmetric-unit choice, colors, pivot and camera. This keeps a
+reused protein registered consistently without merging the lessons into one builder.
 
-One function draws each moment of the [fork](../examples/replication_fork/README.md).
-The animated SVG references stored poses at 10 fps. The slide formats use PNGs rendered
-from the same drawings at 20 fps and the usual encoder. The two enzymes have independent
-illustration scales.
+[synthesis.py](../protein_animator/synthesis.py) draws directional DNA and RNA rails, termini,
+growth marks and the moving fork. [replication.py](../protein_animator/replication.py) places the
+native SVG poses, composes 20 fps PNG frames, writes the 10 fps vector loop and records source,
+renderer, role and concrete-pose provenance in `render.json`. It blocks editable still names that
+would overwrite a native pose and gives the selected still to the SVG fallback and README preview.
+
+[examples/replication/render.py](../examples/replication/render.py) launches all seven builders in
+fresh Python processes. It creates the 104-second chaptered MP4 from the PNG sequences, holding each
+completed scene through the loop replay second before the cut to the following chapter.
 
 ## Other animation paths
 

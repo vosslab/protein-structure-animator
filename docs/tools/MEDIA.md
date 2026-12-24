@@ -14,8 +14,13 @@ supply `--count` and `--fps` automatically.
 
 | Sequence | Frames | Frames per second | Duration |
 | --- | --- | --- | --- |
+| [Replication origin](../../examples/replication_origin/README.md) slide media | 360 | 20 | 18 seconds |
+| Replication origin animated SVG and README preview | 180 samples | 10 | 18 seconds |
 | [Replication fork](../../examples/replication_fork/README.md) slide media | 280 | 20 | 14 seconds |
 | Replication fork animated SVG and README preview | 140 samples | 10 | 14 seconds |
+| Replication priming, leading, lagging or maturation | 280 each | 20 | 14 seconds each |
+| Replication termination | 320 | 20 | 16 seconds |
+| Replication series film | 2,080 | 20 | 104 seconds |
 | ATP synthase, hexokinase or short GroEL | 125 | 25 | 5 seconds |
 | Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
 | Hemoglobin in `output/quaternary/2HHB/` | 150 | 10 | 15 seconds |
@@ -32,7 +37,10 @@ source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillu
 ```
 
 The standalone encoder writes H.264 MP4 with yuv420p and faststart, animated WebP,
-palette GIF and a static WebP poster. GIF and WebP request continuous looping.
+palette GIF and a static WebP poster. `--poster-frame` selects the zero-based source PNG used for
+the poster and defaults to frame 0. Replication builders pass their selected teaching frame, so
+their static delivery matches the SVG fallback and reduced-motion view. GIF and WebP request
+continuous looping.
 Enable repeat in the MP4 player. For the separate 20-second GroEL course version,
 [biochem.py](../../examples/groel_rotation/biochem.py) checks 500 frames, then runs
 FFmpeg itself to encode an opaque, lossy WebP at 25 fps.
@@ -65,9 +73,9 @@ acceptance checks; a synthetic codec pass does not establish them.
 
 ## Refresh the README loops
 
-Run the [classroom build](../USAGE.md#compare-several-molecules) or the separate
-[fork builder](../USAGE.md#open-a-replication-fork) first. Run the capture helper at
-the checkout root with Pillow's WebP support enabled.
+Run the [classroom build](../USAGE.md#compare-several-molecules) or the
+[replication series build](../USAGE.md#build-the-replication-series) first.
+Run the capture helper at the checkout root with Pillow's WebP support enabled.
 
 ```bash
 source source_me.sh && python3 devel/capture_readme_visuals.py
@@ -81,10 +89,9 @@ every frame. The other eleven use every second frame. This preserves each loop's
 duration at 8 or 10 fps. A selected frame shows
 the feature in the reduced-motion view, even when the first frame hides it.
 
-The [fork preview](../../README.md#opening-a-dna-replication-fork) keeps the full
-diagram at 896 x 448 pixels. It samples every second frame. Its reduced-motion image
-shows both enzymes at eight seconds. WebP may combine identical frames and retain their
-total display time.
+The seven [replication previews](../../README.md#opening-the-replication-origin) keep the full
+diagrams at 896 x 448 pixels. They sample every second frame. Their selected stills are the
+reduced-motion images. WebP may combine identical frames and retain their total display time.
 
 The [classroom gallery](../../examples/showcase/README.md) plays the full MP4s. Keep each
 showcase file under 20 MiB. The [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)

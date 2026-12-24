@@ -19,6 +19,9 @@ import subprocess
 import PIL.Image
 import PIL.features
 
+# local repo modules
+import examples.replication.render
+
 # ASVS 5.3.2: generated paths are fixed relative to this repository.
 ROOT = pathlib.Path(subprocess.run(
 	["git", "rev-parse", "--show-toplevel"], cwd=pathlib.Path(__file__).resolve().parent,
@@ -77,8 +80,10 @@ def save_pair(work: pathlib.Path, frames: list[PIL.Image.Image], durations: list
 #============================================
 def classroom_previews(work: pathlib.Path) -> None:
 	"""Preserve the builders' union crops and choose a useful still from each loop."""
+	for short_name, _ in examples.replication.render.CLIPS:
+		name = 'replication_' + short_name
+		classroom_preview(work, name, name, None)
 	for folder, name, still in (
-		("replication_fork", "replication_fork", 80),
 		("quaternary/2HHB", "hemoglobin", 38),
 		("quaternary/1BKV", "collagen", 75),
 		("showcase/1TIM", "isomerase", 14),
@@ -92,20 +97,29 @@ def classroom_previews(work: pathlib.Path) -> None:
 		("showcase/1GFL", "gfp", 40),
 		("showcase/1CRN", "crambin", 10),
 	):
-		directory = ROOT / "output" / folder
-		record = directory / "render.json"
-		if not record.is_file():
-			continue
-		render = json.loads(record.read_text())
-		step = 1 if render["fps"] == 10 else 2
-		size = (896, 448) if name == "replication_fork" else (192, 192)
-		frames = []
-		for i in range(0, render["frames"], step):
-			with PIL.Image.open(directory / "frames" / f"frame_{i:03d}.png") as image:
-				image.thumbnail(size, PIL.Image.Resampling.BICUBIC)
-				frames.append(image.copy())
-		durations = [1000 * step // render["fps"]] * len(frames)
-		save_pair(work, frames, durations, name + "_demo.webp", name + "_poster.webp", still)
+		classroom_preview(work, folder, name, still)
+
+
+#============================================
+def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | None) -> None:
+	"""Use a gallery sample index or the replication builder's selected source frame."""
+	directory = ROOT / "output" / folder
+	record = directory / "render.json"
+	if not record.is_file():
+		return
+	render = json.loads(record.read_text())
+	step = 1 if render["fps"] == 10 else 2
+	size = (192, 192)
+	if still is None:
+		still = render["preview_frame"] // step
+		size = (896, 448)
+	frames = []
+	for i in range(0, render["frames"], step):
+		with PIL.Image.open(directory / "frames" / f"frame_{i:03d}.png") as image:
+			image.thumbnail(size, PIL.Image.Resampling.BICUBIC)
+			frames.append(image.copy())
+	durations = [1000 * step // render["fps"]] * len(frames)
+	save_pair(work, frames, durations, name + "_demo.webp", name + "_poster.webp", still)
 
 
 #============================================

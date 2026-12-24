@@ -22,7 +22,7 @@ ten seconds. The other files in that directory serve different purposes.
 | `animation.mp4` | H.264 video on white for a player or slide deck |
 | `animation.webp` | Transparent browser loop at quality 95 |
 | `animation.gif` | Loop on white with a limited palette |
-| `poster.webp` | Transparent first frame for a static slide |
+| `poster.webp` | Transparent selected teaching frame for a static slide |
 | `render.json` | Source and executable hashes, atom count, crop, dimensions and timing |
 
 In LibreOffice Impress, insert one MP4 per slide. Only the first movie played when we
@@ -38,18 +38,21 @@ rebuild removes surplus numbered frames and scene files from the previous render
 If the input or renderer changes during frame rendering, the builder stops before
 encoding. Rerun that builder once both files are stable.
 
-## Open a replication fork
+## Build the replication series
 
-Use the [SVG tools](INSTALL.md#svg-tools-for-the-replication-fork) and the same classroom inputs.
+Use the [SVG tools](INSTALL.md#svg-tools-for-the-replication-series) and the reviewed inputs.
 
 ```bash
-source source_me.sh && python3 builders/build_replication_fork.py --illustrate "$illustrate"
+source source_me.sh && python3 -m examples.replication.render --illustrate "$illustrate"
 ```
 
-In `output/replication_fork/`, open `animation.svg` in a browser or insert
-`animation.mp4` into a slide. The editable `fork.svg` shows both enzymes at eight
-seconds. The [teaching notes](../examples/replication_fork/README.md) describe the
-schematic DNA, enzyme selections and movement.
+The command builds seven 20 fps loops and `output/replication/replication.mp4`, a 104-second
+chaptered H.264 film. Each chapter folder contains its animated SVG, MP4, WebP, GIF, poster,
+editable stills, native pose SVGs and `render.json`. The replication poster uses the same selected
+teaching frame as its SVG fallback. Run an individual builder when revising one lesson. The
+[replication teaching guide](../examples/replication/README.md) gives the sequence,
+teaching prompts and structural limits. [STRUCTURES.md](../examples/replication/STRUCTURES.md)
+records the selected deposits and omissions.
 
 ## Compare several molecules
 

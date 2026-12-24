@@ -58,3 +58,14 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
   of DNA replication. I prefer the Rust renderer's SVG output to its raster output.
 - Check the research on how topoisomerase relieves strain as helicase unwinds DNA.
   The timing can differ from the lecture slides.
+- Start with paired DNA and keep it paired until helicase arrives. Show topoisomerase
+  engaging the DNA so students can see what each enzyme does.
+- Make the major and minor grooves easy to see in the replication fork DNA.
+- Show origin opening and helicase loading in a separate animation for BIOL 301 Lecture
+  18C. Follow the right-hand fork into the helicase and topoisomerase example.
+- Make the proteins the focus of both animations. Keep this work in the animation
+  repository and leave the lecture slides out of scope.
+- Use the pre-production period to improve designs without maintaining legacy
+  interfaces. Try small experiments and compare results before settling on a design.
+- Complete all seven replication animations in this repository. Make proteins the stars of the
+  animations and leave the lecture slides out of scope.

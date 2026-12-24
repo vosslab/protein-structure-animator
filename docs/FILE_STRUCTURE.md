@@ -21,8 +21,11 @@
 - [examples/showcase/](../examples/showcase/) holds the downloader, hashes, collection
   command and twelve-card gallery. [examples/quaternary/](../examples/quaternary/) holds
   a second page for comparing hemoglobin with a collagen-like peptide.
-- [examples/replication_fork/](../examples/replication_fork/) explains the two structural
-  sources and the drawn DNA in the [fork builder](../builders/build_replication_fork.py).
+- [examples/replication/README.md](../examples/replication/README.md) gives the seven-chapter
+  teaching guide, structural record and series renderer.
+  [examples/replication_origin/README.md](../examples/replication_origin/README.md) and
+  [examples/replication_fork/README.md](../examples/replication_fork/README.md) retain their
+  chapter notes.
 - [examples/groel_rotation/](../examples/groel_rotation/) contains the short and course
   rotations. Its [oxillustrate.json](../examples/groel_rotation/oxillustrate.json) also
   supplies the starting scene for the twelve gallery builders.
@@ -41,7 +44,8 @@ to their locations. Keep the two output directories side by side when copying th
 | --- | --- |
 | `inputs/` | Original RCSB mmCIF downloads, including expanded assemblies where requested |
 | `showcase/index.html` | All twelve animations |
-| `replication_fork/` | Animated SVG, still, both enzyme SVGs and settings, frames, slide media and render record |
+| `replication_<chapter>/` | One replication chapter's SVG, stills, native poses, frames, media and render record |
+| `replication/replication.mp4` | Seven-chapter classroom film built from the recorded PNG frames |
 | `showcase/<ID>/` | Ten individual builds, each with a generated `selected.cif` |
 | `quaternary/index.html` | Two-structure comparison |
 | `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |

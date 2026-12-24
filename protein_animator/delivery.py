@@ -18,5 +18,10 @@ def check_frames(frames: pathlib.Path, count: int) -> tuple[int, int]:
 	return int(width), int(height)
 
 
-def encode(frames: pathlib.Path, count: int, fps: int) -> None:
-	subprocess.run(command(frames, count) + ['--fps', str(fps)], check=True)
+def encode(frames: pathlib.Path, count: int, fps: int, *, poster_frame: int = 0) -> None:
+	"""Encode media and retain the requested source frame as its static poster."""
+	if not 0 <= poster_frame < count:
+		raise ValueError(f'poster_frame must be from 0 through {count - 1}')
+	command_line = command(frames, count) + ['--fps', str(fps), '--poster-frame',
+		str(poster_frame)]
+	subprocess.run(command_line, check=True)

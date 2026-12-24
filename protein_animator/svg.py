@@ -21,7 +21,7 @@ def protein(binary: pathlib.Path, source: pathlib.Path, settings: pathlib.Path,
 	svg = drawing_path.read_text()
 	# Rust trims the viewBox but leaves all geometry in original canvas coordinates.
 	# Prefix the gradient and group IDs so two enzymes can share a document.
-	prefix = 'p' + source.stem + '-'
+	prefix = 'p' + settings.stem + '-'
 	svg = svg.replace('id="', f'id="{prefix}').replace('url(#', f'url(#{prefix}')
 	# Keep the native markup intact, dropping only the outer SVG viewport.
 	_, viewport = svg.split('<svg ', 1)
@@ -29,7 +29,7 @@ def protein(binary: pathlib.Path, source: pathlib.Path, settings: pathlib.Path,
 	shift = f"translate({-scene['width'] / 2} {-scene['height'] / 2})"
 	# Keep gradients outside the pose. Otherwise SVG <use> clones all of them on every tick.
 	definitions, end, drawing = body.rpartition('</defs>')
-	art = definitions + end + f'<g id="p{source.stem}" transform="{shift}">{drawing}</g>'
+	art = definitions + end + f'<g id="p{settings.stem}" transform="{shift}">{drawing}</g>'
 	return art
 
 

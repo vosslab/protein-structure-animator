@@ -3,7 +3,34 @@
 Biology instructors can turn published molecular structures into looping animations for slides.
 Watch a replication fork open, trace the base pairs in DNA or look inside a turning molecular motor.
 
+The seven-part replication story follows [origin opening](#opening-the-replication-origin),
+[fork opening](#opening-a-dna-replication-fork), [priming](#protecting-strands-and-making-primers),
+[leading-strand synthesis](#loading-a-clamp-and-extending-the-leading-strand),
+[Okazaki fragments](#making-okazaki-fragments), [maturation](#replacing-primers-and-sealing-nicks),
+and [chromosome separation](#converging-forks-and-separating-chromosomes).
+Watch the [104-second chaptered film and rebuild the series](
+examples/replication/README.md#watch-as-one-story).
+
 <!-- screenshots:begin (managed by screenshot-docs) -->
+
+## Opening the replication origin
+
+How can a protein ring surround a DNA strand with no free end?
+
+<a href="docs/screenshots/replication_origin_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_origin_poster.webp">
+    <img src="docs/screenshots/replication_origin_demo.webp" width="896"
+      alt="Green initiators open a bubble. A close-up shows a red loader opening a gold helicase ring around one strand.">
+  </picture>
+</a>
+
+Watch the first opening in *E. coli*. Follow the gold helicase on the lower teal strand
+into the right-hand fork. The next clip follows that fork farther along the DNA.
+
+[Teaching notes and rebuild](examples/replication_origin/README.md) |
+[Origin builder](builders/build_replication_origin.py) |
+[See helicase and its loader](docs/screenshots/replication_origin_poster.webp)
 
 ## Opening a DNA replication fork
 
@@ -13,17 +40,112 @@ How can helicase keep opening DNA when each turn adds strain ahead of the fork?
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_fork_poster.webp">
     <img src="docs/screenshots/replication_fork_demo.webp" width="896"
-      alt="Gold helicase separates DNA as purple topoisomerase relieves extra twist ahead. The bracket narrows and widens while the fork advances.">
+      alt="Wide major and narrow minor grooves alternate along DNA. Gold helicase separates DNA as purple topoisomerase relieves extra twist ahead. The bracket narrows and widens while the fork advances.">
   </picture>
 </a>
 
-Watch both enzymes work in this 14-second schematic. Gold helicase separates the strands.
-Purple topoisomerase relieves strain ahead of the moving fork. The bracket spans one turn.
-Its dashed end marks the original width.
+Watch where the strands separate behind gold helicase. As the fork advances, the turns
+ahead crowd together. When purple topoisomerase grips the paired DNA, the turns spread
+back out. Compare the solid bracket with the dashed mark for the original turn width.
 
 [Build the animated SVG and slide video](examples/replication_fork/README.md) |
 [See the builder](builders/build_replication_fork.py) |
 [View both enzymes in a still](docs/screenshots/replication_fork_poster.webp)
+
+## Protecting strands and making primers
+
+Why does exposed single-stranded DNA need help before DNA polymerase can begin?
+
+<a href="docs/screenshots/replication_priming_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_priming_poster.webp">
+    <img src="docs/screenshots/replication_priming_demo.webp" width="896"
+      alt="Sequential views show green SSB holding a teal single-stranded template, then magenta primase building a short red RNA primer with a labeled free three-prime end.">
+  </picture>
+</a>
+
+SSB holds the exposed template open in the first view. Primase makes the RNA primer whose free
+3&#8242; end lets Pol III begin DNA synthesis.
+
+[Teaching guide](examples/replication/README.md#protecting-strands-and-making-primers) |
+[See the builder](builders/build_replication_priming.py) |
+[See the primed template](docs/screenshots/replication_priming_poster.webp)
+
+## Loading a clamp and extending the leading strand
+
+How does Pol III stay attached while it copies the leading strand?
+
+<a href="docs/screenshots/replication_leading_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_leading_poster.webp">
+    <img src="docs/screenshots/replication_leading_demo.webp" width="896"
+      alt="An orange beta clamp closes around a primed DNA junction. Green DNA polymerase III docks at the primer three-prime end and moves right as the new leading strand grows.">
+  </picture>
+</a>
+
+The clamp loader closes the &beta; clamp around the primed junction. Pol III docks there and the
+clamp helps it remain on DNA as the new leading strand grows 5&#8242; to 3&#8242;.
+
+[Teaching guide](examples/replication/README.md#loading-a-clamp-and-extending-the-leading-strand) |
+[See the builder](builders/build_replication_leading.py) |
+[See Pol III extending](docs/screenshots/replication_leading_poster.webp)
+
+## Making Okazaki fragments
+
+Why does the lagging strand need repeated primers when the fork moves only one way?
+
+<a href="docs/screenshots/replication_lagging_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_lagging_poster.webp">
+    <img src="docs/screenshots/replication_lagging_demo.webp" width="896"
+      alt="A gold helicase advances rightward at a fork. Magenta primase and green DNA polymerase III make two separate purple DNA fragments leftward from red RNA primers.">
+  </picture>
+</a>
+
+Each newly exposed stretch gets a primer. Pol III extends each one away from the advancing fork,
+leaving separate Okazaki fragments with RNA primers and nicks.
+
+[Teaching guide](examples/replication/README.md#making-okazaki-fragments) |
+[See the builder](builders/build_replication_lagging.py) |
+[See the second fragment growing](docs/screenshots/replication_lagging_poster.webp)
+
+## Replacing primers and sealing nicks
+
+What must happen after an RNA primer has done its job?
+
+<a href="docs/screenshots/replication_maturation_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_maturation_poster.webp">
+    <img src="docs/screenshots/replication_maturation_demo.webp" width="896"
+      alt="Amber DNA polymerase I replaces a red RNA primer with purple DNA. Raspberry ligase binds a remaining nick between a labeled three-prime hydroxyl and five-prime phosphate, then seals the bond.">
+  </picture>
+</a>
+
+Pol I replaces the primer with DNA. Ligase then joins the remaining 3&#8242; OH and 5&#8242; phosphate
+at one nick, making the daughter strand continuous.
+
+[Teaching guide](examples/replication/README.md#replacing-primers-and-sealing-nicks) |
+[See the builder](builders/build_replication_maturation.py) |
+[See ligase at the nick](docs/screenshots/replication_maturation_poster.webp)
+
+## Converging forks and separating chromosomes
+
+Why can copied circular chromosomes remain linked after both forks finish?
+
+<a href="docs/screenshots/replication_termination_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_termination_poster.webp">
+    <img src="docs/screenshots/replication_termination_demo.webp" width="896"
+      alt="Two linked circular daughter chromosomes meet at a crossing. Purple topoisomerase IV opens a local gate, passes one intact duplex through it, reseals the gate, and leaves two separate circles.">
+  </picture>
+</a>
+
+Topo IV acts at one DNA crossing. It opens and reseals a local gate while an intact duplex passes
+through, resolving a link between the completed daughter chromosomes.
+
+[Teaching guide](examples/replication/README.md#converging-forks-and-separating-chromosomes) |
+[See the builder](builders/build_replication_termination.py) |
+[See duplex passage through Topo IV](docs/screenshots/replication_termination_poster.webp)
 
 ## Twelve structures in motion
 
