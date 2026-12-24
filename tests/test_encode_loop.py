@@ -8,14 +8,17 @@ import pytest
 import PIL.Image
 
 
-def test_loop_rejects_missing_and_extra_frames(tmp_path: pathlib.Path) -> None:
+def test_loop_checks_exact_sequence_with_expanded_suffix(tmp_path: pathlib.Path) -> None:
 	check_frames = runpy.run_path('tools/encode_loop.py')['check_frames']
-	for index in range(125):
-		PIL.Image.new('RGB', (4, 4)).save(tmp_path / f'frame_{index:03d}.png')
-	check_frames(tmp_path)
-	(tmp_path / 'frame_063.png').rename(tmp_path / 'frame_125.png')
+	count = 1001
+	first_frame = tmp_path / 'frame_000.png'
+	PIL.Image.new('RGB', (4, 4)).save(first_frame)
+	for index in range(1, count):
+		(tmp_path / f'frame_{index:03d}.png').hardlink_to(first_frame)
+	assert check_frames(tmp_path, count) == (4, 4)
+	(tmp_path / 'frame_063.png').rename(tmp_path / 'frame_1001.png')
 	with pytest.raises(ValueError, match='exactly'):
-		check_frames(tmp_path)
+		check_frames(tmp_path, count)
 
 
 def test_loop_rejects_poster_frame_outside_sequence(tmp_path: pathlib.Path) -> None:

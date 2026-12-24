@@ -19,8 +19,20 @@ ROSE = [.93, .19, .36]
 VIOLET = [.54, .39, .79]
 
 
-def paint(color: list[float], **selector: object) -> dict:
-	return {'selector': selector, 'color': color, 'radius': 1.6, 'omit': False}
+def paint(color: list[float], *, radius: float = 1.6, **selector: object) -> dict:
+	"""Set the color and display radius of atoms that match the selector."""
+	rule = {'selector': selector, 'color': color, 'radius': radius, 'omit': False}
+	return rule
+
+
+#============================================
+def paint_ca(color: list[float], chain: str, radius: float, *,
+	namespace: str | None = None, **selector: object) -> dict:
+	"""Paint polymer C-alpha sites in a chain using the native author namespace by default."""
+	chain_selector = {'id': chain} if namespace is None else {'namespace': namespace, 'id': chain}
+	rule = paint(color, radius=radius, chain=chain_selector, kind='polymer', atom_name='CA',
+		**selector)
+	return rule
 
 
 def pulse(index: int, count: int) -> float:
@@ -39,9 +51,11 @@ def segment(start: int, end: int) -> dict:
 	return {'start': start, 'end': end}
 
 
-def chains(colors: list[list[float]]) -> list[dict]:
-	return [paint(color, chain={'namespace': 'author', 'id': chain})
+def chains(colors: list[list[float]], **selector: object) -> list[dict]:
+	"""Paint successive author chains from A, applying the same qualifiers to each."""
+	rules = [paint(color, chain={'namespace': 'author', 'id': chain}, **selector)
 		for chain, color in zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', colors)]
+	return rules
 
 
 #============================================
@@ -133,9 +147,6 @@ def crop_frames(frames: pathlib.Path, boxes: dict[int, tuple], count: int) -> li
 def render_views(binary: pathlib.Path, structure: structures.Structure, views: list[View],
 	fps: int) -> None:
 	"""Frame the deposited coordinates and render with one fixed camera origin."""
-	if (structure.source == structure.deposit
-		and native.sha256(structure.source) != structure.deposit_sha256):
-		raise ValueError(f'Deposit changed after selection: {structure.deposit}. Reload the structure.')
 	if structure.omissions:
 		omissions = [{'selector': {'residue_name': name}, 'omit': True}
 			for name in structure.omissions]
@@ -150,8 +161,10 @@ def render_views(binary: pathlib.Path, structure: structures.Structure, views: l
 		views = prepared
 	selection = {'selected_atoms': len(structure.xyz), 'deposit_id': structure.deposit.stem,
 		'deposit_sha256': structure.deposit_sha256}
+	framing = native.fixed_framing(structure.xyz)
+	source_sha256 = structure.prepare_native_input()
 	render_framed_views(binary, structure.source, views, structure.out, fps,
-		native.fixed_framing(structure.xyz), selection=selection)
+		framing, selection=selection, prepared_source_sha256=source_sha256)
 
 
 #============================================
@@ -159,7 +172,7 @@ def _gallery_scene(assembly: str | None) -> dict:
 	"""Set the teaching gallery's fixed defaults for native raster scenes."""
 	return {
 		'width': native.CANVAS_SIZE, 'height': native.CANVAS_SIZE, 'dpi': 300,
-		'model': 1, 'assembly': assembly, 'translation': [0, 0, 0],
+		'model': structures.RENDER_MODEL, 'assembly': assembly, 'translation': [0, 0, 0],
 		'background': None,
 		'fog': {'color': [1, 1, 1], 'front': 1, 'back': 1},
 		'shadows': {'enabled': True, 'decrement': 0.0023, 'slope': 2,
@@ -171,14 +184,15 @@ def _gallery_scene(assembly: str | None) -> dict:
 def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[View],
 	out: pathlib.Path, fps: int, framing: tuple[numpy.ndarray, float, float], *,
 	selection: dict, assembly: str | None = None, image_max_side: int | None = None,
-	output_stem: pathlib.Path | None = None) -> None:
+	output_stem: pathlib.Path | None = None, prepared_source_sha256: str | None = None) -> None:
 	"""Keep one origin, framing and union crop across all views and exposures."""
+	source_hash = prepared_source_sha256 or native.sha256(source)
+	renderer_hash = native.sha256(binary)
+	delivery.invalidate_render(out)
 	scene = _gallery_scene(assembly)
 	frames, scenes = out / 'frames', out / 'scenes'
 	frames.mkdir(parents=True, exist_ok=True)
 	scenes.mkdir(exist_ok=True)
-	source_hash, renderer_hash = native.sha256(source), native.sha256(binary)
-	delivery.invalidate_render(out)
 	boxes = {}
 	count = len(views)
 	for i, view in enumerate(views):

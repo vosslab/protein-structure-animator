@@ -73,7 +73,7 @@ dialog button{float:right}
     one protein chain can occupy more than one lattice position. In Class III, the <i>k</i> steps
     turn left or right from the <i>h</i> steps when viewed from outside.</p>
   </div>
-  <a href="capsids.mp4">Watch all capsids together <span aria-hidden="true">&rarr;</span></a>
+  <a href="capsids.mp4">Watch the synchronized comparison <span aria-hidden="true">&rarr;</span></a>
  </div>
  <fieldset class="lattice-filter">
   <legend>Lattice class by (<i>h</i>, <i>k</i>)</legend>
@@ -284,7 +284,7 @@ function update(capsidTime){
    const time=currentTourTime()
    playing=false
    update(time)
-   capsidStatus.textContent='Playback paused. Try again or watch all capsids together.'
+   capsidStatus.textContent='Playback paused. Try again or watch the synchronized comparison.'
   })
  }else if(playing) capsidStatus.textContent='Capsid tours paused while enlarged'
  else if(hold) capsidStatus.textContent=`Paused at ${hold.axis} (${hold.feature.toLowerCase()})`

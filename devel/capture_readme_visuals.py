@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh README images from the example frames available on this machine.
+"""Refresh documentation previews from the example sources available on this machine.
 
 Run: source source_me.sh && python3 devel/capture_readme_visuals.py
 Requires Pillow with WebP support. Each clip keeps one fixed canvas and framing.
@@ -78,7 +78,7 @@ def save_pair(work: pathlib.Path, frames: list[PIL.Image.Image], durations: list
 	for staged, name in ((animation_path, animation), (poster_path, poster)):
 		size = staged.stat().st_size
 		if size >= 20 * 1024 * 1024:
-			raise ValueError(f"README asset must be under 20 MiB: {name}")
+			raise ValueError(f"Documentation preview must be under 20 MiB: {name}")
 		destination = ASSETS / name
 		destination.parent.mkdir(parents=True, exist_ok=True)
 		shutil.copyfile(staged, destination)
@@ -87,7 +87,7 @@ def save_pair(work: pathlib.Path, frames: list[PIL.Image.Image], durations: list
 
 #============================================
 def classroom_previews(work: pathlib.Path) -> None:
-	"""Preserve the builders' union crops and choose a useful still from each loop."""
+	"""Capture replication, classroom structure and GroEL course previews."""
 	for short_name, _ in examples.replication.render.ANIMATIONS:
 		name = 'replication_' + short_name
 		classroom_preview(work, name, name, None)
@@ -95,6 +95,7 @@ def classroom_previews(work: pathlib.Path) -> None:
 	for molecule in molecule_catalog.MOLECULES:
 		folder = molecule.output_directory.relative_to(ROOT / "output").as_posix()
 		classroom_preview(work, folder, molecule.preview_stem, molecule.preview_sample)
+	classroom_preview(work, "biochem_groel", "groel_course", 0, size=(384, 384))
 
 
 #============================================
@@ -131,7 +132,7 @@ def capsid_comparison_preview(work: pathlib.Path) -> None:
 #============================================
 def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | None,
 	frame_digits: int = 3, size: tuple[int, int] = (192, 192)) -> None:
-	"""Use a gallery sample index or the replication builder's selected source frame."""
+	"""Sample a rendered loop and select its still by sample index or source frame."""
 	directory = ROOT / "output" / folder
 	record = directory / "render.json"
 	if not record.is_file():
@@ -154,13 +155,13 @@ def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | N
 def main() -> None:
 	"""Leave the Markdown and all previews without source frames intact."""
 	if not PIL.features.check("webp"):
-		raise RuntimeError("Install Pillow with WebP support before capturing README visuals.")
+		raise RuntimeError("Install Pillow with WebP support before capturing documentation previews.")
 	# Sample the five-second source uniformly without duplicating the loop endpoint.
 	indices = [round(index * 125 / 60) for index in range(60)]
 	durations = [round((index + 1) * 1000 / 12) - round(index * 1000 / 12)
 		for index in range(60)]
 	records = []
-	with tempfile.TemporaryDirectory(prefix="protein_readme_") as temporary:
+	with tempfile.TemporaryDirectory(prefix="protein_previews_") as temporary:
 		work = pathlib.Path(temporary)
 		classroom_previews(work)
 		capsid_previews(work)

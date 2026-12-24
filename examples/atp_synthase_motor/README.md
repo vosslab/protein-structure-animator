@@ -27,7 +27,7 @@ source source_me.sh && python3 tools/encode_loop.py output/atp_synthase_motor/fr
 Use `--frames 0 31 62` to render selected prepared frames for a visual checkpoint.
 Preparation can take several minutes. It keeps 125 complete moving mmCIF files and
 125 camera-oriented cutaway mmCIF files.
-The original downloaded inputs remain unchanged. Two focused, offline geometry checks run with:
+Run the focused geometry tests offline with:
 
 ```bash
 source source_me.sh && python3 -m pytest tests/test_atp_synthase_geometry.py -q
@@ -38,6 +38,9 @@ through `full_124.cif`, corresponding `cutaway_*.cif`, `identity_mask.json`, `pr
 native `scenes/`, trimmed `native/` PNGs and registration sidecars, reconstructed `protein/`
 PNGs, composed `frames/`, `illustrate.log`, `render.json`, and `provenance/`. The encoder
 defaults give a five-second `animation.webp`, compatibility GIF/MP4, and `poster.webp`.
+Preparation withdraws the previous `render.json` before replacing coordinate handoffs. Each
+successful render publishes a new record with the exact frame indices it wrote. Encode after
+rendering all 125 frames to deliver the complete loop.
 
 ## Structural source
 
@@ -49,8 +52,10 @@ The source is [Sobti et al., 2023](https://doi.org/10.1038/s42003-023-04414-z). 
 cysteine-free with Cys-to-Ala substitutions and a beta-subunit His tag; the mmCIF records 20
 sequence conflicts despite the RCSB summary's mutation field. This example depicts the deposited
 construct and resolved residues. Missing residues and atoms remain missing; no hydrogen atoms,
-membrane lipids, missing loops or new ligands are fabricated. Preparation records the assembly
-hash and rendering checks that the source still matches the prepared coordinates.
+membrane lipids, missing loops or new ligands are fabricated. Preparation uses the deposited
+`8dbu.cif` to verify chain remapping when the expanded assembly has placeholder accession
+fields. It records the assembly hash, which rendering checks against the input used for the
+prepared coordinates.
 
 Label chains G/H are gamma/epsilon; I-R form the c10 ring. These 12 complete rotor chains contain
 8,772 atoms. Stationary polymer chains A-F/S-V plus every deposited heteroatom total 28,145 atoms.

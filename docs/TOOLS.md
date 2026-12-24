@@ -10,8 +10,8 @@ Choose other tools according to the representation and the motion you want to te
 | Teach type II backbone passage or type IB nick-and-swivel | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication mechanisms](../examples/replication/README.md) |
 | Illustrate registered endpoint or authored hinge motion | [USAGE.md](USAGE.md#build-the-replication-series) | [Replication series](../examples/replication/README.md) |
 | Find a documented conformational change and candidate PDB endpoints | [MOLMOVDB.md](tools/MOLMOVDB.md) | [Taq polymerase](tools/MOLMOVDB.md#taq-polymerase) |
-| Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Twelve structures in motion](../README.md#twelve-structures-in-motion) |
-| Compare symmetry axes and lattice classes across nine capsids | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md#capsid-symmetry-tours) | [CAPSIDS.md](../examples/showcase/CAPSIDS.md) |
+| Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Molecular structures](animations/STRUCTURES.md) |
+| Compare symmetry axes and lattice classes across nine capsids | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md#capsid-symmetry-tours) | [Virus capsid tours](animations/CAPSIDS.md) |
 | Show a complete assembly at two speeds | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [groel_rotation/README.md](../examples/groel_rotation/README.md) |
 | Turn a rotor inside a stationary cutaway | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md) |
 | Interpolate aligned structures and render a smooth surface | [CHIMERAX.md](tools/CHIMERAX.md) and [MOLSTAR.md](tools/MOLSTAR.md) | [hexokinase_closure/README.md](../examples/hexokinase_closure/README.md) |
@@ -41,7 +41,7 @@ with a clip. Each example records its own scientific interpretation and limits.
 - [oxillustrate_integration.md](active_plans/workstreams/oxillustrate_integration.md)
   covers the original 3N0G still and GroEL turn.
 - [atp_synthase_alpha.md](active_plans/workstreams/atp_synthase_alpha.md) records the
-  authored motor, transparent sources and README previews for the
+  authored motor, transparent sources and [machine previews](animations/MACHINES.md) for the
   [accepted plan](archive/atp_synthase_alpha.md).
 - [toolbox_verification.md](active_plans/reports/toolbox_verification.md) preserves
   the earlier Mol* and Fortran results.

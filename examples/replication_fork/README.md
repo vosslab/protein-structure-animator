@@ -164,4 +164,4 @@ Current browser and windowed Impress playback have not been tested.
 The [seven-step teaching guide](../replication/README.md) carries the current series
 context and delivery instructions.
 
-Return to the [README showcase](../../README.md#opening-a-dna-replication-fork).
+Return to the [fork chapter in the animation gallery](../../docs/animations/REPLICATION.md#opening-a-dna-replication-fork).

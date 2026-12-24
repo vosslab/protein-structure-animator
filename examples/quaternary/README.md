@@ -4,7 +4,8 @@ BIOL 301 Lecture 4 pairs a compact tetramer with a long triple helix. Biochemist
 introduces the tetramer and Lecture 7c returns to its hemes. Pause the comparison, pick one color
 and predict where it will reappear. Both turns last 15 seconds. Hemoglobin uses 10 fps and
 collagen uses 20 fps. The views have independent scales. Neither shows assembly, oxygen
-binding or conformational change. Watch the [two loops in the README](../../README.md#count-the-chains).
+binding or conformational change.
+Watch the [two loops](../../docs/animations/STRUCTURES.md#count-the-chains).
 
 ## Molecular selections
 

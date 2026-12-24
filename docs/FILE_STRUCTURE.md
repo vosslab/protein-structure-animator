@@ -8,7 +8,7 @@
 | [protein_animator/](../protein_animator/) | Importable functions for structures, CA motion, cameras, rendering and delivery |
 | [examples/](../examples/) | Input manifests, galleries, teaching notes and specialized examples |
 | [tools/](../tools/) | Standalone utilities, including [encode_loop.py](../tools/encode_loop.py) |
-| [devel/](../devel/) | Maintainer scripts for browser setup and README previews |
+| [devel/](../devel/) | Maintainer scripts for browser setup and documentation previews |
 | [tests/](../tests/) | Repository checks, geometry tests and media checks |
 | [docs/](.) | Guides, decisions, verification reports and selected previews |
 
@@ -45,8 +45,9 @@
 
 ## Generated artifacts
 
-[.gitignore](../.gitignore) excludes `output/`. The gallery pages resolve media relative
-to their locations. Keep `showcase/` and `quaternary/` side by side when copying the full gallery.
+[.gitignore](../.gitignore) excludes `output/`. The generated browser galleries resolve media
+relative to their locations. Keep `showcase/` and `quaternary/` side by side when copying the
+full local gallery.
 
 | Path under `output/` | Contents |
 | --- | --- |
@@ -71,7 +72,10 @@ there. The ten selected structures in `showcase/<ID>/` include a generated `sele
 
 ## Documentation media
 
-[docs/animations/](animations/) holds generated preview loops and their reduced-motion posters.
+[docs/animations/](animations/) holds the [DNA replication](animations/REPLICATION.md),
+[virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md)
+and [molecular machines](animations/MACHINES.md) galleries, with preview loops and
+reduced-motion posters.
 [docs/animations/capsids/](animations/capsids/) holds the numbered capsid pairs and
 `capsid_comparison_demo.webp` with `capsid_comparison_poster.webp`.
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py) refreshes these assets
@@ -97,8 +101,8 @@ document both capture commands. The 3N0G stills live beside their
 
 ## Documentation map
 
-Start at [README.md](../README.md) for previews and a first render. Follow
-[INSTALL.md](INSTALL.md) for prerequisites, [USAGE.md](USAGE.md) for commands and
-[TOOLS.md](TOOLS.md) for renderer guides. [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
-explains what to verify. [active_plans/reports/](active_plans/reports/) holds the detailed
-records for earlier examples.
+Start at the [animation highlights](../README.md#animation-highlights) for previews and a
+first render. Follow [INSTALL.md](INSTALL.md) for prerequisites, [USAGE.md](USAGE.md)
+for commands and [TOOLS.md](TOOLS.md) for renderer guides.
+[ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) explains what to verify.
+[active_plans/reports/](active_plans/reports/) holds the detailed records for earlier examples.

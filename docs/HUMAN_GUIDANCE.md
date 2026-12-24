@@ -29,8 +29,8 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - I approved the ATP synthase motor proposal: a fixed camera, rotor moving against stator,
   membrane context, a shaft-revealing cutaway, and a few labels.
 
-- Show the existing verified animation examples in the README and let their previews loop
-  continuously.
+- Keep the README vibrant with a few verified, looping examples from each animation category.
+  Give each category its own page for more examples.
 - Not all animations should be square: a phone-style portrait or 16:9 widescreen can suit the
   protein. Use only one aspect per video, with some proteins tall and others wide.
 
@@ -47,8 +47,8 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
   builder and put shared functions in a dedicated import package.
 - I handle Git and staging myself.
 - I approved direct media file moves for this migration. I will stage the changes myself.
-- Show the animations directly in the README. I do not want a ZIP download or a showcase
-  that depends on the ignored output directory. Keep each file under 20 MiB.
+- Show the animations directly in the README and category pages using tracked preview files.
+  Keep each file under 20 MiB.
 - Give each animation a distinct treatment. Consider the improvements in
   `goodsell-oxillustrate-rs`.
 - Keep the library and builders in separate folders. The exam-formatting-tools repository is

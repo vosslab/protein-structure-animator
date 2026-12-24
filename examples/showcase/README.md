@@ -1,10 +1,10 @@
 # Molecules in motion
 
-Watch the [original twelve loops](../../README.md#twelve-structures-in-motion) and
-[nine capsid tours](../../README.md#icosahedral-virus-capsids). Ask students what a single
-view hides. In the local gallery, filter by topic, pause the group or enlarge a molecule
-and scrub through its motion. The structures have independent scales. Cameras, colors
-and opacity change while coordinates stay fixed.
+Watch the [twelve molecular structure loops](../../docs/animations/STRUCTURES.md) and
+[nine capsid tours](../../docs/animations/CAPSIDS.md). Ask students what a single view
+hides. Build the [local browser gallery](#build-the-gallery) to filter by topic, pause
+the group or enlarge a molecule and scrub through its motion. The structures have
+independent scales. Cameras, colors and opacity change while coordinates stay fixed.
 
 [![Twelve labeled structure posters grouped by assembly, binding sites, DNA and RNA, and single chains](../../docs/figures/showcase_overview.webp)](../../docs/figures/showcase_overview.webp)
 
@@ -63,7 +63,7 @@ Open `output/showcase/capsids.html` after either build, or use `output/showcase/
 in the full gallery. All nine capsids start paused at the fivefold vertex.
 Filter by lattice class to compare the `h` and `k` step patterns. Use the symmetry buttons to
 jump to the vertex, edge midpoint or face center, then choose **Play together** to resume.
-Choose **Watch all capsids together** for one 3 x 3 movie.
+Choose **Watch the synchronized comparison** for one 3 x 3 movie.
 
 See [CAPSIDS.md](CAPSIDS.md) for teaching prompts, coat selections and the capsid-only build.
 Find lattice geometry and coat terminology in [docs/VIRUS_CAPSIDS.md](../../docs/VIRUS_CAPSIDS.md).

@@ -51,8 +51,8 @@ def record(name: str) -> dict:
 	if result['frames'] < 1 or result['fps'] < 1:
 		raise ValueError(f'Non-positive frame timing: {record_path}')
 	frames = directory / 'frames'
-	expected = [frames / f'frame_{index:03d}.png' for index in range(result['frames'])]
-	if sorted(frames.glob('frame_*.png')) != expected:
+	expected = {frames / f'frame_{index:03d}.png' for index in range(result['frames'])}
+	if set(frames.glob('frame_*.png')) != expected:
 		raise ValueError(f'Frame sequence does not match {record_path}')
 	return result
 

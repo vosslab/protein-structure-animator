@@ -40,8 +40,8 @@ def _check_identity(data: dict, path: pathlib.Path, code: str, assembly: bool = 
 	block = data.get('data_', '').upper()
 	entry_ids = [entry.upper() for entry in data.get('_entry.id', [])]
 	# RCSB's assembly coordinates can omit the accession by using XXXX in both fields.
-	allowed = {code, 'XXXX'} if assembly else {code}
-	if block not in allowed or entry_ids != [block]:
+	identified = assembly if block == 'XXXX' else block == code
+	if not identified or entry_ids != [block]:
 		raise ValueError(f'Expected PDB {code} in {path}. Found data block {block!r}, entry {entry_ids}')
 
 
@@ -61,10 +61,25 @@ def check_identity(path: pathlib.Path, code: str) -> None:
 
 
 #============================================
-def read_cif(path: pathlib.Path, code: str, assembly: bool = False) -> tuple[dict, numpy.ndarray]:
-	"""Read the identified mmCIF and require a nonempty table of finite Cartesian positions."""
+def read_cif(path: pathlib.Path, code: str) -> tuple[dict, numpy.ndarray]:
+	"""Read an accessioned mmCIF and require a nonempty table of finite Cartesian positions."""
+	return _read_structure(path, code)
+
+
+#============================================
+def read_assembly(path: pathlib.Path, code: str, companion: pathlib.Path) -> tuple[dict, numpy.ndarray]:
+	"""Read an assembly, checking an anonymous expansion against the accessioned deposit."""
+	return _read_structure(path, code, companion)
+
+
+#============================================
+def _read_structure(path: pathlib.Path, code: str,
+		companion: pathlib.Path | None = None) -> tuple[dict, numpy.ndarray]:
+	"""Validate identity and coordinates for both local reads and downloads."""
 	data = _read_cif(path)
-	_check_identity(data, path, code, assembly)
+	_check_identity(data, path, code, assembly=companion is not None)
+	if companion is not None and data['data_'].upper() == 'XXXX':
+		_check_polymer_mapping(data, path, code, companion)
 	columns = [data.get(f'_atom_site.Cartn_{axis}', []) for axis in 'xyz']
 	count = len(columns[0])
 	atom_data = [values for key, values in data.items() if key.startswith('_atom_site.')]
@@ -80,28 +95,33 @@ def read_cif(path: pathlib.Path, code: str, assembly: bool = False) -> tuple[dic
 
 
 #============================================
-def _read_download(path: pathlib.Path, code: str,
-		companion_chains: set[tuple[str, str]] | None) -> dict:
+def _check_polymer_mapping(data: dict, path: pathlib.Path, code: str, companion: pathlib.Path) -> None:
 	"""Check whether an anonymous assembly remaps the expected deposited polymer chains."""
-	data, _ = read_cif(path, code, assembly=companion_chains is not None)
-	if companion_chains is not None and data['data_'].upper() == 'XXXX':
-		polymer_entities = set(data.get('_entity_poly.entity_id', []))
-		remapped_entities = data.get('_pdbx_chain_remapping.entity_id', [])
-		original_chains = data.get('_pdbx_chain_remapping.orig_auth_asym_id', [])
-		assembly_chains = {
-			(entity, chain)
-			for entity, chain in zip(remapped_entities, original_chains, strict=True)
-			if entity in polymer_entities
-		}
-		if not companion_chains or assembly_chains != companion_chains:
-			raise ValueError(f'Anonymous assembly {path} does not match the deposited polymer chains '
-				f'of PDB {code}')
-	return data
+	deposit = _read_cif(companion)
+	_check_identity(deposit, companion, code)
+	deposited_entities = deposit.get('_entity_poly.entity_id', [])
+	deposited_strands = deposit.get('_entity_poly.pdbx_strand_id', [])
+	companion_chains = {
+		(entity, chain.strip())
+		for entity, strands in zip(deposited_entities, deposited_strands, strict=True)
+		for chain in strands.split(',')
+	}
+	polymer_entities = set(data.get('_entity_poly.entity_id', []))
+	remapped_entities = data.get('_pdbx_chain_remapping.entity_id', [])
+	original_chains = data.get('_pdbx_chain_remapping.orig_auth_asym_id', [])
+	assembly_chains = {
+		(entity, chain)
+		for entity, chain in zip(remapped_entities, original_chains, strict=True)
+		if entity in polymer_entities
+	}
+	if not companion_chains or assembly_chains != companion_chains:
+		raise ValueError(f'Anonymous assembly {path} does not match the deposited polymer chains '
+			f'of PDB {code}')
 
 
 #============================================
 def _download(target: pathlib.Path, code: str, url: str,
-		companion_chains: set[tuple[str, str]] | None) -> dict:
+		companion: pathlib.Path | None) -> None:
 	"""Validate a temporary download before installing it at its final name."""
 	with tempfile.TemporaryDirectory(dir=target.parent, prefix=f'.{target.stem}-') as directory:
 		candidate = pathlib.Path(directory) / target.name
@@ -109,19 +129,17 @@ def _download(target: pathlib.Path, code: str, url: str,
 		subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
 			'--proto', '=https', '--proto-redir', '=https', '--connect-timeout', '15',
 			'--max-time', '120', url, '-o', str(candidate)], check=True)
-		data = _read_download(candidate, code, companion_chains)
+		_read_structure(candidate, code, companion)
 		# A downloader that finishes concurrently may already have installed the file.
 		try:
 			target.hardlink_to(candidate)
 		except FileExistsError:
-			return _read_download(target, code, companion_chains)
-	return data
+			_read_structure(target, code, companion)
 
 
 #============================================
 def download(root: pathlib.Path, group: str) -> None:
 	"""Retrieve missing entries and validate the retained local files."""
-	assembly_codes: tuple[str, ...] = ()
 	if group == 'showcase':
 		files = [(code, f'{code}.cif', f'{code}.cif', False) for code in showcase_ids(root)]
 	elif group == 'examples':
@@ -134,23 +152,14 @@ def download(root: pathlib.Path, group: str) -> None:
 		raise ValueError(f'Unknown input group {group}')
 	target_directory = root / 'output/inputs'
 	target_directory.mkdir(parents=True, exist_ok=True)
-	deposited_chains = {}
 	for code, remote_name, local_name, assembly in files:
 		target = target_directory / local_name
-		companion_chains = deposited_chains[code] if assembly else None
+		companion = target_directory / f'{code.lower()}.cif' if assembly else None
 		if target.exists():
-			data = _read_download(target, code, companion_chains)
+			_read_structure(target, code, companion)
 		else:
 			print(f'Downloading {remote_name} to {target}')
-			data = _download(target, code, f'https://files.rcsb.org/download/{remote_name}',
-				companion_chains)
-		if not assembly and code in assembly_codes:
-			deposited_chains[code] = {
-				(entity, chain.strip())
-				for entity, chains in zip(data.get('_entity_poly.entity_id', []),
-					data.get('_entity_poly.pdbx_strand_id', []), strict=True)
-				for chain in chains.split(',')
-			}
+			_download(target, code, f'https://files.rcsb.org/download/{remote_name}', companion)
 
 
 #============================================

@@ -21,9 +21,8 @@ def build(binary: pathlib.Path) -> None:
 	# Mark the hydroxyprolines across all three chains midway through the turn.
 	for i, view in enumerate(views):
 		amount = v.pulse(i, len(views))
-		highlights = v.chains([v.tint(color, v.ROSE, amount) for color in colors])
-		for rule in highlights:
-			rule['selector']['residue_name'] = 'HYP'
+		highlights = v.chains([v.tint(color, v.ROSE, amount) for color in colors],
+			residue_name='HYP')
 		view.rules = highlights + rules
 	v.render_views(binary, structure, views, 20)
 

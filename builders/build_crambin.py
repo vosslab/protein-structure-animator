@@ -15,11 +15,9 @@ def build(binary: pathlib.Path) -> None:
 	structure = structures.load(CODE)
 	# One color for each disulfide pair in the deposit's struct_conn table.
 	pairs = [(3, 40, v.GOLD), (4, 32, v.ROSE), (16, 26, v.TEAL)]
-	sulfurs = [v.paint(color, element='S', residue_range=v.segment(n, n))
-		for a, b, color in pairs for n in (a, b)]
 	# Smaller display spheres make the two sulfurs in each pair distinguishable.
-	for rule in sulfurs:
-		rule['radius'] = 1.1
+	sulfurs = [v.paint(color, radius=1.1, element='S', residue_range=v.segment(n, n))
+		for a, b, color in pairs for n in (a, b)]
 	views = v.orbit(v.upright(structure.xyz, 58), sulfurs + [v.paint(v.VIOLET)], 160)
 	views = v.reveal(views, sulfurs, .78)
 	v.render_views(binary, structure, views, 16)

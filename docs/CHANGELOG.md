@@ -4,15 +4,20 @@
 
 ### Additions and New Features
 
+- Feature looping highlights in the [README](../README.md#animation-highlights) and add browsable
+  animation galleries for [DNA replication](animations/REPLICATION.md),
+  [virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md) and
+  [molecular machines](animations/MACHINES.md). Reuse the published loops and reduced-motion stills.
 - Add native Goodsell capsid tours for T = 1, 3, 4, 7, 9 and 13. Color coat positions across
   the 60 repeats and trace a fivefold, twofold, threefold, fivefold camera loop around each
   fixed shell. Record sources and selections in
   [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
 - Add PM2 (2W0C), Sputnik (3J26) and STIV (3J31) to show trimeric coats at pseudo-T = 21,
   27 and 31. Derive T and lattice class from the `(h, k)` steps independently of the palette.
-- Show nine capsid WebP previews and stills in the README. Synchronize the nine capsid tours
-  in the 21-structure local gallery, with lattice-class and symmetry-view controls. Deliver
-  a labeled comparison MP4 for classroom slides.
+- Show all nine capsid WebP previews and stills in the
+  [capsid gallery](animations/CAPSIDS.md). Synchronize the nine capsid tours in the 21-structure
+  local gallery, with lattice-class and symmetry-view controls. Deliver a labeled comparison MP4
+  for classroom slides.
 - Add [VIRUS_CAPSIDS.md](VIRUS_CAPSIDS.md) with virus records, an ideal-lattice lookup
   through T = 100, and an illustrated comparison of straight, equal-step and skew lattices.
 - Add seven native scenes and three editable SVG overlays for the CCMV symmetry-axis plate,
@@ -41,6 +46,16 @@
 - Add [MOLMOVDB.md](tools/MOLMOVDB.md) with working catalogue links, the Taq polymerase
   residue numbering issue and a guide to the GroEL coordinate archive.
 - Rank ten proposed protein animations for BIOL 301 and biochemistry in [ROADMAP.md](ROADMAP.md).
+- Add shared animation authoring tools for selecting a structural feature, aiming at its
+  centroid, sampling turns and return paths, and revealing a focus layer with native alpha.
+  Document runnable recipes for molecular views, capsid tours and staged mechanisms in
+  [ANIMATION_BUILDERS.md](tools/ANIMATION_BUILDERS.md).
+- Share capsid camera holds, eased turns, comparison cues and gallery seek times through
+  [tour.py](../protein_animator/tour.py). Share chapter frame schedules, MP4 chapter metadata and
+  seek keyframes between the bacterial film and the close-up reel.
+- Pair the five-second transparent GroEL view with a sampled 384 x 384 WebP and still of the
+  20-second gold-and-blue course turn on white. The course build delivers 500 frames at 25 fps.
+  [MACHINES.md](animations/MACHINES.md)
 
 ### Behavior or Interface Changes
 
@@ -55,6 +70,15 @@
   originals, retrieve missing deposits and validate identity and coordinates. Builders accept
   revisions that satisfy their structural checks. Keep input hashes for the run that used them.
   [inputs.py](../protein_animator/inputs.py)
+- Use one [molecule catalog](../builders/molecule_catalog.py) for build order, gallery cards
+  and README capture choices. Keep the comparison grid and lattice walks in `COMPARISON`
+  and register individual capsid tours in `CAPSIDS`.
+- Declare a chapter's description and editable still times alongside its timed scene. Use the same
+  SVG metadata and teaching pose across its loop, stills and poster.
+- Keep model 1's selected atom rows in memory through the teaching-site checks. After those
+  checks pass, verify the filtered mmCIF on readback and atomically install `selected.cif`.
+  Check the original deposit hash again before rendering directly from it. Record the deposit
+  and renderer input hashes. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md#data-flow-through-trypsin)
 
 ### Fixes and Maintenance
 
@@ -74,6 +98,20 @@
 - Derive the ATP motor's right-handed basis from the c-ring, F1 head and subunit a. Check the
   assembly's chain groups and geometry and require preparation again when the input changes.
   [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py)
+- Keep the native gallery scene defaults in the view renderer. Share C-alpha atom rules between
+  capsid coats and replication poses, preserving label and author chain namespaces.
+- Share GroEL's expanded model 1 assembly check and fixed-canvas rendering between its
+  five-second and course turns. When downloading or building with anonymous 1OEL and 8DBU
+  assemblies, verify the remapped polymer entity and original author chain pairs against their
+  accessioned companions. [inputs.py](../protein_animator/inputs.py)
+- Invalidate completion records before replacing outputs, prune surplus numbered files and
+  publish the new record atomically after delivery. Validate the numbered PNG sequence
+  before encoding the course GroEL turn. [delivery.py](../protein_animator/delivery.py)
+- Withdraw the ATP frame receipt when replacing preparation or rendered frames. Record the
+  completed request's `rendered_indices` so a sampled render identifies its own frames.
+  [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py)
+- Accept expanded frame suffixes such as `frame_1000.png` while requiring the exact sequence
+  for the requested frame count. [encode_loop.py](../tools/encode_loop.py)
 
 ### Developer Tests and Notes
 
@@ -95,6 +133,17 @@
   source and links protein poses to frames.
 - Record that animation review uses informed LLM judgment. Provide before-and-after comparisons on
   request.
+- Add regression checks for tour holds, cues and closure, swapped anonymous assemblies
+  and interrupted replication rendering.
+- Cover preservation of completed trypsin outputs after a model 1 teaching-site check fails.
+  Check that long frame sequences accept their expanded suffixes and reject gaps and extras.
+  [test_structures.py](../tests/test_structures.py) and [test_encode_loop.py](../tests/test_encode_loop.py)
+- Sample native rasters from all twelve molecular recipes and complete a GFP render and encode.
+  Re-encode both chaptered films from completed frames and verify chapter starts, joins and decoding.
+- Verify the nine capsid tours, comparison and offline gallery controls. Replay all nine
+  camera plans, the full STMV raster and encode, and sampled native frames of the other
+  eight. The control tests use mocked media elements. Live browser and Impress playback
+  remain unverified. [CAPSID_VERIFICATION.md](../examples/showcase/CAPSID_VERIFICATION.md)
 
 ## 2026-12-23
 
@@ -121,7 +170,7 @@
   Add the 18-second loop and a reduced-motion still to the README.
 - Open a bacterial replication fork with schematic DNA, DnaB helicase and a gyrase core.
   Use native Rust SVG poses for a standalone vector loop, an editable still and slide media.
-  Add the [animation](../README.md#opening-a-dna-replication-fork) and reduced-motion
+  Add the [animation](animations/REPLICATION.md#opening-a-dna-replication-fork) and reduced-motion
   preview to the README.
 - Show twelve classroom loops with reduced-motion stills and builder links in the README.
   Add a filterable local gallery and a side-by-side comparison of two assemblies.

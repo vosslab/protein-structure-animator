@@ -32,7 +32,7 @@ illustrate="$renderer_dir/target/release/illustrate"
 
 If you already have the executable, set `illustrate` to its path and skip the build.
 The gallery builders use `--metadata` to put each trimmed image back on a fixed canvas.
-The [gallery previews](../README.md#twelve-structures-in-motion) use the build whose
+The [molecular structure previews](animations/STRUCTURES.md) use the build whose
 help lists vector as the default style. See [OXILLUSTRATE.md](tools/OXILLUSTRATE.md)
 for the scene format.
 

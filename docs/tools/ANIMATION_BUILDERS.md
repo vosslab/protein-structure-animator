@@ -55,10 +55,23 @@ angles = v.face_site(structure.xyz, glu35, asp52)
 ```
 
 For a new deposit, add its PDB ID to [inputs.txt](../../examples/showcase/inputs.txt) and
-follow [INSTALL.md](../INSTALL.md#choose-the-input-set). To include the clip in the gallery,
+follow [INSTALL.md](../INSTALL.md#choose-the-input-set). To include a clip in the offline gallery
+and capture previews for the [molecular structures gallery](../animations/STRUCTURES.md),
 register its build function, title, group, teaching question and preview settings.
-The `preview_sample` index chooses a still from the sampled README loop.
+The `preview_sample` index chooses a still from the sampled WebP loop.
 [molecule_catalog.py](../../builders/molecule_catalog.py)
+
+## Refine atom colors and sizes
+
+Set the display radius in `v.paint` alongside the atom selectors. Crambin uses
+`v.paint(color, radius=1.1, element='S', residue_range=v.segment(n, n))` for the
+sulfur at residue `n`. The smaller spheres help distinguish the two atoms in each
+disulfide pair. [build_crambin.py](../../builders/build_crambin.py)
+
+Pass a common selector to `v.chains` to make a qualified rule for each author chain.
+The collagen builder uses `v.chains(colors, residue_name='HYP')` with colors tinted
+toward rose as the turn progresses. Put these rules ahead of the whole-chain colors.
+[build_collagen.py](../../builders/build_collagen.py)
 
 ## Reveal a buried site
 

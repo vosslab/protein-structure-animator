@@ -26,10 +26,10 @@ def test_interrupted_chapter_removes_its_previous_completion_record(
 	record = output / 'render.json'
 	record.write_text(f'{{"frames": {replication.FPS}, "fps": {replication.FPS}}}')
 
-	def interrupt_render(document, target):
-		if target.name == 'frame_001.png':
+	def interrupt_render(scene: str, path: pathlib.Path) -> None:
+		if path.name == 'frame_001.png':
 			raise RuntimeError('interrupted')
-		target.write_text('new frame')
+		path.write_text('new frame')
 
 	monkeypatch.setattr(svg, 'render', interrupt_render)
 	chapter = replication.Chapter(scene=lambda t, protein: '', seconds=1,

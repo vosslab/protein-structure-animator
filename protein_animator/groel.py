@@ -16,7 +16,7 @@ import protein_animator.delivery as delivery
 
 def input_coordinates(filename: pathlib.Path) -> tuple[numpy.ndarray, dict]:
 	"""Select the model-1 protein in the expanded assembly and report the actual counts."""
-	data, coordinates = inputs.read_cif(filename, '1OEL', assembly=True)
+	data, coordinates = inputs.read_assembly(filename, '1OEL', filename.with_name('1oel.cif'))
 	groups = data['_atom_site.group_PDB']
 	models = data['_atom_site.pdbx_PDB_model_num']
 	components = data['_atom_site.label_comp_id']

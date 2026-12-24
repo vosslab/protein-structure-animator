@@ -1,4 +1,4 @@
-"""Order the molecular builds, showcase cards and README preview settings."""
+"""Order the molecular builds, showcase cards and gallery preview settings."""
 
 import pathlib
 import dataclasses
@@ -21,7 +21,7 @@ import protein_animator.structures as structures
 
 @dataclasses.dataclass(frozen=True)
 class Molecule:
-	"""A classroom build with its card and sampled README preview."""
+	"""A classroom build with its card and sampled gallery preview."""
 
 	build: collections.abc.Callable[[pathlib.Path], None]
 	code: str

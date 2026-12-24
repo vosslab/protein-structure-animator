@@ -2,23 +2,25 @@
 """Stage the 8DBU rotor against a fixed, explicitly cut away stationary housing."""
 
 # Standard Library
-import io
 import os
 import json
 import time
 import shutil
 import pathlib
 import argparse
-import hashlib
 import subprocess
 
 # PIP3 modules
 import numpy
+import Bio.PDB
 import PIL.Image
 import PIL.ImageDraw
 import PIL.ImageFont
-import Bio.PDB
-import Bio.PDB.MMCIF2Dict
+
+# Local repo modules
+import protein_animator.inputs as inputs
+import protein_animator.native as native
+import protein_animator.delivery as delivery
 
 
 FRAME_COUNT = 125
@@ -27,13 +29,7 @@ HEAD_CHAINS = 'ABCDEF'
 RING_CHAINS = 'IJKLMNOPQR'
 ROTOR_CHAINS = set('GH' + RING_CHAINS)
 INPUT_PATH = pathlib.Path('output/inputs/8dbu_assembly1.cif')
-
-
-#============================================
-def sha256(path: pathlib.Path) -> str:
-	"""Identify preserved structural inputs, native sources and rendered artifacts."""
-	digest = hashlib.sha256(path.read_bytes()).hexdigest()
-	return digest
+COMPANION_PATH = INPUT_PATH.with_name('8dbu.cif')
 
 
 #============================================
@@ -136,21 +132,16 @@ def write_coordinates(data: dict, coordinates: numpy.ndarray, keep: numpy.ndarra
 #============================================
 def prepare(root: pathlib.Path, output: pathlib.Path, template: dict) -> dict:
 	"""Retain complete moving coordinates, an explicit identity cutaway, and one camera."""
-	content = (root / INPUT_PATH).read_bytes()
-	input_digest = hashlib.sha256(content).hexdigest()
-	data = Bio.PDB.MMCIF2Dict.MMCIF2Dict(io.StringIO(content.decode('utf-8')))
-	# The RCSB expanded assembly uses XXXX in its entry and data block identifiers.
-	if data.get('_entry.id', [data['data_']])[0].upper() not in {'8DBU', 'XXXX'}:
-		raise ValueError('Expected an 8DBU assembly input')
+	path = root / INPUT_PATH
+	input_digest = native.sha256(path)
+	data, coordinates = inputs.read_assembly(path, '8DBU', root / COMPANION_PATH)
+	if native.sha256(path) != input_digest:
+		raise ValueError(f'Structural input changed while reading: {path}')
 	if set(data['_atom_site.pdbx_PDB_model_num']) != {'1'}:
 		raise ValueError('8DBU staging requires a single coordinate model numbered 1')
 	atom_ids = data['_atom_site.id']
 	if len(set(atom_ids)) != len(atom_ids):
 		raise ValueError('8DBU atom-site IDs must be unique')
-	coordinates = numpy.array([[float(value) for value in data[f'_atom_site.Cartn_{axis}']]
-		for axis in 'xyz']).T
-	if not numpy.isfinite(coordinates).all():
-		raise ValueError('Non-finite structural input')
 	labels = numpy.array(data['_atom_site.label_asym_id'])
 	rotor = numpy.isin(labels, sorted(ROTOR_CHAINS))
 	origin, basis = motor_basis(data, coordinates, labels)
@@ -178,6 +169,7 @@ def prepare(root: pathlib.Path, output: pathlib.Path, template: dict) -> dict:
 		'rotor_atom_ids': [atom_ids[i] for i in numpy.flatnonzero(rotor)],
 		'atom_identities': identities}
 	preparation = output / 'preparation.json'
+	delivery.invalidate_render(output)
 	preparation.unlink(missing_ok=True)
 	(output / 'identity_mask.json').write_text(json.dumps(mask, indent=2) + '\n')
 	for index in range(FRAME_COUNT):
@@ -241,18 +233,18 @@ def render(output: pathlib.Path, binary: pathlib.Path, indices: list[int], metad
 	"""Restore the native trimmed PNG at its exact sidecar origin, without resampling."""
 	with (output / 'illustrate.log').open('a') as log:
 		for index in indices:
-			native = output / 'native' / f'frame_{index:03d}.png'
-			sidecar = native.with_suffix('.json')
+			native_frame = output / 'native' / f'frame_{index:03d}.png'
+			sidecar = native_frame.with_suffix('.json')
 			# ASVS 1.2.5: pass native arguments separately, without a shell interpreter.
 			subprocess.run([str(binary), str(output / 'coordinates' / f'cutaway_{index:03d}.cif'),
 				'--scene', str(output / 'scenes' / f'frame_{index:03d}.json'),
-				'--output', str(native), '--metadata', str(sidecar)],
+				'--output', str(native_frame), '--metadata', str(sidecar)],
 				check=True, stdout=log, stderr=log)
 			registration = json.loads(sidecar.read_text())
 			if registration['canvas'] != metadata['dimensions']:
 				raise ValueError('Native sidecar canvas differs from the fixed delivery canvas')
 			left, top = registration['crop_origin']
-			with PIL.Image.open(native) as image:
+			with PIL.Image.open(native_frame) as image:
 				if image.mode != 'RGBA' or left < 0 or top < 0:
 					raise ValueError('Native renderer did not supply registered true RGBA')
 				if left + image.width > 480 or top + image.height > 720:
@@ -279,15 +271,15 @@ def provenance(root: pathlib.Path, output: pathlib.Path, binary: pathlib.Path) -
 		destination = folder / 'native_source' / relative
 		destination.parent.mkdir(parents=True, exist_ok=True)
 		shutil.copyfile(path, destination)
-		source_hashes[str(relative)] = sha256(path)
+		source_hashes[str(relative)] = native.sha256(path)
 	diff = subprocess.check_output(['git', '-C', str(native_root), 'diff', '--binary'])
 	(folder / 'native.diff').write_bytes(diff)
-	record = {'executable': str(binary), 'executable_sha256': sha256(binary),
+	record = {'executable': str(binary), 'executable_sha256': native.sha256(binary),
 		'version': subprocess.check_output([str(binary), '--version'], text=True).strip(),
 		'native_head': subprocess.check_output(['git', '-C', str(native_root), 'rev-parse',
 			'HEAD'], text=True).strip(), 'native_source_sha256': source_hashes,
-		'helper_sha256': sha256(pathlib.Path(__file__)),
-		'template_sha256': sha256(pathlib.Path(__file__).with_name('oxillustrate.json')),
+		'helper_sha256': native.sha256(pathlib.Path(__file__)),
+		'template_sha256': native.sha256(pathlib.Path(__file__).with_name('oxillustrate.json')),
 		'repository': str(root)}
 	(folder / 'build.json').write_text(json.dumps(record, indent=2) + '\n')
 	return record
@@ -309,8 +301,7 @@ def parse_args() -> argparse.Namespace:
 #============================================
 def main() -> None:
 	args = parse_args()
-	root = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'],
-		cwd=pathlib.Path(__file__).resolve().parent, text=True).strip())
+	root = native.ROOT
 	output = root / 'output/atp_synthase_motor'
 	# ASVS 5.3.2: generated paths use fixed repository-owned names and bounded indices.
 	for name in ('coordinates', 'scenes', 'native', 'protein', 'frames'):
@@ -333,18 +324,19 @@ def main() -> None:
 	if not preparation.is_file():
 		raise ValueError('Run with --prepare before rendering')
 	metadata = json.loads(preparation.read_text())
-	if sha256(root / INPUT_PATH) != metadata['input_sha256']:
+	if native.sha256(root / INPUT_PATH) != metadata['input_sha256']:
 		raise ValueError('Original structural input changed; run with --prepare before rendering')
 	started = time.monotonic()
+	delivery.invalidate_render(output)
 	record = provenance(root, output, binary)
 	render(output, binary, indices, metadata)
-	if sha256(binary) != record['executable_sha256']:
+	if native.sha256(binary) != record['executable_sha256']:
 		raise ValueError('Native executable changed during rendering')
 	record['input'] = metadata['input']
 	record['input_sha256'] = metadata['input_sha256']
 	record['rendered_indices'] = indices
 	record['wall_seconds'] = time.monotonic() - started
-	(output / 'render.json').write_text(json.dumps(record, indent=2) + '\n')
+	delivery.publish_render(output, record)
 
 
 if __name__ == '__main__':

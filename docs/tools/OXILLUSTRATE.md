@@ -18,7 +18,7 @@ For the classroom inputs, run one builder from the project root.
 source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
-The [original twelve gallery builders](../../README.md#twelve-structures-in-motion) use
+The builders for the [twelve molecular structure loops](../animations/STRUCTURES.md) use
 shared scene settings from [views.py](../../protein_animator/views.py) with native outline
 defaults. The build used here draws SVG with ambient lighting
 and hierarchical outlines, then rasterizes the result internally for PNG frames.
@@ -33,8 +33,8 @@ coordinate checks.
 
 ## Capsid symmetry tours
 
-The [capsid gallery](../../README.md#icosahedral-virus-capsids) uses the renderer's default
-style and fixes the framing for each tour. The builders pass the original mmCIF to the CLI with
+The [capsid tours](../animations/CAPSIDS.md) use the renderer's default style and fixed
+framing for each tour. The builders pass the original mmCIF to the CLI with
 `model` set to 1 and `assembly` set to `"1"`. Atom rules select polymer C-alpha sites
 by mmCIF label chain. Other builders, such as trypsin, hand off a generated
 `selected.cif`. Each capsid retains its native scene and crop metadata for replay.

@@ -4,7 +4,7 @@ Read the request and [HUMAN_GUIDANCE.md](HUMAN_GUIDANCE.md). Use [TOOLS.md](TOOL
 to find the closest example for the requested representation, science and delivery.
 
 For a changing view of a fixed structure, start with the
-[README showcase](../README.md#twelve-structures-in-motion) and its
+[molecular structures gallery](animations/STRUCTURES.md) and its
 [classroom notes](../examples/showcase/README.md). Keep the selection, colors, motion
 and timing in one script in [builders/](../builders/). See the
 [animation builder recipes](tools/ANIMATION_BUILDERS.md) for reusable helpers and examples.
@@ -32,7 +32,7 @@ white pixels. Use one whole-motion union crop, including outlines and labels, wi
 and one aspect per clip. Flatten MP4 and GIF onto white.
 
 Use WebP quality 95 for full-size loops and posters. Use
-[quality 90](REPO_STYLE.md#screenshot-format) for README previews, stills and screenshots.
+[quality 90](REPO_STYLE.md#screenshot-format) for documentation previews, stills and screenshots.
 Keep the original alpha. See [MEDIA.md](tools/MEDIA.md) for the encoder settings.
 
 1. Identify the protein, experimental states or trajectory, biological assembly, intended teaching

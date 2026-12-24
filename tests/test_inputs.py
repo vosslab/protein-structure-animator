@@ -44,6 +44,7 @@ def test_showcase_keeps_valid_local_revision(tmp_path: pathlib.Path, x: float) -
 #============================================
 @pytest.mark.parametrize('accession, x', [
 	pytest.param('9ZZY', '1.25', id='wrong-accession'),
+	pytest.param('XXXX', '1.25', id='anonymous-assembly'),
 	pytest.param('9ZZZ', '?', id='missing-coordinate'),
 	pytest.param('9ZZZ', 'nan', id='non-finite-coordinate'),
 ])
@@ -76,7 +77,12 @@ def test_examples_rejects_swap_between_anonymous_assemblies(tmp_path: pathlib.Pa
 	with unittest.mock.patch('subprocess.run', side_effect=AssertionError('Unexpected download')):
 		inputs.download(tmp_path, 'examples')
 		groel = directory / '1oel_assembly1.cif'
+		companion = directory / '1oel.cif'
+		_, coordinates = inputs.read_assembly(groel, '1OEL', companion)
+		assert coordinates.tolist() == [[2.75, 2.5, -3.0]]
 		atp_synthase = directory / '8dbu_assembly1.cif'
 		groel.write_bytes(atp_synthase.read_bytes())
+		with pytest.raises(ValueError, match='deposited polymer chains of PDB 1OEL'):
+			inputs.read_assembly(groel, '1OEL', companion)
 		with pytest.raises(ValueError, match='deposited polymer chains of PDB 1OEL'):
 			inputs.download(tmp_path, 'examples')

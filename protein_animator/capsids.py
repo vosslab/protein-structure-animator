@@ -124,9 +124,7 @@ def build(binary: pathlib.Path, capsid: Capsid) -> None:
 	for chains, color in capsid.colors.items():
 		rgb = [value / 255 for value in bytes.fromhex(color)]
 		for chain in chains:
-			selector = {'chain': {'namespace': 'label', 'id': chain}, 'kind': 'polymer',
-				'atom_name': 'CA'}
-			rules.append({'selector': selector, 'color': rgb, 'radius': capsid.radius, 'omit': False})
+			rules.append(views.paint_ca(rgb, chain, capsid.radius, namespace='label'))
 	rules.append({'selector': {}, 'omit': True})
 	poses = TOUR.poses(icosahedral.symmetry_views(shell.rotations))
 	frames = [views.View(angles, rules) for angles in poses]

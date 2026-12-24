@@ -1,7 +1,9 @@
 # GroEL rotation
 
 A full turn shows the complete fourteen-subunit GroEL assembly with the deposited coordinates
-fixed. See the [Goodsell preview](oxillustrate_preview.webp) and the
+fixed. Compare the five- and twenty-second turns in the
+[GroEL gallery](../../docs/animations/MACHINES.md#groel-assembly).
+See also the [Goodsell preview](oxillustrate_preview.webp) and the
 [earlier Mol* preview](preview.webp).
 
 ## Reproduce
@@ -35,8 +37,10 @@ source source_me.sh && python3 -m examples.groel_rotation.biochem --illustrate "
 500 viewpoints, checks the PNG sequence and runs FFmpeg at 25 fps. Open
 `output/biochem_groel/animation.webp`. This version uses an opaque white background and
 lossy WebP at quality 82. The 640 x 640 frames, scenes and `render.json` stay beside it.
+The [gallery course preview](../../docs/animations/groel_course_demo.webp) uses 250 samples
+on a 384 x 384 canvas and keeps the full 20-second turn.
 
-### Transparent README source
+### Transparent gallery source
 
 ```bash
 source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py \
@@ -45,7 +49,7 @@ source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py \
 
 This writes 125 true-alpha PNGs to `output/groel_rotation_alpha/frames/`. The native CLI
 trims each PNG and saves its offsets in `scenes/frame_*_bounds.json`. The render helper
-puts the pixels back at those offsets on a 640 x 640 canvas. The README preview uses one
+puts the pixels back at those offsets on a 640 x 640 canvas. The gallery preview uses one
 union crop across all frames on a 4:3 canvas.
 
 The earlier Mol* version remains available with `node examples/render_molstar.mjs groel_rotation`
@@ -59,8 +63,9 @@ with author chain IDs A-G and A-2 through G-2. The animation retains the deposit
 A126V construct with unresolved C-terminal residues 526-548 left absent.
 [1OEL](https://www.rcsb.org/structure/1OEL), [Braig et al., 1995](https://pubmed.ncbi.nlm.nih.gov/8846220/)
 
-For an assembly file with placeholder accession `XXXX`, the downloader checks that
-its polymer chain remapping agrees with the accession-bearing asymmetric unit.
+For an assembly file with placeholder accession `XXXX`, the downloader and both Rust
+render recipes check the polymer chain remapping against the accession-bearing asymmetric
+unit in `output/inputs/1oel.cif`. Keep that file beside the expanded assembly.
 [inputs.py](../../protein_animator/inputs.py)
 
 The shared validator checks model 1 and the fourteen author chain IDs. It checks for

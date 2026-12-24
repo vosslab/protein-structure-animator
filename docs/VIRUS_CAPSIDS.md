@@ -10,6 +10,7 @@ between the vertices. This atlas pairs the geometry with experimental virus stru
 [Class I](#class-i-straight-steps) &middot; [Class II, including T=12](#class-ii-equal-steps)
 &middot; [Class III, including T=19](#class-iii-skew-steps)
 &middot; [Missing T=23](#why-t23-is-impossible) &middot; [Lookup through T=100](#ideal-lattices-through-t100)
+&middot; [Animated capsid tours](animations/CAPSIDS.md)
 
 ## Read the lattice
 
@@ -76,10 +77,11 @@ Each pair lists the larger step first for comparison. The Class III examples ide
 hand where established in the cited sources. **Hex sites** gives the ideal hexavalent
 site count. PDB records give atomic coordinates and EMDB records give density maps.
 An icosahedrally averaged reconstruction can hide a unique portal or another asymmetric
-feature. Select a thumbnail to watch that modeled coat rotate. For side-by-side
-animations and notes on the depicted states, see the
-[README.md](../README.md#icosahedral-virus-capsids) and
-[examples/showcase/CAPSIDS.md](../examples/showcase/CAPSIDS.md).
+feature. Select a thumbnail to watch that modeled coat rotate. The animated gallery
+shows [all nine tours in sync](animations/CAPSIDS.md#watch-all-nine-in-sync).
+See the [capsid teaching notes](../examples/showcase/CAPSIDS.md) for coat selections and
+[build the local comparison](USAGE.md#compare-the-nine-capsids) for lattice filters and
+symmetry stops.
 
 ### Class I straight steps
 

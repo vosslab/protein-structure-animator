@@ -2,6 +2,7 @@
 
 import re
 import pathlib
+import tempfile
 import dataclasses
 
 import Bio.PDB
@@ -10,13 +11,16 @@ import numpy
 
 import protein_animator.inputs as inputs
 import protein_animator.native as native
+import protein_animator.delivery as delivery
 
 ROOT = native.ROOT
+RENDER_MODEL = 1
+MISSING_CIF_VALUES = ('', '.', '?')
 
 
 @dataclasses.dataclass(frozen=True, eq=False)
 class Structure:
-	"""The deposit revision, native input and selected atom rows in deposit order."""
+	"""The reviewed deposit revision and the selected model's rows in deposit order."""
 	source: pathlib.Path
 	out: pathlib.Path
 	xyz: numpy.ndarray
@@ -24,6 +28,27 @@ class Structure:
 	deposit: pathlib.Path
 	deposit_sha256: str
 	omissions: tuple[str, ...] = ()
+
+	def prepare_native_input(self) -> str:
+		"""Prepare the native input for rendering and return the hash of its verified bytes."""
+		if self.source == self.deposit:
+			if native.sha256(self.deposit) != self.deposit_sha256:
+				raise ValueError(f'Deposit changed after selection: {self.deposit}. Reload the structure.')
+			return self.deposit_sha256
+
+		delivery.invalidate_render(self.out)
+		self.out.mkdir(parents=True, exist_ok=True)
+		with tempfile.TemporaryDirectory(dir=self.out, prefix='.selected-') as directory:
+			candidate = pathlib.Path(directory) / self.source.name
+			writer = Bio.PDB.MMCIFIO()
+			writer.set_dict({'data_': self.deposit.stem, **self.atoms})
+			writer.save(str(candidate))
+			readback = Bio.PDB.MMCIF2Dict.MMCIF2Dict(str(candidate))
+			if any(readback.get(key) != values for key, values in self.atoms.items()):
+				raise ValueError(f'Atom handoff changed for {self.deposit}')
+			source_sha256 = native.sha256(candidate)
+			candidate.replace(self.source)
+		return source_sha256
 
 	def require_component(self, name: str, *, number: int | None = None,
 		element: str | None = None) -> numpy.ndarray:
@@ -33,7 +58,7 @@ class Structure:
 		author_numbers = self.atoms.get('_atom_site.auth_seq_id')
 		selected = []
 		for i, author_name in enumerate(author_names):
-			component = label_names[i] if author_name in ('', '.', '?') else author_name
+			component = label_names[i] if author_name in MISSING_CIF_VALUES else author_name
 			if component != name or component in self.omissions:
 				continue
 			if number is not None:
@@ -80,24 +105,31 @@ def output_directory(code: str, *, direct: bool = False) -> pathlib.Path:
 #============================================
 def load(code: str, omit: tuple[str, ...] = ('HOH',), chain: str | None = None,
 	direct: bool = False) -> Structure:
-	"""Select positive-occupancy rows and prepare the native input.
+	"""Select model-1 rows in memory for the builder's geometry and site checks.
 
-	Direct rendering uses the deposit with its residue omission rules. Other builds
-	write the selected rows in their original order to a filtered mmCIF.
+	Direct rendering uses the deposit with its residue omission rules. Filtered builds
+	prepare the selected rows in their original order at render time.
 	"""
 	if direct and chain is not None:
 		raise ValueError('Chain selection requires a filtered input')
 	deposit = _source_path(code)
 	deposit_sha256 = native.sha256(deposit)
 	data, coordinates = inputs.read_cif(deposit, code)
-	if not direct and native.sha256(deposit) != deposit_sha256:
+	if native.sha256(deposit) != deposit_sha256:
 		raise ValueError(f'Deposit changed during selection: {deposit}. Repeat with a stable file.')
 	out = output_directory(code, direct=direct)
-	out.mkdir(parents=True, exist_ok=True)
-	target = out / 'selected.cif'
+	labels = data['_atom_site.label_comp_id']
+	authors = data.get('_atom_site.auth_comp_id', labels)
+	models = data.get('_atom_site.pdbx_PDB_model_num', ['1'] * len(labels))
+	occupancies = data.get('_atom_site.occupancy', ['1'] * len(labels))
 	keep = []
-	for i, name in enumerate(data['_atom_site.label_comp_id']):
-		if name in omit or float(data['_atom_site.occupancy'][i]) == 0:
+	for i, model in enumerate(models):
+		model_number = 1 if model in MISSING_CIF_VALUES else int(model)
+		if model_number != RENDER_MODEL:
+			continue
+		name = authors[i] if direct and authors[i] not in MISSING_CIF_VALUES else labels[i]
+		occupancy = occupancies[i]
+		if name in omit or (occupancy not in MISSING_CIF_VALUES and float(occupancy) == 0):
 			continue
 		if chain is not None and data['_atom_site.auth_asym_id'][i] != chain:
 			continue
@@ -107,12 +139,5 @@ def load(code: str, omit: tuple[str, ...] = ('HOH',), chain: str | None = None,
 	atoms = {key: [values[i] for i in keep] for key, values in data.items()
 		if key.startswith('_atom_site.')}
 	xyz = coordinates[keep]
-	if direct:
-		return Structure(deposit, out, xyz, atoms, deposit, deposit_sha256, omit)
-	writer = Bio.PDB.MMCIFIO()
-	writer.set_dict({'data_': deposit.stem, **atoms})
-	writer.save(str(target))
-	readback = Bio.PDB.MMCIF2Dict.MMCIF2Dict(str(target))
-	if any(readback[key] != values for key, values in atoms.items()):
-		raise ValueError(f'Atom handoff changed for {deposit}')
-	return Structure(target, out, xyz, readback, deposit, deposit_sha256)
+	source = deposit if direct else out / 'selected.cif'
+	return Structure(source, out, xyz, atoms, deposit, deposit_sha256, omit if direct else ())

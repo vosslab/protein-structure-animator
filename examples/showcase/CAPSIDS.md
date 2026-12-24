@@ -1,9 +1,10 @@
 # Icosahedral virus capsids
 
-[Watch the capsid gallery](../../README.md#icosahedral-virus-capsids) in order of increasing
-triangulation number, `T`. Nine of the full gallery's 21 animations are capsid tours,
-all built from deposited atomic coordinates. Each icosahedral model repeats an asymmetric
-unit 60 times. In the first six tours, `T` counts coat positions per repeat, giving
+[Watch the capsid tours](../../docs/animations/CAPSIDS.md) in order of increasing
+triangulation number, `T`. The [local classroom gallery](README.md#build-the-gallery)
+includes all nine tours among its 21 clips. The tours use deposited atomic coordinates.
+Each icosahedral model repeats an asymmetric unit 60 times. In the first six tours,
+`T` counts coat positions per repeat, giving
 60 &times; `T` positions overall. Each color marks one such position across the repeats.
 In the three pseudo-`T` tours, the same geometry describes the layout around the shell,
 and one protein chain can occupy multiple lattice positions. Colors identify capsomer
@@ -209,3 +210,4 @@ the fivefold, twofold and threefold holds at 0.8, 4.9 and 8.2 seconds, respectiv
 Choose **Play together** to resume.
 Use `python3 -m examples.showcase.render` with the same bootstrap and `--illustrate` option
 to build the full gallery, then open `output/showcase/index.html#capsids` for the same comparison.
+The production and replay checks are recorded in [CAPSID_VERIFICATION.md](CAPSID_VERIFICATION.md).

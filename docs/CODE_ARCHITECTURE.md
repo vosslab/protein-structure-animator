@@ -9,10 +9,12 @@ Shared rendering and delivery live in [protein_animator/](../protein_animator/).
 - [source_me.sh](../source_me.sh) puts the checkout root on `PYTHONPATH`.
   [cli.py](../protein_animator/cli.py) resolves `--illustrate`.
 - [molecule_catalog.py](../builders/molecule_catalog.py) orders the twelve classroom builds and
-  supplies gallery card text and README preview settings. The individual scripts and the
+  supplies card text and preview settings. The individual scripts and the
   [showcase driver](../examples/showcase/render.py) call the same `build(binary)` functions.
-  The driver also builds the capsids and their comparison, publishes the galleries and copies
-  the quaternary page.
+  The driver also builds the capsids and their comparison, publishes the offline galleries and
+  copies the quaternary page.
+- [capture_readme_visuals.py](../devel/capture_readme_visuals.py) samples rendered media to make
+  the WebP loops and stills for the topical galleries. The README highlights use those same files.
 - [inputs.py](../protein_animator/inputs.py) handles both download commands and checks deposits.
   [structures.py](../protein_animator/structures.py) uses Biopython to prepare a `Structure`
   with the native input path, output directory, coordinates, atom rows and any scene omissions.
@@ -73,7 +75,7 @@ number and lattice class. `COMPARISON` in [capsid_catalog.py](../builders/capsid
 orders the nine capsids used by the lecture slide and the lattice-walk plate. The plate
 reads the corresponding records in [walks.json](figures/capsid_plates/walks.json).
 `CAPSIDS` starts with the same nine and supplies the individual tour builds, gallery cards
-and README preview captures.
+and preview captures.
 
 [capsid_shell.py](../protein_animator/capsid_shell.py) uses the deposited assembly operations
 to find the center and framing radius. `Shell.copy_centers` stores the assembly-space C-alpha
@@ -82,7 +84,7 @@ derives adjacent fivefold, twofold and threefold views from the rotations.
 The shared [Tour](../protein_animator/tour.py) samples holds and turns across 240 frames at 20 fps.
 [capsids.py](../protein_animator/capsids.py) calls `render_framed_views` with polymer C-alpha rules
 for native assembly 1 expansion in model 1. The source hash identifies the original mmCIF.
-`Capsid.media_path` supplies the file stem for encoding, galleries and README previews.
+`Capsid.media_path` supplies the file stem for encoding, offline galleries and WebP previews.
 
 The [comparison builder](../builders/build_capsid_comparison.py) calls
 `capsids.read_completed_tour` to check triangulation, timing, symmetry stops and crop bounds.
@@ -121,7 +123,8 @@ endpoints, then relaxes adjacent distances and new short contacts. See the
 
 In [replication.py](../protein_animator/replication.py), `Chapter.build` applies the replay
 fade and SVG wrapper and writes 20 fps PNGs on a 1280 x 640 canvas. It samples a 10 fps vector
-loop and uses the selected still for the SVG fallback, WebP poster and README preview.
+loop and uses the selected still for the SVG fallback and WebP poster. It records that source
+frame for the gallery still.
 `Protein` retains native poses and derived C-alpha `.cif` samples, with hashes and
 sample frame use in `render.json`.
 

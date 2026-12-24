@@ -11,6 +11,7 @@ import protein_animator.native as native
 import protein_animator.replication_proteins as replication_proteins
 import protein_animator.structures as structures
 import protein_animator.svg as svg
+import protein_animator.views as views
 
 FPS = 20
 WIDTH, HEIGHT = 1280, 640
@@ -77,12 +78,9 @@ def enzyme(settings: pathlib.Path, binary: pathlib.Path, source: pathlib.Path, t
 		pose.rotation, pose.tilt_delta, strict=True)]
 	rules = []
 	for chain, first, last, color in pose.accents:
-		selector = {'chain': {'id': chain}, 'kind': 'polymer', 'atom_name': 'CA',
-			'residue_range': {'start': first, 'end': last}}
-		rules.append({'selector': selector, 'color': color, 'radius': pose.radius, 'omit': False})
+		rules.append(views.paint_ca(color, chain, pose.radius, residue_range=views.segment(first, last)))
 	for chain, color in zip(pose.chains, pose.colors, strict=True):
-		selector = {'chain': {'id': chain}, 'kind': 'polymer', 'atom_name': 'CA'}
-		rules.append({'selector': selector, 'color': color, 'radius': pose.radius, 'omit': False})
+		rules.append(views.paint_ca(color, chain, pose.radius))
 	rules.append({'selector': {}, 'omit': True})
 	scene = {'width': pose.viewport_size, 'height': pose.viewport_size, 'orientation': rotation,
 		'framing': {'scale': pose.scale}, 'fog': {'front': 1, 'back': .85}, 'atom_rules': rules}

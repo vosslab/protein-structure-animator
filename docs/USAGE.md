@@ -1,8 +1,10 @@
 # Building teaching animations
 
-Watch the [replication fork](../README.md#opening-a-dna-replication-fork),
-[icosahedral virus capsids](../README.md#icosahedral-virus-capsids) and
-[twelve structure views](../README.md#twelve-structures-in-motion) in the README.
+Browse the published previews for [DNA replication](animations/REPLICATION.md),
+[virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md)
+and [molecular machines](animations/MACHINES.md). To filter, pause or scrub the classroom
+clips, [build the local browser gallery](#compare-several-molecules).
+
 Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root. Run
 `bash examples/showcase/download_inputs.sh` to fetch missing files into `output/inputs/`.
 
@@ -105,7 +107,7 @@ of cowpea chlorotic mottle virus `(1, 1)` and Sputnik `(3, 3)`. Use **5-fold Ver
 **2-fold Edge midpoint** or **3-fold Face center** to pause at the center of the corresponding
 hold. Choose **Play together** to resume the tour.
 
-Choose **Watch all capsids together** for one video that keeps all nine views on the
+Choose **Watch the synchronized comparison** for one video that keeps all nine views on the
 same frame. For a slide deck, insert `output/showcase/capsids.mp4` as a single movie or
 use `output/showcase/capsids_poster.webp` as a still.
 

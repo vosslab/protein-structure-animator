@@ -11,7 +11,7 @@ import PIL.Image
 def check_frames(directory: pathlib.Path, expected_count: int = 125) -> tuple[int, int]:
 	"""Reject gaps, stale extra frames, odd dimensions, and changing image size."""
 	expected = [directory / f'frame_{i:03d}.png' for i in range(expected_count)]
-	if sorted(directory.glob('frame_*.png')) != expected:
+	if set(directory.glob('frame_*.png')) != set(expected):
 		last = expected_count - 1
 		raise ValueError(f'Expected exactly frame_000.png through frame_{last:03d}.png')
 	with PIL.Image.open(expected[0]) as image:

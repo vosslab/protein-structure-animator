@@ -101,8 +101,10 @@ optional asymmetric-unit selection, camera rotation, colors and scale. Strand po
 appearance also need one durable representation across chapters.
 
 **Consequence.** Builders request named poses and place them on authored substrates. The shared
-export records each concrete native pose file and input hash. The chosen teaching pose supplies
-the static SVG fallback, full-size poster and reduced-motion README poster.
+export records each concrete native pose file and input hash. Each builder declares a
+`replication.Chapter` with its timed scene, title, SVG description and named editable stills.
+Use that metadata in the SVG loop and every still. Choose the fallback and poster from
+the same sampled teaching pose.
 
 **Owner.** [replication_proteins.py](../protein_animator/replication_proteins.py),
 [replication.py](../protein_animator/replication.py) and
@@ -139,33 +141,42 @@ compositing and retain the molecular pivot when placing its whole-motion union b
 
 ### A continuous classroom film
 
-**Decision.** Build a 112-second, 2,240-frame chaptered H.264 film directly from the
-seven bacterial PNG sequences. Hold the finished state during each standalone loop's replay
-second before cutting to the next chapter.
+**Decision.** Use a shared frame schedule and chaptered H.264 encoder for the 112-second
+bacterial film and the 40-second protein close-up reel. Hold the finished state of each
+bacterial chapter during its standalone loop's replay second before cutting to the next chapter.
 
 **Why.** Directly joining standalone loop videos would show the opening state again at a chapter
 boundary, obscuring the completed teaching event.
 
-**Consequence.** Individual SVG and WebP deliveries visibly fade to transparency before replay.
-GIF and standalone MP4 flatten that same seam onto white. The chaptered MP4 holds the completed
-state, uses the same recorded frame durations and names chapter starts for seeking.
+**Consequence.** The replication combiner checks completed chapter frame sequences and requires
+a common frame rate and canvas. Feed the chapter encoder one contiguous PNG sequence. It uses
+frame intervals for chapter titles and boundaries, places a keyframe at each chapter start and
+composites on white. Standalone chapter loops retain their fade and restart.
 
-**Owner.** [render.py](../examples/replication/render.py).
+**Owner.** [delivery.py](../protein_animator/delivery.py), [render.py](../examples/replication/render.py)
+and [build_replication_closeups.py](../builders/build_replication_closeups.py).
 
-### Fixed-aspect README motion previews
+### README highlights and animation galleries
 
-**Decision.** Embed continuous WebP loops in the [README](../README.md) with one fixed aspect
+**Decision.** Feature a few examples from each animation category in [README.md](../README.md).
+Link to dedicated galleries for [DNA replication](animations/REPLICATION.md),
+[virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md) and
+[molecular machines](animations/MACHINES.md). Embed continuous WebP loops with one fixed aspect
 and a matching reduced-motion poster per example. The classroom collection keeps its 10- and
-15-second timings. GroEL, hexokinase and ATP synthase use five-second previews.
+15-second timings. The machines gallery places the five-second transparent GroEL view beside
+the 20-second gold-and-blue course turn on white. ATP synthase and hexokinase use five-second
+previews.
 
-**Why.** Readers can compare the structures without rendering local files. One crop per
-molecule fits both long helices and compact assemblies while preserving proportions.
+**Why.** Readers can see the range of animations at a glance and browse examples by topic.
+One crop per molecule fits both long helices and compact assemblies while preserving proportions.
 
-**Consequence.** The README owns its captions and links. The capture helper updates published
-loops and their reduced-motion posters under `docs/animations/`. Keep local frames, scenes and
-full encodings under `output/`. Retain capture records for existing gallery assets.
+**Consequence.** Keep captions and links in the Markdown pages. Reuse existing tracked previews
+in gallery pages and README highlights. The capture helper updates published loops and their
+reduced-motion posters under `docs/animations/`. Keep local frames, scenes and full encodings
+under `output/`. Retain capture records for existing gallery assets.
 
-**Owner.** [MEDIA.md](tools/MEDIA.md) and
+**Owner.** [Animation highlights](../README.md#animation-highlights),
+[MACHINES.md](animations/MACHINES.md), [MEDIA.md](tools/MEDIA.md) and
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py).
 
 ### Published media by purpose
@@ -178,8 +189,8 @@ standalone figures and plates, and `docs/screenshots/` for captures of applicati
 and application captures serve different reading tasks.
 
 **Consequence.** Update embeds, download references and capture destinations together when an
-asset moves. The current migration moves tracked media directly and keeps generated frames,
-scenes and full deliveries under `output/`.
+asset moves. The Markdown galleries share tracked media with the README highlights. Keep generated
+frames, scenes and full deliveries under `output/`.
 
 **Owner.** [MEDIA.md](tools/MEDIA.md) and
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py).
@@ -187,7 +198,7 @@ scenes and full deliveries under `output/`.
 ### Preserve native alpha and registration
 
 **Decision.** Use WebP quality 95 for full-size loops and posters, and quality 90
-for README previews and stills. Keep the original alpha.
+for documentation previews and stills. Keep the original alpha.
 Place each trimmed Rust frame on the fixed canvas using the recorded crop origin.
 Use one padded crop for the whole motion. Composite MP4 and GIF onto white.
 
@@ -227,7 +238,9 @@ rigid rotation through a frozen head can clash. Do not infer nucleotide conversi
 
 **Decision.** Use a proper determinant +1 ATP camera rotation, with column equal to negative local
 x. Reject the exploratory reflected view and regenerate all coordinate handoffs before rendering.
-Display the final 480 x 720 ATP gallery canvas at 360 pixels wide in the README.
+Display the final 480 x 720 ATP gallery canvas at 360 pixels wide in the
+[molecular machines gallery](animations/MACHINES.md#atp-synthase-motor) and use a smaller
+embed in the README highlights.
 
 **Why.** A reflected camera preserves distances but reverses molecular handedness and apparent
 rotation. Corrected native frames and teaching-size inspection support the chosen composition.
@@ -287,18 +300,25 @@ registration. Do not generalize this format failure to other releases or structu
 
 **Decision.** List required accessions and retrieve missing mmCIF files from RCSB. Preserve the
 original local files. Validate deposit identity and finite coordinates at download and apply the
-entry, model, chain, selection and assembly checks the individual builders need.
+entry, model, chain, selection and assembly checks the individual builders need. In the downloader
+and builders, check anonymous 1OEL and 8DBU assemblies by matching remapped polymer entity and
+original author chain pairs against the accessioned companion deposit. These assemblies use `XXXX`
+in both identity fields.
 
 **Why.** A revised deposit can support the same lesson. Compatibility depends on the structure
 used by the recipe. A published coordinate file's hash identifies one revision's bytes.
 
 **Consequence.** Review source revisions and repeat the affected structural and presentation checks.
-Use hashes to identify the inputs of a particular run, detect a source change during rendering and
-reject stale ATP preparation. When that preparation is stale, run it again from the revised input.
-Review the rebuilt lesson for its scientific, visual and playback outcomes.
+Validate retained files and download candidates before use. Reach the render boundary with the
+selected model 1 rows and teaching-site checks complete in memory. For filtered inputs, read
+back every selected atom field before atomically installing `selected.cif`. For direct inputs,
+recheck the deposit hash before rendering. Record the original deposit hash as `deposit_sha256`
+and the renderer input hash as `source` in a molecular `Structure` render record. Repeat stale
+ATP preparation from the revised input and review the rebuilt lesson.
 
 **Owner.** [inputs.py](../protein_animator/inputs.py),
 [structures.py](../protein_animator/structures.py),
+[views.py](../protein_animator/views.py),
 [inputs.txt](../examples/showcase/inputs.txt) and [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md).
 
 ### Separate playback and replay evidence
@@ -384,25 +404,58 @@ encode it at 25 fps for 20 seconds.
 **Why.** The human found the previous five-second course turn too fast and chose 20 seconds for
 the teaching version.
 
-**Consequence.** Keep the deposited 1OEL assembly, two-tone course colors, fixed 640 x 640 framing
-and native viewpoint-only motion. This timing is specific to the course recipe.
+**Consequence.** Share the model 1 assembly check and native rotation with the five-second GroEL
+example. Keep all fourteen protein chains and fixed 640 x 640 framing. Publish the course render
+record after its WebP encodes. The frame-only command records completion after the normalized PNG
+sequence is ready. Sample every second course frame for the white 384 x 384 documentation loop and
+pair it with a still from the same source. Keep the 20-second playback duration.
 
-**Owner.** [biochem.py](../examples/groel_rotation/biochem.py).
+**Owner.** [groel.py](../protein_animator/groel.py), [biochem.py](../examples/groel_rotation/biochem.py),
+[capture_readme_visuals.py](../devel/capture_readme_visuals.py) and
+[MACHINES.md](animations/MACHINES.md).
 
 ### Molecular animation builders
 
 **Decision.** Give each showcase animation a builder under `builders/`.
 Keep shared coordinate handling, camera geometry, rendering and delivery in `protein_animator/`.
+Use the molecule catalog for build order, gallery cards and README preview choices.
 
 **Why.** Each example needs its own selections, colors and motion. Several builders use the
 same coordinate checks, camera math and frame encoding.
 
-**Consequence.** Builders run directly or together through the showcase command. The library
-calls [encode_loop.py](../tools/encode_loop.py) through its command line so the tool also
-works independently.
+**Consequence.** Builders run directly or together through the showcase command. A `Structure`
+carries the selected coordinates and atom rows in deposit order, the original path and hash,
+the native input path and the output directory. Check filtered atom rows after writing and
+reading back the native input. Require the atoms of teaching features before aiming at their
+centroid. Share `paint` and `paint_ca` for native atom rules. Capsids select label chains and
+replication poses select author chains. The renderer uses the first matching rule, so accents
+and residue exclusions precede broader color rules.
+
+Use gallery-owned scene defaults for the classroom molecules and capsid tours. GroEL keeps
+its own template. Sample full turns, rocking motions or authored out-and-back angles in
+`views.py`. Restore both exposures to the same fixed canvas and blend with premultiplied alpha
+for a reveal.
 
 **Owner.** [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) and
-[examples/showcase/render.py](../examples/showcase/render.py).
+[ANIMATION_BUILDERS.md](tools/ANIMATION_BUILDERS.md).
+
+### Publish completion after delivery
+
+**Decision.** Use the shared delivery helpers to withdraw `render.json` before replacing render
+outputs and publish it atomically after the required frame checks and encoding finish.
+
+**Why.** A downstream combiner needs to distinguish a completed clip from a mixture of old and
+new frames left by an interrupted build.
+
+**Consequence.** Leave completed classroom outputs available when a teaching-site check fails
+before rendering. Remove surplus numbered files in a generated series when a rebuild shortens it.
+Use the standalone [encode_loop.py](../tools/encode_loop.py) for exact frame sequence checks and
+loop encodes. Its three digits are a minimum width. Read completed source records before
+composing a film. The ATP script withdraws its frame record before replacing preparation or
+rendered frames and publishes `rendered_indices` for the completed render request.
+
+**Owner.** [delivery.py](../protein_animator/delivery.py), [views.py](../protein_animator/views.py)
+and [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py).
 
 ### Icosahedral coat symmetry tours
 
@@ -412,7 +465,8 @@ class from them. Record handedness from structural evidence.
 Derive each camera's symmetry axes from the deposited assembly operators. Follow a
 fivefold vertex, its adjacent twofold edge midpoint and an incident threefold face center,
 then return to the starting vertex. Use proper rotations and distribute the roll correction
-across the loop.
+across the loop. Use `Tour` to share the ordered holds and eased shortest-path turns across
+camera poses, incoming-axis cues and gallery stops.
 
 **Why.** The shared camera circuit makes the three symmetry axes easy to find across
 capsids in different deposited orientations. The combinations of lattice and coat
@@ -423,13 +477,13 @@ Repeat the deposited-chain color assignments across the 60 asymmetric units. A c
 identify a coat position, a group of fragments or a trimer. Document these groupings, the
 depicted coat layers and the omitted components alongside the tours.
 
-**Owner.** [icosahedral.py](../protein_animator/icosahedral.py),
+**Owner.** [icosahedral.py](../protein_animator/icosahedral.py), [tour.py](../protein_animator/tour.py),
 [capsids.py](../protein_animator/capsids.py) and [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
 
 ### Synchronized capsid comparison
 
 **Decision.** Give the nine tours a shared timing with holds at the three symmetry views.
-Deliver labeled panels in one classroom MP4 and individual README WebP previews with
+Deliver labeled panels in one classroom MP4 and individual published WebP previews with
 matching stills. Offer symmetry-view and lattice-class controls in both the full and
 capsid-only local galleries.
 
@@ -437,15 +491,17 @@ capsid-only local galleries.
 class. One encoded film gives all nine panels a shared playback clock on a slide.
 
 **Consequence.** Scale each shell independently and disclose that choice beside the media.
-Reuse held poses during rendering and compositing. Invalidate each tour's completion record
-before replacing its frames and write it again after encoding. The comparison uses those
-records to check source completion and shared timing. Generate both gallery pages from the
-same template and use the tour schedule to set the controls' symmetry-view times.
+Reuse held poses during rendering and compositing. Check completed tours for shared timing
+before compositing. Keep the fixed grid and lattice walks on `COMPARISON` in the capsid catalog.
+Use `CAPSIDS` for individual builds, gallery cards and previews so additional coats can have
+tours of their own. Generate both gallery pages from the same template and use the tour
+schedule to set the controls' symmetry-view times.
 Align visible clips at holds, including clips that resume late during a hold. Pause the group
 if a playback request fails.
 
 **Owner.** [build_capsid_comparison.py](../builders/build_capsid_comparison.py),
-[views.py](../protein_animator/views.py), [render_capsids.py](../examples/showcase/render_capsids.py)
+[capsid_catalog.py](../builders/capsid_catalog.py),
+[render_capsids.py](../examples/showcase/render_capsids.py)
 and [index.html](../examples/showcase/index.html).
 
 ### Capsid lattice reference

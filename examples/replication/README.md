@@ -1,10 +1,8 @@
 # Seven steps at a bacterial fork
 
-The [README sequence](../../README.md#opening-the-replication-origin) uses seven short,
-protein-centered views. It follows one teaching path from origin loading through
-decatenation. The browser previews are checked-in media, so the sequence can be viewed
-without a local render. The structural selections and their limits are in
-[STRUCTURES.md](STRUCTURES.md).
+The [DNA replication gallery](../../docs/animations/REPLICATION.md) follows one teaching
+path from origin loading through decatenation in seven short, protein-centered views.
+The structural selections and their limits are in [STRUCTURES.md](STRUCTURES.md).
 
 ## Watch as one story
 
@@ -22,11 +20,12 @@ The chaptered film is 112 seconds. It preserves the final completed state at eac
 chapter boundary. Each standalone loop fades before restarting, which makes it suitable
 for a repeated classroom display.
 
-Each Watch-for time is within its clip and marks an approximate pause point. Start gives film
-time.
+The linked WebP previews loop continuously. Use the stills in the gallery or pause a local MP4
+from [the rebuild](#rebuild-the-sequence). Each **Watch for** time is relative to the start of
+its standalone `output/replication_<chapter>/animation.mp4`. In the combined film, add the cue
+to the chapter's **Start** time. For example, the 9 s cue in the final chapter is at 1:45.
 
-The 18-second human Top1 comparison is a separate companion, not an eighth bacterial chapter.
-It writes to `output/replication_top1/` and does not enter the chaptered film.
+The separate 18-second human Top1 comparison writes to `output/replication_top1/animation.mp4`.
 
 ## Watch the proteins move
 
@@ -58,7 +57,7 @@ The sequence magnifies one local protein action at a time. Chapters 3 and 4 use
 separate template examples. Leading and lagging synthesis occur concurrently in cells.
 
 Each builder writes the editable poses listed below. Its static SVG fallback, full-size
-poster and reduced-motion README poster use the named teaching pose. The chaptered film is
+poster and reduced-motion gallery poster use the named teaching pose. The chaptered film is
 `output/replication/replication.mp4`; each standalone builder writes its loop, poster, named
 stills, native pose settings, and render record in its own `output/replication_<chapter>/` folder.
 
@@ -90,8 +89,8 @@ the structures, species choices and omitted molecules.
 
 ## Opening a DNA replication fork
 
-Watch [the loop](../../docs/animations/replication_fork_demo.webp). Suggested user pause times
-are 10.1, 12.3 and 15.1 s for inspecting the breaks, passage and resealing.
+Watch [the loop](../../docs/animations/replication_fork_demo.webp). Look for the breaks,
+passage and resealing at 10.1, 12.3 and 15.1 s.
 
 **Predict.** Which DNA remains continuous while gyrase opens its gate?
 
@@ -110,9 +109,9 @@ and gyrase poses from the staged mechanism.
 A primer is an RNA substrate whose free 3&#8242; OH Pol III extends. Primer replacement leaves
 LigA's substrate, a nick between adjacent nucleotides. LigA joins the upstream 3&#8242; OH to the
 downstream 5&#8242; phosphate. The human [Top1 guide](TYPE_IB.md) and
-[18-second Top1 companion](../../docs/animations/replication_top1_demo.webp) show viewing pause
-points near 5, 9 and 15 s for the nick, swivel and resealing. They are teaching views, not exact
-onset times. Top1 holds the nicked teal strand's 3&#8242; phosphate through Tyr723. Its free 5&#8242; OH
+[18-second Top1 companion](../../docs/animations/replication_top1_demo.webp) show the nick,
+swivel and resealing near 5, 9 and 15 s. These are approximate viewing cues. Top1 holds the
+nicked teal strand's 3&#8242; phosphate through Tyr723. Its free 5&#8242; OH
 end swivels around the continuous blue strand. Every base remains in the diagram, and the helix
 loses one turn in this example. Human type IB Top1 then reseals its own nick.
 
@@ -199,9 +198,9 @@ source. See the
 
 ## Converging forks and separating chromosomes
 
-Watch [the loop](../../docs/animations/replication_termination_demo.webp). Pause at 9 s for
-the end-on intact duplex passing through the purple gate, at 10.8 s for resealing, and at 12 s
-for daughter-chromosome separation.
+Watch [the loop](../../docs/animations/replication_termination_demo.webp). At 9 s, look for the
+intact duplex end-on as it passes through the purple gate. Resealing follows at 10.8 s, and the
+daughter chromosomes separate at 12 s.
 
 **Predict.** Which DNA segment moves through the gate?
 
@@ -255,14 +254,14 @@ illustrate=../RUST/goodsell-oxillustrate-rs/target/release/illustrate
 source source_me.sh && python3 -m examples.replication.render --illustrate "$illustrate"
 ```
 
-Optionally, build the protein-only reel after the chaptered sequence.
+Optionally, build the 40-second protein reel at `output/replication/protein_motion.mp4` after
+the chaptered sequence.
 
 ```bash
 source source_me.sh && python3 builders/build_replication_closeups.py --illustrate "$illustrate"
 ```
 
-Use each checked-in README preview for viewing the sequence in the repository. Use the
-generated MP4 for a continuous classroom showing. Each [builder](../../builders/) can
+Use the generated MP4 for a continuous classroom showing. Each [builder](../../builders/) can
 also render one chapter when its focused editable still or loop is needed.
 The optional close-up command writes `output/replication/protein_motion.mp4`; it leaves the
 seven-chapter film and independent human Top1 companion unchanged.
