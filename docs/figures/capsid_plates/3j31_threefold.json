@@ -1,0 +1,338 @@
+{
+  "width": 640,
+  "height": 640,
+  "dpi": 300,
+  "model": 1,
+  "assembly": "1",
+  "orientation": [
+    90.00000000000001,
+    -26.49182420634055,
+    110.90515754868485
+  ],
+  "translation": [
+    0,
+    0,
+    0
+  ],
+  "framing": {
+    "center": [
+      0.0,
+      0.0,
+      488.4756102118231
+    ],
+    "scale": 3.5,
+    "margin": 30
+  },
+  "background": null,
+  "atom_rules": [
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "C"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.9176470588235294,
+        0.615686274509804,
+        0.6666666666666666
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "D"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.9176470588235294,
+        0.615686274509804,
+        0.6666666666666666
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "E"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.9176470588235294,
+        0.615686274509804,
+        0.6666666666666666
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "F"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.6431372549019608,
+        0.37254901960784315,
+        0.38823529411764707
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "G"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.6431372549019608,
+        0.37254901960784315,
+        0.38823529411764707
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "H"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.6431372549019608,
+        0.37254901960784315,
+        0.38823529411764707
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "I"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.9490196078431372,
+        0.796078431372549,
+        0.40784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "J"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.9490196078431372,
+        0.796078431372549,
+        0.40784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "K"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.9490196078431372,
+        0.796078431372549,
+        0.40784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "L"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.8235294117647058,
+        0.5019607843137255,
+        0.3411764705882353
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "M"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.8235294117647058,
+        0.5019607843137255,
+        0.3411764705882353
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "N"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.8235294117647058,
+        0.5019607843137255,
+        0.3411764705882353
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "O"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7411764705882353,
+        0.615686274509804,
+        0.8156862745098039
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "P"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7411764705882353,
+        0.615686274509804,
+        0.8156862745098039
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "Q"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7411764705882353,
+        0.615686274509804,
+        0.8156862745098039
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "A"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.5529411764705883,
+        0.9372549019607843,
+        0.8352941176470589
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "R"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.09803921568627451,
+        0.4627450980392157,
+        0.5254901960784314
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {},
+      "omit": true
+    }
+  ],
+  "fog": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "front": 1,
+    "back": 1
+  },
+  "shadows": {
+    "enabled": true,
+    "decrement": 0.0023,
+    "slope": 2,
+    "threshold": 1,
+    "brightness_floor": 0.2
+  }
+}

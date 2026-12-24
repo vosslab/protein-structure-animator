@@ -3,8 +3,9 @@
 Biology instructors can turn published molecular structures into looping animations for slides.
 Watch a replication fork open, trace the base pairs in DNA or look inside a turning molecular motor.
 
-**[Compare six icosahedral virus capsids](#icosahedral-virus-capsids)** from a single-color shell
-to the outer coat of rice dwarf virus.
+The classroom gallery has 21 individual movies.
+**[Compare nine icosahedral virus capsids](#icosahedral-virus-capsids)** from the simple shell
+of satellite tobacco mosaic virus to the turreted coat of STIV.
 
 The seven-part replication story follows [origin opening](#opening-the-replication-origin),
 [fork opening](#opening-a-dna-replication-fork),
@@ -18,16 +19,14 @@ For a separate [human Top1 comparison](#human-top1-comparison), watch a single b
 Watch the [40-second protein close-ups](examples/replication/README.md#watch-the-proteins-move)
 for five deposited pairs and three illustrative hinge actions.
 
-<!-- screenshots:begin (managed by screenshot-docs) -->
-
 ## Opening the replication origin
 
 How can a protein ring surround a DNA strand with no free end?
 
-<a href="docs/screenshots/replication_origin_demo.webp">
+<a href="docs/animations/replication_origin_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_origin_poster.webp">
-    <img src="docs/screenshots/replication_origin_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_origin_poster.webp">
+    <img src="docs/animations/replication_origin_demo.webp" width="896"
       alt="Green initiators open a bubble. A close-up shows a red loader opening a gold helicase ring around one strand.">
   </picture>
 </a>
@@ -38,16 +37,16 @@ clip.
 
 [Teaching notes and rebuild](examples/replication_origin/README.md) |
 [Origin builder](builders/build_replication_origin.py) |
-[See helicase and its loader](docs/screenshots/replication_origin_poster.webp)
+[See helicase and its loader](docs/animations/replication_origin_poster.webp)
 
 ## Opening a DNA replication fork
 
 How can helicase keep opening DNA when each turn adds strain ahead of the fork?
 
-<a href="docs/screenshots/replication_fork_demo.webp">
+<a href="docs/animations/replication_fork_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_fork_poster.webp">
-    <img src="docs/screenshots/replication_fork_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_fork_poster.webp">
+    <img src="docs/animations/replication_fork_demo.webp" width="896"
       alt="Wide major and narrow minor grooves alternate along DNA. Gold helicase separates DNA as purple DNA gyrase makes two staggered transient backbone cuts, holds the DNA ends, passes a second duplex through the gate, and reseals it to relieve extra twist ahead.">
   </picture>
 </a>
@@ -59,17 +58,17 @@ turn widths as a relief cue.
 
 [Build the animated SVG and slide video](examples/replication_fork/README.md) |
 [See the builder](builders/build_replication_fork.py) |
-[View both enzymes bound before the cuts](docs/screenshots/replication_fork_poster.webp) |
+[View both enzymes bound before the cuts](docs/animations/replication_fork_poster.webp) |
 [Compare the human Top1 single-nick mechanism](#human-top1-comparison)
 
 ## Protecting strands and making primers
 
 Why does exposed single-stranded DNA need help before DNA polymerase can begin?
 
-<a href="docs/screenshots/replication_priming_demo.webp">
+<a href="docs/animations/replication_priming_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_priming_poster.webp">
-    <img src="docs/screenshots/replication_priming_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_priming_poster.webp">
+    <img src="docs/animations/replication_priming_demo.webp" width="896"
       alt="Sequential views show green SSB holding a teal single-stranded template, then magenta primase building a short red RNA primer with a labeled free three-prime end.">
   </picture>
 </a>
@@ -80,16 +79,16 @@ visible end is where Pol III can begin DNA synthesis.
 
 [Teaching guide](examples/replication/README.md#protecting-strands-and-making-primers) |
 [See the builder](builders/build_replication_priming.py) |
-[See the primed template](docs/screenshots/replication_priming_poster.webp)
+[See the primed template](docs/animations/replication_priming_poster.webp)
 
 ## Loading a clamp and extending the leading strand
 
 How does Pol III stay attached while it copies the leading strand?
 
-<a href="docs/screenshots/replication_leading_demo.webp">
+<a href="docs/animations/replication_leading_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_leading_poster.webp">
-    <img src="docs/screenshots/replication_leading_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_leading_poster.webp">
+    <img src="docs/animations/replication_leading_demo.webp" width="896"
       alt="An orange beta clamp closes around a primed DNA junction. Green DNA polymerase III docks at the primer three-prime end and moves right as the new leading strand grows.">
   </picture>
 </a>
@@ -99,16 +98,16 @@ Then find Pol III at the growing 3&#8242; end and follow new leading-strand DNA 
 
 [Teaching guide](examples/replication/README.md#loading-a-clamp-and-extending-the-leading-strand) |
 [See the builder](builders/build_replication_leading.py) |
-[See the loaded clamp](docs/screenshots/replication_leading_poster.webp)
+[See the loaded clamp](docs/animations/replication_leading_poster.webp)
 
 ## Making Okazaki fragments
 
 Why does the lagging strand need repeated primers when the fork moves only one way?
 
-<a href="docs/screenshots/replication_lagging_demo.webp">
+<a href="docs/animations/replication_lagging_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_lagging_poster.webp">
-    <img src="docs/screenshots/replication_lagging_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_lagging_poster.webp">
+    <img src="docs/animations/replication_lagging_demo.webp" width="896"
       alt="A gold helicase advances rightward at a fork. Magenta primase and green DNA polymerase III make two separate purple DNA fragments leftward from red RNA primers.">
   </picture>
 </a>
@@ -120,16 +119,16 @@ chapter.
 
 [Teaching guide](examples/replication/README.md#making-okazaki-fragments) |
 [See the builder](builders/build_replication_lagging.py) |
-[See the second fragment growing](docs/screenshots/replication_lagging_poster.webp)
+[See the second fragment growing](docs/animations/replication_lagging_poster.webp)
 
 ## Replacing primers and sealing nicks
 
 What must happen after an RNA primer has done its job?
 
-<a href="docs/screenshots/replication_maturation_demo.webp">
+<a href="docs/animations/replication_maturation_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_maturation_poster.webp">
-    <img src="docs/screenshots/replication_maturation_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_maturation_poster.webp">
+    <img src="docs/animations/replication_maturation_demo.webp" width="896"
       alt="Amber DNA polymerase I replaces a red RNA primer with purple DNA. Raspberry ligase binds a remaining nick between a labeled three-prime hydroxyl and five-prime phosphate, then seals the bond.">
   </picture>
 </a>
@@ -140,16 +139,16 @@ ligase clasps the nick's 3&#8242; OH and 5&#8242; phosphate at 9.6 s and seals i
 
 [Teaching guide](examples/replication/README.md#replacing-primers-and-sealing-nicks) |
 [See the builder](builders/build_replication_maturation.py) |
-[See ligase at the nick](docs/screenshots/replication_maturation_poster.webp)
+[See ligase at the nick](docs/animations/replication_maturation_poster.webp)
 
 ## Converging forks and separating chromosomes
 
 Why can copied circular chromosomes remain linked after both forks finish?
 
-<a href="docs/screenshots/replication_termination_demo.webp">
+<a href="docs/animations/replication_termination_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_termination_poster.webp">
-    <img src="docs/screenshots/replication_termination_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_termination_poster.webp">
+    <img src="docs/animations/replication_termination_demo.webp" width="896"
       alt="Two linked circular daughter chromosomes meet at a crossing. Purple topoisomerase IV opens a local gate, passes one intact duplex through it, reseals the gate, and leaves two separate circles.">
   </picture>
 </a>
@@ -160,16 +159,16 @@ chromosomes separate.
 
 [Teaching guide](examples/replication/README.md#converging-forks-and-separating-chromosomes) |
 [See the builder](builders/build_replication_termination.py) |
-[See duplex passage through Topo IV](docs/screenshots/replication_termination_poster.webp)
+[See duplex passage through Topo IV](docs/animations/replication_termination_poster.webp)
 
 ## Human Top1 comparison
 
 Which DNA backbone stays intact while Top1 relaxes the paired duplex?
 
-<a href="docs/screenshots/replication_top1_demo.webp">
+<a href="docs/animations/replication_top1_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_top1_poster.webp">
-    <img src="docs/screenshots/replication_top1_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_top1_poster.webp">
+    <img src="docs/animations/replication_top1_demo.webp" width="896"
       alt="Human Top1 makes a single nick in the teal backbone. The free end swivels around the intact blue strand. Top1 then reseals the nick.">
   </picture>
 </a>
@@ -183,7 +182,7 @@ They are approximate teaching beats rather than exact onsets and do not measure 
 
 [Top1 builder](builders/build_replication_top1.py) |
 [Type IB teaching notes](examples/replication/TYPE_IB.md) |
-[See Top1 at the nick](docs/screenshots/replication_top1_poster.webp)
+[See Top1 at the nick](docs/animations/replication_top1_poster.webp)
 
 The loop captions mark approximate teaching beats rather than exact onsets. The
 [replication guide](examples/replication/README.md#evidence-and-limits) separates deposited
@@ -191,13 +190,26 @@ endpoint comparisons from authored gate and cap motions.
 
 ## Icosahedral virus capsids
 
-Keep your eyes at the center of each shell as the camera turns. Start at a fivefold vertex,
-where a pattern repeats five times around the center. Find two repeats at the edge midpoint
-and three at the face center. The camera returns to the starting vertex.
+Each tour turns the camera around a fixed Protein Data Bank coat model. Keep your eyes at the
+center of the shell. Start at a fivefold vertex, where a pattern repeats five times around the
+center. Find two repeats at the edge midpoint and three at the face center. The camera returns
+to the starting vertex.
 
-Each shell repeats a group of coat positions 60 times. The triangulation number *T* counts
-positions in one group, and each color marks a position across all 60 groups. Follow the shells
-in increasing *T* from left to right. Each panel uses its own scale.
+In the first six tours, the triangulation number *T* counts coat positions in one of the
+60 symmetry-related groups. Each color marks the corresponding position across those groups.
+In the final three tours, *pseudo-T* describes the lattice. Three protein chains with two
+jelly-roll domains each fill a six-neighbor site. Each color marks a set of equivalent trimers
+or a feature at the fivefold vertices. Each panel uses its own scale.
+
+Count the *h* and *k* steps between neighboring fivefold vertices on all nine shells.
+Class I follows one grid direction, Class II takes equal steps in two directions, and
+Class III takes unequal, nonzero steps. [Trace the lattice walks](docs/VIRUS_CAPSIDS.md#trace-the-lattice-walks)
+
+Follow two steps along a row in HK97 (*T* = 7) and SV40 (*pseudo-T* = 7). On the third
+step, HK97 turns left (*laevo*) and SV40 turns right (*dextro*).
+[See both hands](docs/figures/capsid_handedness.webp)
+Find more experimental structures and ideal lattices in the virus capsid atlas.
+[docs/VIRUS_CAPSIDS.md](docs/VIRUS_CAPSIDS.md)
 
 <table>
   <tr>
@@ -207,31 +219,31 @@ in increasing *T* from left to right. Each panel uses its own scale.
   </tr>
   <tr>
     <td align="center">
-      <a href="docs/screenshots/capsid_1a34_demo.webp">
+      <a href="docs/animations/capsids/T01_STMV_1A34_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1a34_poster.webp">
-          <img src="docs/screenshots/capsid_1a34_demo.webp" width="270"
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T01_STMV_1A34_poster.webp">
+          <img src="docs/animations/capsids/T01_STMV_1A34_demo.webp" width="270"
             alt="Salmon-colored STMV coat has five copies around a small opening at the vertex">
         </picture>
-      </a><br><a href="docs/screenshots/capsid_1a34_poster.webp">STMV still</a>
+      </a><br><a href="docs/animations/capsids/T01_STMV_1A34_poster.webp">STMV still</a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/capsid_1cwp_demo.webp">
+      <a href="docs/animations/capsids/T03_CCMV_1CWP_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1cwp_poster.webp">
-          <img src="docs/screenshots/capsid_1cwp_demo.webp" width="270"
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T03_CCMV_1CWP_poster.webp">
+          <img src="docs/animations/capsids/T03_CCMV_1CWP_demo.webp" width="270"
             alt="Five green coat copies meet at the CCMV vertex, bordered by blue and gold copies">
         </picture>
-      </a><br><a href="docs/screenshots/capsid_1cwp_poster.webp">CCMV still</a>
+      </a><br><a href="docs/animations/capsids/T03_CCMV_1CWP_poster.webp">CCMV still</a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/capsid_1ohf_demo.webp">
+      <a href="docs/animations/capsids/T04_Nudaurelia_omega_1OHF_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1ohf_poster.webp">
-          <img src="docs/screenshots/capsid_1ohf_demo.webp" width="270"
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T04_Nudaurelia_omega_1OHF_poster.webp">
+          <img src="docs/animations/capsids/T04_Nudaurelia_omega_1OHF_demo.webp" width="270"
             alt="Five coral coat positions form a ring amid gold, violet and blue patches">
         </picture>
-      </a><br><a href="docs/screenshots/capsid_1ohf_poster.webp">Nudaurelia still</a>
+      </a><br><a href="docs/animations/capsids/T04_Nudaurelia_omega_1OHF_poster.webp">Nudaurelia still</a>
     </td>
   </tr>
 </table>
@@ -244,43 +256,84 @@ in increasing *T* from left to right. Each panel uses its own scale.
   </tr>
   <tr>
     <td align="center">
-      <a href="docs/screenshots/capsid_1ohg_demo.webp">
+      <a href="docs/animations/capsids/T07_HK97_1OHG_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1ohg_poster.webp">
-          <img src="docs/screenshots/capsid_1ohg_demo.webp" width="270"
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T07_HK97_1OHG_poster.webp">
+          <img src="docs/animations/capsids/T07_HK97_1OHG_demo.webp" width="270"
             alt="A pale blue five-part cluster marks each HK97 vertex among multicolored six-part clusters">
         </picture>
-      </a><br><a href="docs/screenshots/capsid_1ohg_poster.webp">HK97 still</a>
+      </a><br><a href="docs/animations/capsids/T07_HK97_1OHG_poster.webp">HK97 still</a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/capsid_8zdi_demo.webp">
+      <a href="docs/animations/capsids/T09_Douge_8ZDI_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_8zdi_poster.webp">
-          <img src="docs/screenshots/capsid_8zdi_demo.webp" width="270"
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T09_Douge_8ZDI_poster.webp">
+          <img src="docs/animations/capsids/T09_Douge_8ZDI_demo.webp" width="270"
             alt="Bright gold five-part clusters mark the Douge vertices on a mostly blue-green shell">
         </picture>
-      </a><br><a href="docs/screenshots/capsid_8zdi_poster.webp">Douge still</a>
+      </a><br><a href="docs/animations/capsids/T09_Douge_8ZDI_poster.webp">Douge still</a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/capsid_1uf2_demo.webp">
+      <a href="docs/animations/capsids/T13_Rice_dwarf_1UF2_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1uf2_poster.webp">
-          <img src="docs/screenshots/capsid_1uf2_demo.webp" width="270"
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T13_Rice_dwarf_1UF2_poster.webp">
+          <img src="docs/animations/capsids/T13_Rice_dwarf_1UF2_demo.webp" width="270"
             alt="Five purple trimers surround a vertex on the rice dwarf virus outer coat">
         </picture>
-      </a><br><a href="docs/screenshots/capsid_1uf2_poster.webp">Rice dwarf virus still</a>
+      </a><br><a href="docs/animations/capsids/T13_Rice_dwarf_1UF2_poster.webp">Rice dwarf virus still</a>
     </td>
   </tr>
 </table>
 
-See the teaching notes and structural selections in [examples/showcase/CAPSIDS.md](examples/showcase/CAPSIDS.md).
-To pause all six at a symmetry axis, use the controls in the local gallery.
-[Build the gallery or the synchronized slide movie](#build-the-classroom-gallery).
+<table>
+  <tr>
+    <th scope="col" width="270"><a href="builders/build_pm2.py">Phage PM2</a><br>2W0C<br>
+      pseudo-<i>T</i> = 21d &middot; (4, 1)<br>200 P2 trimers &middot; 12 P1 spikes</th>
+    <th scope="col" width="270"><a href="builders/build_sputnik.py">Sputnik virophage</a><br>3J26<br>
+      pseudo-<i>T</i> = 27 &middot; (3, 3)<br>260 trimers &middot; 12 pentons</th>
+    <th scope="col" width="270"><a href="builders/build_stiv.py">Turreted virus STIV</a><br>3J31<br>
+      pseudo-<i>T</i> = 31d &middot; (5, 1)<br>300 trimers &middot; 12 turrets</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/animations/capsids/pT21_PM2_2W0C_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/pT21_PM2_2W0C_poster.webp">
+          <img src="docs/animations/capsids/pT21_PM2_2W0C_demo.webp" width="270"
+            alt="Gold spikes rise at the PM2 vertices above blue, mint and pink trimers">
+        </picture>
+      </a><br><a href="docs/animations/capsids/pT21_PM2_2W0C_poster.webp">PM2 still</a>
+    </td>
+    <td align="center">
+      <a href="docs/animations/capsids/pT27_Sputnik_3J26_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/pT27_Sputnik_3J26_poster.webp">
+          <img src="docs/animations/capsids/pT27_Sputnik_3J26_demo.webp" width="270"
+            alt="Rose pentons mark the Sputnik vertices amid green, blue and yellow trimers">
+        </picture>
+      </a><br><a href="docs/animations/capsids/pT27_Sputnik_3J26_poster.webp">Sputnik still</a>
+    </td>
+    <td align="center">
+      <a href="docs/animations/capsids/pT31_STIV_3J31_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/pT31_STIV_3J31_poster.webp">
+          <img src="docs/animations/capsids/pT31_STIV_3J31_demo.webp" width="270"
+            alt="Teal STIV turrets rise from mint bases above pink, gold and purple trimers">
+        </picture>
+      </a><br><a href="docs/animations/capsids/pT31_STIV_3J31_poster.webp">STIV still</a>
+    </td>
+  </tr>
+</table>
+
+[Watch all nine tours in sync](docs/animations/capsids/capsid_comparison_demo.webp) or
+[view the static poster](docs/animations/capsids/capsid_comparison_poster.webp).
+[Build the comparison](#build-the-classroom-gallery) or see the selections and teaching notes
+in [examples/showcase/CAPSIDS.md](examples/showcase/CAPSIDS.md).
 
 ## Twelve structures in motion
 
 Select a name to see its builder or a molecule to open its loop.
-[Render trypsin](#quick-start) or [browse the stills](docs/screenshots/showcase_overview.webp).
+[Render trypsin](#quick-start) or [browse the stills](docs/figures/showcase_overview.webp).
 
 ### Follow DNA and RNA
 
@@ -294,26 +347,26 @@ Watch the nucleosome tip on edge. Then find the pink anticodon and the gold CCA 
   </tr>
   <tr>
     <td align="center">
-      <a href="docs/screenshots/dna_demo.webp">
+      <a href="docs/animations/dna_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/dna_poster.webp">
-          <img src="docs/screenshots/dna_demo.webp" alt="A pink band traces base pairs along the DNA helix">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/dna_poster.webp">
+          <img src="docs/animations/dna_demo.webp" alt="A pink band traces base pairs along the DNA helix">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/nucleosome_demo.webp">
+      <a href="docs/animations/nucleosome_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/nucleosome_poster.webp">
-          <img src="docs/screenshots/nucleosome_demo.webp" alt="The nucleosome tips from a face-on view to show two arcs of orange and gold DNA in profile">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/nucleosome_poster.webp">
+          <img src="docs/animations/nucleosome_demo.webp" alt="The nucleosome tips from a face-on view to show two arcs of orange and gold DNA in profile">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/trna_demo.webp">
+      <a href="docs/animations/trna_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/trna_poster.webp">
-          <img src="docs/screenshots/trna_demo.webp" alt="Folded tRNA rocks between a broad L and a narrow profile with two colored tips">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/trna_poster.webp">
+          <img src="docs/animations/trna_demo.webp" alt="Folded tRNA rocks between a broad L and a narrow profile with two colored tips">
         </picture>
       </a>
     </td>
@@ -338,26 +391,26 @@ Watch the blue shell of myoglobin fade until you can see the face of the heme.
   </tr>
   <tr>
     <td align="center">
-      <a href="docs/screenshots/trypsin_demo.webp">
+      <a href="docs/animations/trypsin_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/trypsin_poster.webp">
-          <img src="docs/screenshots/trypsin_demo.webp" alt="Blue trypsin rocks around pink benzamidine lodged in its pocket">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/trypsin_poster.webp">
+          <img src="docs/animations/trypsin_demo.webp" alt="Blue trypsin rocks around pink benzamidine lodged in its pocket">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/lysozyme_demo.webp">
+      <a href="docs/animations/lysozyme_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/lysozyme_poster.webp">
-          <img src="docs/screenshots/lysozyme_demo.webp" alt="A tilted view of a teal cleft reveals pink Glu35 and gold Asp52">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/lysozyme_poster.webp">
+          <img src="docs/animations/lysozyme_demo.webp" alt="A tilted view of a teal cleft reveals pink Glu35 and gold Asp52">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/myoglobin_demo.webp">
+      <a href="docs/animations/myoglobin_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/myoglobin_poster.webp">
-          <img src="docs/screenshots/myoglobin_demo.webp" alt="Blue globin fades to reveal the face of a burgundy heme and its gold iron atom">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/myoglobin_poster.webp">
+          <img src="docs/animations/myoglobin_demo.webp" alt="Blue globin fades to reveal the face of a burgundy heme and its gold iron atom">
         </picture>
       </a>
     </td>
@@ -382,26 +435,26 @@ marks hydroxyproline. As hemoglobin turns, look for the burgundy hemes.
   </tr>
   <tr>
     <td align="center">
-      <a href="docs/screenshots/isomerase_demo.webp">
+      <a href="docs/animations/isomerase_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/isomerase_poster.webp">
-          <img src="docs/screenshots/isomerase_demo.webp" alt="Teal and violet copies of triose phosphate isomerase fade in turn, exposing their interface">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/isomerase_poster.webp">
+          <img src="docs/animations/isomerase_demo.webp" alt="Teal and violet copies of triose phosphate isomerase fade in turn, exposing their interface">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/collagen_demo.webp">
+      <a href="docs/animations/collagen_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/collagen_poster.webp">
-          <img src="docs/screenshots/collagen_demo.webp" alt="Three chains wind around one axis as hydroxyprolines turn pink">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/collagen_poster.webp">
+          <img src="docs/animations/collagen_demo.webp" alt="Three chains wind around one axis as hydroxyprolines turn pink">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/hemoglobin_demo.webp">
+      <a href="docs/animations/hemoglobin_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/hemoglobin_poster.webp">
-          <img src="docs/screenshots/hemoglobin_demo.webp" alt="Four globin chains rotate to bring burgundy hemes into view">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/hemoglobin_poster.webp">
+          <img src="docs/animations/hemoglobin_demo.webp" alt="Four globin chains rotate to bring burgundy hemes into view">
         </picture>
       </a>
     </td>
@@ -426,26 +479,26 @@ protein (GFP). In crambin, count the disulfides when the sulfur pairs come into 
   </tr>
   <tr>
     <td align="center">
-      <a href="docs/screenshots/ubiquitin_demo.webp">
+      <a href="docs/animations/ubiquitin_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/ubiquitin_poster.webp">
-          <img src="docs/screenshots/ubiquitin_demo.webp" alt="Teal color advances across folded ubiquitin toward a gold tail">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/ubiquitin_poster.webp">
+          <img src="docs/animations/ubiquitin_demo.webp" alt="Teal color advances across folded ubiquitin toward a gold tail">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/gfp_demo.webp">
+      <a href="docs/animations/gfp_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/gfp_poster.webp">
-          <img src="docs/screenshots/gfp_demo.webp" alt="The green fluorescent protein barrel turns transparent around a gold segment with pink residues 65 to 67">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/gfp_poster.webp">
+          <img src="docs/animations/gfp_demo.webp" alt="The green fluorescent protein barrel turns transparent around a gold segment with pink residues 65 to 67">
         </picture>
       </a>
     </td>
     <td align="center">
-      <a href="docs/screenshots/crambin_demo.webp">
+      <a href="docs/animations/crambin_demo.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/crambin_poster.webp">
-          <img src="docs/screenshots/crambin_demo.webp" alt="Three colored pairs of sulfur atoms turn inside a translucent violet protein">
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/crambin_poster.webp">
+          <img src="docs/animations/crambin_demo.webp" alt="Three colored pairs of sulfur atoms turn inside a translucent violet protein">
         </picture>
       </a>
     </td>
@@ -472,8 +525,8 @@ loop links to its recipe.
 <a href="examples/atp_synthase_motor/README.md">
   <picture>
     <source media="(prefers-reduced-motion: reduce)"
-      srcset="docs/screenshots/atp_synthase_motor_poster.webp">
-    <img src="docs/screenshots/atp_synthase_motor.webp" width="360"
+      srcset="docs/animations/atp_synthase_motor_poster.webp">
+    <img src="docs/animations/atp_synthase_motor.webp" width="360"
       alt="Rust Goodsell ATP synthase rotor turns inside a fixed stator cutaway across a membrane">
   </picture>
 </a>
@@ -485,16 +538,16 @@ rate of ATP production.
 > "Turn the ATP synthase rotor inside a fixed stator, exposing the shaft through a cutaway."
 
 [examples/atp_synthase_motor/README.md](examples/atp_synthase_motor/README.md) |
-[Transparent WebP](docs/screenshots/atp_synthase_motor.webp) |
-[Static poster](docs/screenshots/atp_synthase_motor_poster.webp).
+[Transparent WebP](docs/animations/atp_synthase_motor.webp) |
+[Static poster](docs/animations/atp_synthase_motor_poster.webp).
 
 ### GroEL assembly
 
 <a href="examples/groel_rotation/README.md">
   <picture>
     <source media="(prefers-reduced-motion: reduce)"
-      srcset="docs/screenshots/groel_rotation_alpha_poster.webp">
-    <img src="docs/screenshots/groel_rotation_alpha.webp" width="640"
+      srcset="docs/animations/groel_rotation_alpha_poster.webp">
+    <img src="docs/animations/groel_rotation_alpha.webp" width="640"
       alt="Rust Goodsell view rotates the complete fourteen-subunit GroEL assembly">
   </picture>
 </a>
@@ -505,16 +558,16 @@ other. This view shows the folding compartment without GroES or a folding cycle.
 > "Rotate the complete GroEL assembly once, keeping its chain colors and a transparent background."
 
 [examples/groel_rotation/README.md](examples/groel_rotation/README.md) |
-[Transparent WebP](docs/screenshots/groel_rotation_alpha.webp) |
-[Static poster](docs/screenshots/groel_rotation_alpha_poster.webp).
+[Transparent WebP](docs/animations/groel_rotation_alpha.webp) |
+[Static poster](docs/animations/groel_rotation_alpha_poster.webp).
 
 ### Hexokinase closure
 
 <a href="examples/hexokinase_closure/README.md">
   <picture>
     <source media="(prefers-reduced-motion: reduce)"
-      srcset="docs/screenshots/hexokinase_closure_alpha_poster.webp">
-    <img src="docs/screenshots/hexokinase_closure_alpha.webp" width="360"
+      srcset="docs/animations/hexokinase_closure_alpha_poster.webp">
+    <img src="docs/animations/hexokinase_closure_alpha.webp" width="360"
       alt="Mol* transparent hexokinase surface closes and reopens around fixed magenta glucose">
   </picture>
 </a>
@@ -526,8 +579,8 @@ shapes illustrate induced fit. The animation cannot establish a binding path or 
 > "Show hexokinase closing and reopening, with glucose visible through the surface."
 
 [examples/hexokinase_closure/README.md](examples/hexokinase_closure/README.md) |
-[Transparent WebP](docs/screenshots/hexokinase_closure_alpha.webp) |
-[Static poster](docs/screenshots/hexokinase_closure_alpha_poster.webp).
+[Transparent WebP](docs/animations/hexokinase_closure_alpha.webp) |
+[Static poster](docs/animations/hexokinase_closure_alpha_poster.webp).
 
 All previews loop continuously and include static alternatives for browsers that request
 reduced motion. The [capture record](docs/active_plans/reports/atp_synthase_gallery.md)
@@ -553,8 +606,6 @@ Choose spheres for atom detail or a smooth surface for overall shape.
 From left to right, the views use Rust oxillustrate spheres, Mol\* spheres and a Mol\* smooth
 surface. Compare the ligand and magnesium in the
 [3N0G example](examples/appearance_3n0g/README.md).
-
-<!-- screenshots:end -->
 
 ## Quick start
 
@@ -585,33 +636,35 @@ Use `poster.webp` for a transparent still.
 Each [gallery builder](builders/) chooses one molecule's atoms, colors and motion.
 The shared library in [protein_animator/](protein_animator/) handles framing, rendering
 and encoding. Install `rsvg-convert` for the capsid comparison labels. In the same Bash
-session, build all 18 tours and the local gallery.
+session, build the 21 individual classroom movies and the local gallery.
 
 ```bash
 source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
 ```
 
 Open `output/showcase/index.html` in a browser. Filter by topic, pause the group or enlarge
-one molecule. Choose **Virus capsids** or open `output/showcase/index.html#capsids` to pause
-all six at the fivefold, twofold or threefold view, or play them together. Keep `output/quaternary/`
-beside `output/showcase/` because the gallery loads two clips from it. The pair also has a separate
-comparison at `output/quaternary/index.html`.
+one molecule. Choose **Virus capsids** or open `output/showcase/index.html#capsids` to compare
+the nine tours. Filter the capsids by Class I, II or III, jump to the fivefold, twofold or
+threefold view, or play the tours together. Keep `output/quaternary/` beside `output/showcase/`
+because the gallery loads two clips from it. The pair also has a separate comparison at
+`output/quaternary/index.html`.
 
 See [examples/showcase/README.md](examples/showcase/README.md) for classroom questions
 and [examples/quaternary/README.md](examples/quaternary/README.md) for the two-structure
 comparison.
 
-To render just the six capsid tours and the synchronized 1080p comparison, run this
-in the same Bash session after downloading the inputs.
+To build just the capsid comparison, run this in the same Bash session after downloading
+the inputs.
 
 ```bash
 source source_me.sh && python3 -m examples.showcase.render_capsids --illustrate "$illustrate"
 ```
 
-Both build commands write the comparison to `output/showcase/capsids.mp4`.
+Open `output/showcase/capsids.html` to compare the nine tours. Both builds also write
+the synchronized 1080p movie to `output/showcase/capsids.mp4`.
 
 **Showing these in class?** Use one MP4 per slide in LibreOffice Impress. Put `capsids.mp4`
-on a slide to show all six capsids together in one movie. The original twelve clips played
+on a slide to show all nine capsids together in one movie. The original twelve clips played
 one per slide on our Mac. With twelve movies on one slide, only the first moved. See the
 [playback checks](examples/showcase/README.md#verification-on-2026-12-23) and
 [media guide](docs/tools/MEDIA.md).

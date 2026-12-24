@@ -14,9 +14,9 @@ function for each molecule.
   invoked script can import the library. [cli.py](../protein_animator/cli.py) resolves
   `--illustrate` for every builder.
 - [examples/showcase/render.py](../examples/showcase/render.py) builds the original twelve
-  animations, calls [render_capsids.py](../examples/showcase/render_capsids.py) for six
-  tours and their comparison, then copies the two HTML pages into their output directories.
-  The pages play local MP4s. A single builder produces its own media.
+  animations, calls [render_capsids.py](../examples/showcase/render_capsids.py) for nine
+  tours, their comparison and `capsids.html`. It then generates the full gallery and copies
+  the quaternary comparison page. The pages play local MP4s.
 - [structures.py](../protein_animator/structures.py) checks the original file hash and
   selects atom rows with Biopython. [views.py](../protein_animator/views.py) creates the
   native JSON scenes and invokes the external Rust renderer for each view.
@@ -68,9 +68,13 @@ Myoglobin, crambin and triose phosphate isomerase use the same method.
 
 ## Building the capsid comparison
 
-Each capsid builder chooses the deposited label chains, coat-position colors and sphere
-radius. [capsid_shell.py](../protein_animator/capsid_shell.py) checks the original mmCIF
+Each capsid builder chooses the deposited label chains, colors and sphere radius. Its
+`Capsid` records the reviewed `h` and `k` steps independently of the coat palette.
+Those steps determine the triangulation number and lattice class.
+[capsid_shell.py](../protein_animator/capsid_shell.py) checks the original mmCIF
 and uses the deposited assembly operations to find the common center and framing radius.
+`Shell.copy_centers` stores the assembly-space C-alpha centroid for each label chain
+and operation ID.
 [icosahedral.py](../protein_animator/icosahedral.py) derives adjacent fivefold, twofold and
 threefold views from the deposited rotations and closes the camera loop.
 [capsids.py](../protein_animator/capsids.py) sets the shared 240-frame timing at 20 fps, applies the polymer
@@ -78,11 +82,20 @@ C-alpha selection through scene rules and passes the original mmCIF to
 [views.py](../protein_animator/views.py) for native assembly 1 expansion in model 1.
 The source hash in each `render.json` identifies the original file.
 
-[build_capsid_comparison.py](../builders/build_capsid_comparison.py) reads the six native
-frame sequences and checks matching timing and symmetry stops. It uses each saved crop
-origin to keep the camera pivot centered in the comparison tile and adds the axis cues
-and labels. The local gallery also offers axis stops on the separate clips.
+[build_capsid_comparison.py](../builders/build_capsid_comparison.py) provides
+`read_completed_tour`, which checks a tour's triangulation, timing, symmetry stops and
+crop bounds. The comparison uses each saved crop origin to center the camera pivot
+in a 3 x 3 grid and adds axis cues, lattice labels and step diagrams.
+[render_capsids.py](../examples/showcase/render_capsids.py) sends the
+same axis stop times and lattice data to both gallery pages built from
+[index.html](../examples/showcase/index.html). The pages use the class data to filter capsids.
 See [CAPSIDS.md](../examples/showcase/CAPSIDS.md#build-the-comparison) for the build commands.
+
+The optional figure scripts run independently.
+[capture_capsid_plates.py](../devel/capture_capsid_plates.py) renders the symmetry,
+handedness and trimer plates. [capture_capsid_walks.py](../devel/capture_capsid_walks.py) reuses
+`read_completed_tour` and `Shell.copy_centers` to mark lattice walks on the saved twofold views. See
+[figures/capsid_plates/README.md](figures/capsid_plates/README.md) for the figure methods.
 
 ## Composing the replication animations
 
@@ -165,13 +178,13 @@ for the evidence to collect when adapting a builder.
 
 Start with the closest builder. Keep the molecule's omissions, colors, teaching view and
 timing there. Add its reviewed input to [inputs.sha256](../examples/showcase/inputs.sha256).
-Register the builder in [render.py](../examples/showcase/render.py) or
-[render_capsids.py](../examples/showcase/render_capsids.py), depending on the gallery section.
-Add its PDB ID, title, topic and question to the rows in
-[index.html](../examples/showcase/index.html).
+For a classroom molecule, register the builder in [render.py](../examples/showcase/render.py) and
+add its PDB ID, title, topic and question to [index.html](../examples/showcase/index.html).
+For a capsid, register the builder in [build_capsid_comparison.py](../builders/build_capsid_comparison.py)
+and add its teaching prompt to [render_capsids.py](../examples/showcase/render_capsids.py).
 See [FILE_STRUCTURE.md](FILE_STRUCTURE.md) for file placement.
 
 ## Known gaps
 
 Only the first video played when the original twelve MP4s shared one slide in Impress.
-Use one movie per slide. The six capsids are available together in `capsids.mp4`.
+Use one movie per slide. The nine capsids are available together in `capsids.mp4`.

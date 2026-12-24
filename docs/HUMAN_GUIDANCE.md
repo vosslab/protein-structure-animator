@@ -83,3 +83,9 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - For topoisomerase teaching, show the nick or backbone break, then show relaxation.
 - I want a collection of viruses with different triangulation numbers in the gallery. Use the
   Appion symmetry tour as inspiration for a fivefold, twofold, threefold, fivefold loop.
+- I especially like unusual Class II and Class III capsids. Look for examples at T = 12 and
+  T = 19 where available, and explain gaps such as T = 23.
+- Keep a virus-specific counterpart to Wikipedia's geodesic and Goldberg polyhedra list as
+  tracked Markdown under `docs/`.
+- Use the [VIPERdb T-number index](https://viperdb.org/TNumber_Index.php) to check what structures
+  are available. Skip map-only animations for SIO-2 and N3.

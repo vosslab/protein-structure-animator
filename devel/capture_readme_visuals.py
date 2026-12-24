@@ -21,6 +21,7 @@ import PIL.Image
 import PIL.features
 
 # local repo modules
+import builders.build_capsid_comparison
 import examples.replication.render
 
 # ASVS 5.3.2: generated paths are fixed relative to this repository.
@@ -28,7 +29,7 @@ ROOT = pathlib.Path(subprocess.run(
 	["git", "rev-parse", "--show-toplevel"], cwd=pathlib.Path(__file__).resolve().parent,
 	check=True, capture_output=True, text=True,
 ).stdout.strip())
-ASSETS = ROOT / "docs/screenshots"
+ASSETS = ROOT / "docs/animations"
 
 
 #============================================
@@ -67,15 +68,19 @@ def union_crop(sources: list[pathlib.Path]) -> tuple[int, int, int, int]:
 def save_pair(work: pathlib.Path, frames: list[PIL.Image.Image], durations: list[int],
 	animation: str, poster: str, still: int = 0) -> None:
 	"""Write an infinite WebP loop and one matching reduced-motion view."""
-	frames[0].save(work / animation, save_all=True, append_images=frames[1:],
+	animation_path = work / pathlib.Path(animation).name
+	poster_path = work / pathlib.Path(poster).name
+	frames[0].save(animation_path, save_all=True, append_images=frames[1:],
 		quality=90, loop=0, duration=durations)
-	frames[still].save(work / poster, quality=90)
-	for name in (animation, poster):
-		size = (work / name).stat().st_size
+	frames[still].save(poster_path, quality=90)
+	for staged, name in ((animation_path, animation), (poster_path, poster)):
+		size = staged.stat().st_size
 		if size >= 20 * 1024 * 1024:
 			raise ValueError(f"README asset must be under 20 MiB: {name}")
-		shutil.copyfile(work / name, ASSETS / name)
-		print(f"Wrote docs/screenshots/{name} ({size} bytes)")
+		destination = ASSETS / name
+		destination.parent.mkdir(parents=True, exist_ok=True)
+		shutil.copyfile(staged, destination)
+		print(f"Wrote {destination.relative_to(ROOT)} ({size} bytes)")
 
 
 #============================================
@@ -105,8 +110,9 @@ def classroom_previews(work: pathlib.Path) -> None:
 #============================================
 def capsid_previews(work: pathlib.Path) -> None:
 	"""Capture the individual capsid loops and the synchronized comparison."""
-	for pdb_id in ("1A34", "1CWP", "1OHF", "1OHG", "8ZDI", "1UF2"):
-		classroom_preview(work, "showcase/" + pdb_id, "capsid_" + pdb_id.lower(), 0, size=(336, 336))
+	for builder in builders.build_capsid_comparison.TOURS:
+		capsid = builder.CAPSID
+		classroom_preview(work, "showcase/" + capsid.code, capsid.media_path.as_posix(), 0, size=(336, 336))
 	capsid_comparison_preview(work)
 
 
@@ -129,7 +135,7 @@ def capsid_comparison_preview(work: pathlib.Path) -> None:
 				frames.append(image.copy())
 		durations = [1000 // fps] * len(frames)
 		save_pair(directory, frames, durations,
-			"capsid_comparison_demo.webp", "capsid_comparison_poster.webp")
+			"capsids/capsid_comparison_demo.webp", "capsids/capsid_comparison_poster.webp")
 
 
 #============================================
@@ -163,7 +169,6 @@ def main() -> None:
 	indices = [round(index * 125 / 60) for index in range(60)]
 	durations = [round((index + 1) * 1000 / 12) - round(index * 1000 / 12)
 		for index in range(60)]
-	ASSETS.mkdir(exist_ok=True)
 	records = []
 	with tempfile.TemporaryDirectory(prefix="protein_readme_") as temporary:
 		work = pathlib.Path(temporary)

@@ -1,0 +1,151 @@
+{
+  "width": 640,
+  "height": 640,
+  "dpi": 300,
+  "model": 1,
+  "assembly": "1",
+  "orientation": [
+    -90.0,
+    0.0,
+    90.0
+  ],
+  "translation": [
+    0,
+    0,
+    0
+  ],
+  "framing": {
+    "center": [
+      0.0,
+      0.0,
+      251.61928477540994
+    ],
+    "scale": 1.1571336190663888,
+    "margin": 30
+  },
+  "background": null,
+  "atom_rules": [
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "A"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7450980392156863,
+        0.7450980392156863,
+        0.8784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "B"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7450980392156863,
+        0.7450980392156863,
+        0.8784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "C"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7450980392156863,
+        0.7450980392156863,
+        0.8784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "D"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7450980392156863,
+        0.7450980392156863,
+        0.8784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "E"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.7450980392156863,
+        0.7450980392156863,
+        0.8784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {
+        "chain": {
+          "namespace": "label",
+          "id": "F"
+        },
+        "kind": "polymer",
+        "atom_name": "CA"
+      },
+      "color": [
+        0.9490196078431372,
+        0.7725490196078432,
+        0.40784313725490196
+      ],
+      "radius": 3.7,
+      "omit": false
+    },
+    {
+      "selector": {},
+      "omit": true
+    }
+  ],
+  "fog": {
+    "color": [
+      1,
+      1,
+      1
+    ],
+    "front": 1,
+    "back": 1
+  },
+  "shadows": {
+    "enabled": true,
+    "decrement": 0.0023,
+    "slope": 2,
+    "threshold": 1,
+    "brightness_floor": 0.2
+  }
+}

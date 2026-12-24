@@ -370,38 +370,78 @@ works independently.
 
 ### Icosahedral coat symmetry tours
 
-**Decision.** Show fixed coat models with triangulation numbers 1, 3, 4, 7, 9 and 13.
+**Decision.** Show fixed coat models at conventional T = 1, 3, 4, 7, 9 and 13 and
+trimeric pseudo-T = 21, 27 and 31. Store `(h, k)` as lattice steps and calculate T and
+class from them. Record handedness from structural evidence.
 Derive each camera's symmetry axes from the deposited assembly operators. Follow a
 fivefold vertex, its adjacent twofold edge midpoint and an incident threefold face center,
 then return to the starting vertex. Use proper rotations and distribute the roll correction
 across the loop.
 
-**Why.** The same circuit makes all three symmetry axes easy to find across capsids in
-different deposited orientations. Showing a range of triangulation numbers illustrates
-how the number of coat positions per asymmetric unit varies.
+**Why.** The shared camera circuit makes the three symmetry axes easy to find across
+capsids in different deposited orientations. The combinations of lattice and coat
+architecture show how asymmetric units vary across viruses.
 
 **Consequence.** Keep the selected C-alpha coordinates and deposited assembly expansion.
-Use each color for one coat position across the 60 asymmetric units. Give fragments from
-one coat position the same color. Document the depicted coat layers and omissions alongside
-the tours.
+Repeat the deposited-chain color assignments across the 60 asymmetric units. A color can
+identify a coat position, a group of fragments or a trimer. Document these groupings, the
+depicted coat layers and the omitted components alongside the tours.
 
 **Owner.** [icosahedral.py](../protein_animator/icosahedral.py),
 [capsids.py](../protein_animator/capsids.py) and [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
 
 ### Synchronized capsid comparison
 
-**Decision.** Give the six tours a shared timing with holds at the three symmetry views.
-Deliver labeled panels in one classroom MP4, symmetry-view controls in the local gallery,
-and individual README loops with matching stills.
+**Decision.** Give the nine tours a shared timing with holds at the three symmetry views.
+Deliver labeled panels in one classroom MP4 and individual README WebP previews with
+matching stills. Offer symmetry-view and lattice-class controls in both the full and
+capsid-only local galleries.
 
-**Why.** Students can inspect the same symmetry view across shells at once. The single MP4
-keeps all six views synchronized on one slide.
+**Why.** Students can compare the same symmetry view across shells and filter for a lattice
+class. One encoded film gives all nine panels a shared playback clock on a slide.
 
 **Consequence.** Scale each shell independently and disclose that choice beside the media.
 Reuse held poses during rendering and compositing. Invalidate each tour's completion record
 before replacing its frames and write it again after encoding. The comparison uses those
-records to check source completion and shared timing.
+records to check source completion and shared timing. Generate both gallery pages from the
+same template and use the tour schedule to set the controls' symmetry-view times.
+Align visible clips at holds, including clips that resume late during a hold. Pause the group
+if a playback request fails.
 
 **Owner.** [build_capsid_comparison.py](../builders/build_capsid_comparison.py),
-[views.py](../protein_animator/views.py) and
-[examples/showcase/index.html](../examples/showcase/index.html).
+[views.py](../protein_animator/views.py), [render_capsids.py](../examples/showcase/render_capsids.py)
+and [index.html](../examples/showcase/index.html).
+
+### Capsid lattice reference
+
+**Decision.** Keep the virus examples, ideal lattice lookup and geometry illustrations in
+tracked Markdown and SVG. Link experimental coordinate models, published density maps and
+VIPERdb templates from the reference. Keep editable SVG annotations with the native scenes for
+the axis, handedness and trimer plates. Store the nine walk assignments in `walks.json`.
+
+**Why.** The ideal lattice explains class, handedness and skipped values. Experimental
+records show which lattices occur in viruses and what evidence supports each assignment.
+Using assembly groups keeps the lattice walks registered when a tour's camera or crop changes.
+
+**Consequence.** Keep density-only entries as reference links. Render tours from deposited
+coordinates. Restore each held twofold PNG to its native canvas and project the walk's declared
+assembly chain groups through its matching scene. Use the atlas to describe geometry and the tour
+notes to record coordinate selections.
+
+**Owner.** [VIRUS_CAPSIDS.md](VIRUS_CAPSIDS.md),
+[figures/capsid_lattices.svg](figures/capsid_lattices.svg),
+[capsid_plates/README.md](figures/capsid_plates/README.md) and
+[walks.json](figures/capsid_plates/walks.json).
+
+### Capsid download sizes
+
+**Decision.** Pass the 420-pixel maximum side to the encoder for individual capsid picture
+loops. Retain the rendered dimensions for the MP4 and poster.
+
+**Why.** The smaller WebP and GIF downloads serve compact looping embeds. The MP4 and poster
+retain detail for projection and still inspection.
+
+**Consequence.** `--image-max-side` fits the animated WebP and GIF within the specified bounds
+while preserving their aspect ratio.
+
+**Owner.** [capsids.py](../protein_animator/capsids.py) and [encode_loop.py](../tools/encode_loop.py).

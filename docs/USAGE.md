@@ -31,9 +31,9 @@ put all twelve on one slide. Use the [browser gallery](#compare-several-molecule
 side-by-side motion. See the [playback notes](tools/MEDIA.md#check-each-delivery-separately).
 
 [examples/showcase/README.md](../examples/showcase/README.md) lists the original twelve builders
-and [CAPSIDS.md](../examples/showcase/CAPSIDS.md) lists the six capsid builders.
+and [CAPSIDS.md](../examples/showcase/CAPSIDS.md) lists the nine capsid builders.
 Substitute the script you want. Hemoglobin and collagen write to
-`output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other sixteen use
+`output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other nineteen use
 `output/showcase/<ID>/`. Rebuilding a clip replaces its generated media. A shorter
 rebuild removes surplus numbered frames and scene files from the previous render.
 
@@ -71,8 +71,8 @@ source source_me.sh && python3 builders/build_replication_closeups.py --illustra
 ## Compare several molecules
 
 Use the [SVG label tools](INSTALL.md#svg-tools-for-capsid-labels) for the capsid comparison.
-The collection command renders all 18 individual clips and the synchronized capsid comparison,
-then copies the two gallery pages beside the media.
+The collection command renders all 21 individual clips and the synchronized capsid comparison,
+then publishes the local galleries beside the media.
 
 ```bash
 source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
@@ -94,26 +94,28 @@ The gallery starts paused if your browser requests reduced motion.
 To compare hemoglobin with collagen, open `output/quaternary/index.html`. To build
 just that pair, follow [examples/quaternary/README.md](../examples/quaternary/README.md).
 
-## Compare the six capsids
+## Compare the nine capsids
 
-Open `output/showcase/index.html#capsids` after the full build, or select **Virus capsids**
-in the gallery. The six views start paused at the fivefold vertex. Use **5-fold Vertex**,
+Open `output/showcase/capsids.html` after either build. In the full gallery, open
+`output/showcase/index.html#capsids` or select **Virus capsids**. The nine views start paused
+at the fivefold vertex. Under **Lattice class**, choose **Class II** to compare the equal steps
+of cowpea chlorotic mottle virus `(1, 1)` and Sputnik `(3, 3)`. Use **5-fold Vertex**,
 **2-fold Edge midpoint** or **3-fold Face center** to pause at the center of the corresponding
-hold in all six views. Choose **Play together** to resume the tour.
+hold. Choose **Play together** to resume the tour.
 
-Choose **Watch synchronized comparison** for one video that keeps all six views on the
+Choose **Watch all capsids together** for one video that keeps all nine views on the
 same frame. For a slide deck, insert `output/showcase/capsids.mp4` as a single movie or
 use `output/showcase/capsids_poster.webp` as a still.
 
-To build just the six tours and the comparison movie and poster, use the same
+To build just the nine tours, their gallery and the comparison movie and poster, use the same
 [SVG label tools](INSTALL.md#svg-tools-for-capsid-labels) and run this command.
 
 ```bash
 source source_me.sh && python3 -m examples.showcase.render_capsids --illustrate "$illustrate"
 ```
 
-Use the full build to create the local gallery pages. See
-[CAPSIDS.md](../examples/showcase/CAPSIDS.md) for the teaching questions and coat selections.
+See [CAPSIDS.md](../examples/showcase/CAPSIDS.md) for teaching questions and coat selections,
+and [VIRUS_CAPSIDS.md](VIRUS_CAPSIDS.md) for lattice geometry and terminology.
 
 ## Change a camera angle
 

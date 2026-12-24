@@ -1,7 +1,7 @@
 # Opening the replication origin
 
-[Watch the 18-second loop](../../docs/screenshots/replication_origin_demo.webp) or
-[inspect helicase and its loader](../../docs/screenshots/replication_origin_poster.webp).
+[Watch the 18-second loop](../../docs/animations/replication_origin_demo.webp) or
+[inspect helicase and its loader](../../docs/animations/replication_origin_poster.webp).
 
 ## What to watch
 

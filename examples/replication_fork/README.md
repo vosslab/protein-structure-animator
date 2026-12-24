@@ -1,12 +1,9 @@
 # Opening a DNA replication fork
 
-[Watch the 22-second loop](../../docs/screenshots/replication_fork_demo.webp) or
+[Watch the 22-second loop](../../docs/animations/replication_fork_demo.webp) or
 [open the builder](../../builders/build_replication_fork.py).
 
-<!-- screenshots:begin (managed by screenshot-docs) -->
-[![Gold helicase at the fork and purple topoisomerase on the tighter duplex ahead](../../docs/screenshots/replication_fork_poster.webp)](../../docs/screenshots/replication_fork_demo.webp)
-<!-- screenshots:end -->
-
+[![Gold helicase at the fork and purple topoisomerase on the tighter duplex ahead](../../docs/animations/replication_fork_poster.webp)](../../docs/animations/replication_fork_demo.webp)
 See [how the helicases load](../replication_origin/README.md) before following this fork.
 The [seven-step teaching guide](../replication/README.md#opening-a-dna-replication-fork)
 continues from this fork through priming, synthesis and chromosome separation.

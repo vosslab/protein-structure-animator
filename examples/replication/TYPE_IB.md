@@ -1,6 +1,6 @@
 # Teach the Top1 swivel
 
-[Watch the 18-second comparison](../../docs/screenshots/replication_top1_demo.webp).
+[Watch the 18-second comparison](../../docs/animations/replication_top1_demo.webp).
 Use it after the [bacterial fork lesson](../replication_fork/README.md), then open the
 [Top1 builder](../../builders/build_replication_top1.py) to connect the picture to its authored
 DNA stages.

@@ -48,3 +48,6 @@ source source_me.sh && python3 tools/<script>.py
 
 Run individual scripts with `--help` for current options. Keep command details
 in script help output instead of duplicating them here.
+
+[docs/tools/MEDIA.md](../docs/tools/MEDIA.md) shows how to check and encode PNG sequences
+with [encode_loop.py](encode_loop.py), including how to reduce animated WebP and GIF download sizes.

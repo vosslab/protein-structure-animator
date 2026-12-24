@@ -60,8 +60,8 @@ also render the replication drawings and labels for slides.
 Both downloaders keep original structures in `output/inputs/` and check SHA-256 hashes.
 The commands serve different examples.
 
-- For the 18 gallery builders, seven bacterial replication chapters and type IB companion, run
-  `bash examples/showcase/download_inputs.sh`.
+- For the 21 gallery builders, seven bacterial replication chapters, type IB companion and
+  optional capsid geometry illustration, run `bash examples/showcase/download_inputs.sh`.
   It fetches missing files and checks every entry in
   [inputs.sha256](../examples/showcase/inputs.sha256). Continue to [USAGE.md](USAGE.md).
 - For GroEL, ATP synthase, hexokinase or 3N0G, run `bash examples/download_inputs.sh`
@@ -71,9 +71,12 @@ The commands serve different examples.
 If a hash differs, preserve the file and review the deposit and selected atoms before
 changing the recorded hash.
 
-The classroom [inputs.sha256](../examples/showcase/inputs.sha256) manifest lists 18 gallery
-inputs and 18 replication inputs, including paired endpoints and the Top1 comparison, for a total
-of 36. Builders write generated structures and motion samples under `output/`.
+The classroom [inputs.sha256](../examples/showcase/inputs.sha256) manifest lists 40 mmCIF
+files. The gallery uses 12 original classroom structures and nine capsid deposits. Replication
+uses 18 files, including paired endpoints and the Top1 comparison. The optional handedness
+illustration in [VIRUS_CAPSIDS.md](VIRUS_CAPSIDS.md) uses the SV40 deposit (1SVA) alongside the
+HK97 deposit from the gallery. The capsid tours need only the deposited coordinate files.
+Builders write generated structures and motion samples under `output/`.
 [input_hashes.sha256](../examples/input_hashes.sha256) separately lists seven original inputs.
 
 ## Optional Mol* and ChimeraX setup

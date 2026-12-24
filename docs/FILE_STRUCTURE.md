@@ -18,10 +18,11 @@
 
 ## Example directories
 
-- [examples/showcase/](../examples/showcase/) holds the downloader, hashes and commands
-  for the eighteen-card gallery. [CAPSIDS.md](../examples/showcase/CAPSIDS.md) covers six
-  symmetry tours and their synchronized comparison.
-  [examples/quaternary/](../examples/quaternary/) holds a second page for comparing
+- [examples/showcase/](../examples/showcase/) holds the shared gallery template, downloader, hashes
+  and build commands. [CAPSIDS.md](../examples/showcase/CAPSIDS.md) covers the nine
+  symmetry tours and their synchronized comparison. [VIRUS_CAPSIDS.md](VIRUS_CAPSIDS.md)
+  is the lattice geometry reference.
+  [examples/quaternary/](../examples/quaternary/) holds a separate page for comparing
   hemoglobin with a collagen-like peptide.
 - [examples/replication/README.md](../examples/replication/README.md) gives the seven bacterial
   chapters, the type IB companion, optional eight-scene protein close-up reel, structural record
@@ -35,7 +36,7 @@
   chapter notes.
 - [examples/groel_rotation/](../examples/groel_rotation/) contains the short and course
   rotations. Its [oxillustrate.json](../examples/groel_rotation/oxillustrate.json) also
-  supplies the starting scene for the eighteen individual gallery builds.
+  supplies the starting scene for the 21 individual gallery builds.
 - [examples/atp_synthase_motor/](../examples/atp_synthase_motor/),
   [examples/hexokinase_closure/](../examples/hexokinase_closure/) and
   [examples/appearance_3n0g/](../examples/appearance_3n0g/) each keep their own preparation
@@ -45,30 +46,36 @@
 ## Generated artifacts
 
 [.gitignore](../.gitignore) excludes `output/`. The gallery pages resolve media relative
-to their locations. Keep the two output directories side by side when copying them.
+to their locations. Keep `showcase/` and `quaternary/` side by side when copying the full gallery.
 
 | Path under `output/` | Contents |
 | --- | --- |
 | `inputs/` | Original RCSB mmCIF downloads, including expanded assemblies where requested |
-| `showcase/index.html` | All eighteen animations, with capsid controls at `#capsids` |
+| `showcase/index.html` | All 21 animations, with symmetry stops and lattice class filters at `#capsids` |
+| `showcase/capsids.html` | Standalone nine-capsid gallery, initially paused at the fivefold view |
 | `replication_<chapter>/` | One chapter's SVG, stills, native poses, derived CA `.cif` samples, frames, media and record |
 | `replication_top1/` | Human Top1 type IB companion, including derived CA samples and render record |
 | `replication/replication.mp4` | Seven-chapter bacterial classroom film built from the recorded PNG frames |
 | `replication/protein_motion.mp4` | Optional 40-second, 20 fps reel of eight protein-only close-ups |
 | `replication/closeups/` | Reel frames, per-role union placements and native coordinate, settings and SVG handoffs |
-| `showcase/<ID>/` | Ten builds with a generated `selected.cif` and six capsid tours rendered directly from original mmCIF inputs |
-| `showcase/capsids.mp4` and `showcase/capsids_poster.webp` | Six synchronized tours in one comparison movie, with a still |
+| `showcase/<ID>/` | Ten builds with a generated `selected.cif` and nine capsid tours rendered directly from original mmCIF inputs |
+| `showcase/capsids.mp4` and `showcase/capsids_poster.webp` | Nine synchronized tours in a 3 x 3 comparison movie, with a still |
 | `quaternary/index.html` | Two-structure comparison |
 | `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |
 | `biochem_groel/` | Separate 20-second course rotation |
 
-Each of the eighteen individual gallery builds contains `frames/`, `scenes/`, `render.json`,
+Each of the 21 individual gallery builds contains `frames/`, `scenes/`, `render.json`,
 `poster.webp`, `animation.mp4`, `animation.webp` and `animation.gif`. The README loads
 loops and reduced-motion stills from [screenshots/](screenshots/) for the
 [original twelve](../README.md#twelve-structures-in-motion) and the
 [capsid gallery](../README.md#icosahedral-virus-capsids).
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py) refreshes these assets
-from local frames. The 3N0G stills live beside their [example](../examples/appearance_3n0g/).
+from local frames. [capture_capsid_plates.py](../devel/capture_capsid_plates.py) rebuilds
+the capsid axis, handedness and trimer figures from native scenes and SVG annotations.
+[capture_capsid_walks.py](../devel/capture_capsid_walks.py) adds lattice walks to the
+nine twofold views. The [capsid figure methods](figures/capsid_plates/README.md)
+document both capture commands. The 3N0G stills live beside their
+[example](../examples/appearance_3n0g/).
 
 ## Where to add work
 

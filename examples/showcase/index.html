@@ -6,11 +6,14 @@
 <title>Molecules in motion</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0 auto;padding:40px 4%;max-width:1400px;background:#f4f4ed;color:#143646;font:1rem/1.45 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+body{margin:0 auto;padding:40px 4%;max-width:1400px;background:#f4f4ed;color:#143646;
+ font:1rem/1.45 'Atkinson Hyperlegible Next',system-ui,sans-serif;overflow-wrap:break-word}
 header,nav,footer,.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header,footer,.meta{justify-content:space-between}
-h1,h2{font:normal clamp(38px,5vw,70px)/1.1 Georgia;margin:4px 0 12px;letter-spacing:-.04em}
-h2{font:650 1.6rem/1.15 'Atkinson Hyperlegible Next',system-ui,sans-serif;letter-spacing:-.025em}
+header>div,.capsid-intro>div{min-inline-size:0}
+h1,h2{margin:4px 0 12px;letter-spacing:-.025em}
+h1{font-size:clamp(2.25rem,5vw,4.375rem);line-height:1.1}
+h2{font-size:1.6rem;line-height:1.15}
 small,.meta{color:#39645f;font-size:.78rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
 nav{margin:24px 0}
 button,a{color:inherit;font:inherit;cursor:pointer}
@@ -18,17 +21,27 @@ button{border:1px solid #afc3bc;border-radius:30px;padding:9px 18px;background:t
 button[aria-pressed=true],#motion,#capsid-motion{background:#133e43;color:white;border-color:#133e43}
 button:hover{border-color:currentColor}
 a:hover{color:#963820}
-:where(button,a):focus-visible{outline:3px solid #a54833;outline-offset:3px}
+:where(button,a,input):focus-visible{outline:3px solid #a54833;outline-offset:3px}
 #capsid-controls{margin:0 0 20px;padding:clamp(16px,3vw,28px);border:1px solid #c5d3c8;
  border-radius:16px;background:#e8eee6}
 .capsid-intro,.capsid-toolbar,.axis-buttons,.capsid-playback{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .capsid-intro,.capsid-toolbar{justify-content:space-between;gap:16px}
 .capsid-intro h2{margin:0 0 6px}
-.capsid-intro p,.capsid-playback p{margin:0;color:#325651}
+.capsid-intro p,.capsid-playback p,#lattice-status{margin:0;color:#325651}
 .capsid-intro a{font-weight:bold}
 .capsid-toolbar{border-top:1px solid #bdcec1;margin-top:16px;padding-top:16px}
+.lattice-filter{min-inline-size:0;margin:16px 0 6px;padding:0;border:0}
+.lattice-filter legend{padding:0;font-weight:bold}
+.lattice-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lattice-options label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;max-inline-size:100%;
+ padding:6px 12px;border:1px solid #afc3bc;border-radius:8px;background:#f8faf6}
+.lattice-options input{flex:none;margin:0}
+.lattice-options label>span{min-inline-size:0}
+.lattice-options span span{display:block;color:#325651;font-size:.875rem}
+#lattice-status{font-size:.875rem}
+.lattice-meta{text-transform:none;letter-spacing:.025em}
 .axis-buttons{gap:8px}
-.axis-buttons button{display:flex;align-items:baseline;gap:7px;padding:8px 14px;background:#f8faf6}
+.axis-buttons button{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;padding:8px 14px;background:#f8faf6}
 .axis-buttons button[aria-pressed=true]{background:#133e43}
 .axis-buttons span,.capsid-playback p{font-size:.875rem}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
@@ -55,11 +68,27 @@ dialog button{float:right}
  <div class="capsid-intro">
   <div>
    <h2 id="capsid-heading">Compare capsid symmetry</h2>
-   <p>The triangulation number <i>T</i> gives the coat positions in one asymmetric unit.
-    In each symmetric model, those positions and colors repeat across 60 units.</p>
+   <p>The lattice steps (<i>h</i>, <i>k</i>) between neighboring vertices give the triangulation number
+    <i>T</i> = <i>h</i><sup>2</sup> + <i>hk</i> + <i>k</i><sup>2</sup>. In pseudo-<i>T</i> shells,
+    one protein chain can occupy more than one lattice position. In Class III, the <i>k</i> steps
+    turn left or right from the <i>h</i> steps when viewed from outside.</p>
   </div>
-  <a href="capsids.mp4">Watch synchronized comparison <span aria-hidden="true">&rarr;</span></a>
+  <a href="capsids.mp4">Watch all capsids together <span aria-hidden="true">&rarr;</span></a>
  </div>
+ <fieldset class="lattice-filter">
+  <legend>Lattice class by (<i>h</i>, <i>k</i>)</legend>
+  <div class="lattice-options">
+   <label for="lattice-all"><input type="radio" name="lattice-class" id="lattice-all" value="" checked>
+    <span>All</span></label>
+   <label for="lattice-i"><input type="radio" name="lattice-class" id="lattice-i" value="I">
+    <span>Class I <span>One zero</span></span></label>
+   <label for="lattice-ii"><input type="radio" name="lattice-class" id="lattice-ii" value="II">
+    <span>Class II <span>Equal</span></span></label>
+   <label for="lattice-iii"><input type="radio" name="lattice-class" id="lattice-iii" value="III">
+    <span>Class III <span>Unequal nonzero</span></span></label>
+  </div>
+ </fieldset>
+ <p id="lattice-status" role="status"></p>
  <div class="capsid-toolbar">
   <div class="axis-buttons" role="group" aria-label="Pause at a symmetry axis"></div>
   <div class="capsid-playback">
@@ -74,9 +103,9 @@ dialog button{float:right}
  <video muted loop playsinline controls></video><p></p>
 </dialog>
 <script>
-const {capsidsOnly,holdDuration,symmetryViews}=__SHOWCASE_CONFIG__
+const {capsidsOnly,holdDuration,symmetryViews,capsidCards}=__SHOWCASE_CONFIG__
 const capsidGroup='Virus capsids'
-const allRows=[
+const moleculeRows=[
  ['2HHB','Hemoglobin','Assembly','Follow the two blue alpha chains and two gold beta chains. Where can you see the burgundy hemes?'],
  ['1BKV','Collagen-like peptide','Assembly','Trace one chain through the triple helix. Where do the pink hydroxyprolines cluster?'],
  ['1TIM','Triose phosphate isomerase','Assembly','The identical subunits fade in turn. Where does one fit into the other?'],
@@ -88,15 +117,10 @@ const allRows=[
  ['1EHZ','Phenylalanine tRNA','DNA & RNA','Find the pink anticodon and the gold CCA end. How far apart are they in the folded RNA?'],
  ['1UBQ','Ubiquitin','Single chains','Teal follows the sequence. Where does the gold tail, residues 71 to 76, leave the fold?'],
  ['1GFL','Green fluorescent protein','Single chains','As the green barrel fades, where are the pink residues 65 to 67?'],
- ['1CRN','Crambin','Single chains','Each disulfide pair has its own color. Which pairs look like one sphere from some angles?'],
- ['1A34','Satellite tobacco mosaic virus',capsidGroup,'Can you trace five copies of the single coat position around a vertex?',1],
- ['1CWP','Cowpea chlorotic mottle virus',capsidGroup,'Compare the vertex with the face center. Which colors repeat around the three-fold axis?',3],
- ['1OHF','Nudaurelia capensis omega virus',capsidGroup,'Each cleaved fragment shares its coat subunit color. Which color forms the five-fold ring?',4],
- ['1OHG','HK97 Head II',capsidGroup,'How many hexons surround the penton formed by pale cyan G subunits?',7],
- ['8ZDI','Mycobacteriophage Douge',capsidGroup,'Find the gold A subunits at a vertex. How does the pattern change toward a face center?',9],
- ['1UF2','Rice dwarf virus outer shell',capsidGroup,'The outer shell consists of P8 trimers. How do their colors repeat around a face center?',13]
+ ['1CRN','Crambin','Single chains','Each disulfide pair has its own color. Which pairs look like one sphere from some angles?']
 ]
-const rows=capsidsOnly?allRows.filter(row=>row[2]===capsidGroup):allRows
+const capsidRows=capsidCards.map(entry=>[entry.code,entry.name,capsidGroup,entry.prompt,entry])
+const rows=capsidsOnly?capsidRows:[...moleculeRows,...capsidRows]
 const nav=document.querySelector('nav')
 const main=document.querySelector('main')
 const dialog=document.querySelector('dialog')
@@ -106,34 +130,54 @@ const capsidControls=document.querySelector('#capsid-controls')
 const capsidMotion=document.querySelector('#capsid-motion')
 const capsidStatus=document.querySelector('#capsid-status')
 const axisButtons=document.querySelector('.axis-buttons')
-const capsidVideos=[]
+const latticeFilter=document.querySelector('.lattice-filter')
+const latticeStatus=document.querySelector('#lattice-status')
+const capsidEntries=[]
+let latticeClass=latticeFilter.querySelector('input:checked').value
+let tourTime=symmetryViews[0].time
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let capsidPlayback=null
 if(capsidsOnly){
  document.title='Icosahedral virus capsids'
  document.querySelector('h1').textContent=document.title
  document.querySelector('#overview').textContent='The coats stay fixed as the camera turns. Each view has its own scale.'
  nav.hidden=true
 }
-for(const [id,title,group,question,triangulation] of rows){
- const path=(['1BKV','2HHB'].includes(id)?'../quaternary/':'')+id+'/'
- const meta=triangulation?`<i>T</i> = ${triangulation} &middot; ${60*triangulation} modeled positions`:group
+for(const [id,title,group,question,lattice] of rows){
+ const mediaPath=lattice?lattice.mediaPath:(['1BKV','2HHB'].includes(id)?'../quaternary/':'')+id
+ const movieBase=lattice?mediaPath:mediaPath+'/animation'
+ const poster=mediaPath+(lattice?'_poster.webp':'/poster.webp')
+ const downloadBase=lattice?mediaPath.split('/').pop():id
+ const movies={mp4:movieBase+'.mp4',webp:movieBase+'.webp',gif:movieBase+'.gif'}
+ const downloads=Object.entries(movies).map(([ext,href])=>
+  `<a download="${downloadBase}.${ext}" href="${href}">${ext.toUpperCase()}</a>`).join('')
+ const meta=lattice
+  ?`${lattice.label} &middot; ${lattice.classLabel} &middot; (<i>h</i>, <i>k</i>) = (${lattice.h}, ${lattice.k})`
+  :group
  const card=document.createElement('article')
  card.dataset.group=group
- card.innerHTML=`<div class="meta"><span>${meta}</span>
+ if(lattice) card.dataset.latticeClass=lattice.latticeClass
+ card.innerHTML=`<div class="meta${lattice?' lattice-meta':''}"><span>${meta}</span>
  <a href="https://www.rcsb.org/structure/${id}">${id}</a></div>
- <video muted loop playsinline aria-label="${title}" poster="${path}poster.webp" src="${path}animation.mp4"></video>
+ <video muted loop playsinline aria-label="${title}" poster="${poster}" src="${movies.mp4}"></video>
  <h2>${title}</h2><p>${question}</p><footer><button type="button" aria-label="Enlarge ${title}">Enlarge</button>
- ${['mp4','webp','gif'].map(ext=>`<a download="${id}.${ext}" href="${path}animation.${ext}">${ext.toUpperCase()}</a>`).join('')}</footer>`
+ ${downloads}</footer>`
  const video=card.querySelector('video')
- if(group===capsidGroup) capsidVideos.push(video)
+ if(lattice){
+  const entry={card,video}
+  capsidEntries.push(entry)
+  video.ontimeupdate=()=>alignAtHold(entry)
+  video.onplaying=()=>alignAtHold(entry,true)
+ }
  card.querySelector('button').onclick=()=>{
+  const time=capsidControls.hidden?undefined:currentTourTime()
   document.querySelector('#enlarged-title').textContent=title
   dialog.querySelector('p').textContent=question
-  focusVideo.poster=path+'poster.webp'
-  focusVideo.src=path+'animation.mp4'
+  focusVideo.poster=poster
+  focusVideo.src=movies.mp4
   focusVideo.currentTime=video.currentTime
   dialog.showModal()
-  update()
+  update(time)
   if(playing) focusVideo.play().catch(()=>{})
  }
  main.append(card)
@@ -167,35 +211,106 @@ function selectGroup(group){
  capsidControls.hidden=!comparing
  motion.hidden=comparing
  for(const button of nav.children) button.setAttribute('aria-pressed',button.dataset.group===group)
- for(const card of main.children) card.hidden=Boolean(group)&&group!==card.dataset.group
+ showCards(group)
  if(enteringComparison) playing=false
  update(enteringComparison?symmetryViews[0].time:undefined)
 }
+function showCards(group){
+ const comparing=group===capsidGroup
+ for(const card of main.children){
+  const otherGroup=group&&group!==card.dataset.group
+  const otherClass=comparing&&latticeClass&&latticeClass!==card.dataset.latticeClass
+  card.hidden=Boolean(otherGroup||otherClass)
+ }
+ if(comparing){
+  const shown=capsidEntries.filter(({card})=>!card.hidden).length
+  latticeStatus.textContent=`Showing ${shown} of ${capsidEntries.length} capsids`
+ }
+}
+function currentTourTime(){
+ if(!playing) return tourTime
+ if(capsidPlayback?.lead) return capsidPlayback.lead.currentTime
+ return capsidEntries.find(({card})=>!card.hidden)?.video.currentTime??tourTime
+}
+function holdAt(time){
+ return symmetryViews.find(view=>time>=view.start&&time<view.start+holdDuration)
+}
+function canLead(video){
+ return !video.paused&&!video.seeking&&video.readyState>=video.HAVE_FUTURE_DATA
+}
+function alignAtHold({card,video},resumed=false){
+ const playback=capsidPlayback
+ if(!playback||card.hidden||!canLead(video)) return
+ if(!playback.lead||!canLead(playback.lead)) playback.lead=video
+ if(video!==playback.lead&&!resumed) return
+ const leadTime=playback.lead.currentTime
+ const hold=holdAt(leadTime)
+ if(video===playback.lead){
+  if(hold===playback.hold) return
+  playback.hold=hold
+  if(!hold) return
+  // Correct once on entry to each hold, leaving the turns alone.
+  for(const entry of capsidEntries){
+   if(!entry.card.hidden&&holdAt(entry.video.currentTime)!==hold) entry.video.currentTime=leadTime
+  }
+ }else if(resumed&&hold&&holdAt(video.currentTime)!==hold){
+  // A late or stalled clip can resume after the hold's initial correction.
+  video.currentTime=leadTime
+ }
+}
 function update(capsidTime){
+ const comparing=!capsidControls.hidden
+ const canPlay=playing&&!dialog.open
+ const playback=comparing&&canPlay?{lead:null,hold:null}:null
+ capsidPlayback=playback
+ if(capsidTime!==undefined){
+  tourTime=capsidTime
+  for(const {video} of capsidEntries){
+   if(video.currentTime!==tourTime) video.currentTime=tourTime
+  }
+ }
  motion.textContent=playing?'Pause all':'Play all'
+ const starts=[]
  for(const card of main.children){
   const video=card.querySelector('video')
-  if(playing&&!card.hidden&&!dialog.open) video.play().catch(()=>{})
-  else video.pause()
+  if(canPlay&&!card.hidden){
+   const started=video.play()
+   if(playback) starts.push(started)
+   else started.catch(()=>{})
+  }else video.pause()
  }
- if(capsidTime!==undefined){
-  for(const video of capsidVideos) video.currentTime=capsidTime
- }
- if(capsidControls.hidden) return
- const time=capsidVideos[0].currentTime
- const hold=playing?null:symmetryViews.find(view=>time>=view.start&&time<view.start+holdDuration)
+ if(!comparing) return
+ const hold=playing?null:holdAt(tourTime)
  for(const [i,view] of symmetryViews.entries()){
   axisButtons.children[i].setAttribute('aria-pressed',view===hold)
  }
  capsidMotion.textContent=playing?'Pause together':'Play together'
- if(playing) capsidStatus.textContent='Playing together'
+ if(playback){
+  capsidStatus.textContent='Starting capsid tours'
+  Promise.all(starts).then(()=>{
+   if(capsidPlayback===playback) capsidStatus.textContent='Playing together'
+  },()=>{
+   if(capsidPlayback!==playback) return
+   const time=currentTourTime()
+   playing=false
+   update(time)
+   capsidStatus.textContent='Playback paused. Try again or watch all capsids together.'
+  })
+ }else if(playing) capsidStatus.textContent='Capsid tours paused while enlarged'
  else if(hold) capsidStatus.textContent=`Paused at ${hold.axis} (${hold.feature.toLowerCase()})`
  else capsidStatus.textContent='Paused between symmetry views'
 }
 motion.onclick=()=>{playing=!playing;update()}
 capsidMotion.onclick=()=>{
+ const time=currentTourTime()
  playing=!playing
- update(playing?undefined:capsidVideos[0].currentTime)
+ update(time)
+}
+latticeFilter.onchange=event=>{
+ const time=currentTourTime()
+ latticeClass=event.target.value
+ showCards(capsidGroup)
+ update(time)
 }
 document.querySelector('#close').onclick=()=>dialog.close()
 dialog.onclose=()=>{focusVideo.pause();update()}

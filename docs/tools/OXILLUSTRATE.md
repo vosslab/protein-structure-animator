@@ -39,8 +39,9 @@ by mmCIF label chain. Other builders, such as trypsin, hand off a generated
 `selected.cif`. Each capsid retains its native scene and crop metadata for replay.
 
 The [capsid build commands](../../examples/showcase/CAPSIDS.md#build-the-comparison)
-produce six native tours and one comparison MP4. The comparison reuses the PNG frames
-and adds labels with `rsvg-convert`.
+produce nine native tours, including three pseudo-T shells, and a synchronized 1080p
+comparison MP4 in a 3-by-3 grid. The comparison reuses the PNG frames and adds labels
+with `rsvg-convert`.
 
 ## Vector illustrations
 

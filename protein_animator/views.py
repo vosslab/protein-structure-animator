@@ -122,7 +122,8 @@ def render_views(binary: pathlib.Path, source: pathlib.Path, xyz: numpy.ndarray,
 #============================================
 def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[View],
 	out: pathlib.Path, fps: int, framing: tuple[numpy.ndarray, float, float], *,
-	selection: dict, assembly: str | None = None) -> None:
+	selection: dict, assembly: str | None = None, image_max_side: int | None = None,
+	output_stem: pathlib.Path | None = None) -> None:
 	"""Keep one origin, framing and union crop across all views and exposures."""
 	template = ROOT / 'examples/groel_rotation/oxillustrate.json'
 	scene = json.loads(template.read_text())
@@ -180,7 +181,7 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 			match = re.fullmatch(pattern, path.name)
 			if match is not None and int(match[1]) >= count and path.is_file():
 				path.unlink()
-	delivery.encode(frames, count, fps)
+	delivery.encode(frames, count, fps, image_max_side=image_max_side, output_stem=output_stem)
 	size = [crop[2] - crop[0], crop[3] - crop[1]]
 	manifest = {
 		'source': source_hash, 'renderer': renderer_hash, **selection,

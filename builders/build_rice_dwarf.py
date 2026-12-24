@@ -6,6 +6,9 @@ import pathlib
 import protein_animator.cli
 import protein_animator.capsids as capsids
 
+CAPSID = capsids.Capsid('1UF2', 'Rice dwarf virus (outer P8)', file_label='Rice_dwarf',
+	h=3, k=1, hand='left')
+
 
 def build(binary: pathlib.Path) -> None:
 	# Color the 13 P8 positions in the outer layer. Omit the P3 core and modeled P7 fragment.
@@ -24,7 +27,7 @@ def build(binary: pathlib.Path) -> None:
 		'N': 'C79B63',
 		'O': 'E4C99C',
 	}
-	capsids.build(binary, '1UF2', colors, 3.7)
+	capsids.build(binary, CAPSID, colors, 3.7)
 
 
 if __name__ == '__main__':

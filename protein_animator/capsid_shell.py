@@ -17,13 +17,14 @@ _ASSEMBLY_OPERATION_IDS = tuple(str(number) for number in range(1, 61))
 
 @dataclasses.dataclass(frozen=True)
 class Shell:
-	"""Keep deposited matrices and the radius enclosing all selected C-alpha sites."""
+	"""Keep assembly framing and absolute C-alpha means by label and operation ID."""
 
 	source: pathlib.Path
 	rotations: numpy.ndarray
 	center: numpy.ndarray
 	radius: float
 	counts: dict[str, int]
+	copy_centers: dict[tuple[str, int], numpy.ndarray]
 
 
 #============================================
@@ -59,30 +60,28 @@ def _operations(data: dict, code: str) -> tuple[numpy.ndarray, numpy.ndarray]:
 
 
 #============================================
-def _ca_coordinates(data: dict, code: str, chains: str) -> tuple[numpy.ndarray, dict[str, int]]:
+def _chain_ca_coordinates(data: dict, code: str, chains: str) -> dict[str, numpy.ndarray]:
 	"""Select unambiguous model 1 polymer C-alpha sites by label chain."""
 	fields = ('label_asym_id', 'label_entity_id', 'pdbx_PDB_model_num', 'auth_atom_id',
 		'label_atom_id', 'label_alt_id', 'occupancy', 'Cartn_x', 'Cartn_y', 'Cartn_z')
 	rows = zip(*(data['_atom_site.' + field] for field in fields), strict=True)
 	polymer_entities = set(data['_entity_poly.entity_id'])
-	counts = dict.fromkeys(chains, 0)
-	points = []
+	points = {chain: [] for chain in chains}
 	for chain, entity, model, author_name, label_name, alt, occupancy, x, y, z in rows:
-		if chain not in counts or entity not in polymer_entities or model != '1':
+		if chain not in points or entity not in polymer_entities or model != '1':
 			continue
 		if 'CA' not in (author_name, label_name):
 			continue
 		if author_name != label_name or alt not in ('.', '?') or float(occupancy) != 1:
 			raise ValueError(f'{code} label chain {chain} has an unsupported C-alpha site')
-		counts[chain] += 1
-		points.append((x, y, z))
-	missing = [chain for chain, count in counts.items() if count == 0]
+		points[chain].append((x, y, z))
+	missing = [chain for chain, chain_points in points.items() if not chain_points]
 	if missing:
 		raise ValueError(f'{code} has no model 1 polymer C-alpha sites for label chains {missing}')
-	coordinates = numpy.array(points, dtype=float)
-	if not numpy.isfinite(coordinates).all():
+	coordinates = {chain: numpy.array(sites, dtype=float) for chain, sites in points.items()}
+	if any(not numpy.isfinite(sites).all() for sites in coordinates.values()):
 		raise ValueError(f'{code} has non-finite C-alpha coordinates')
-	return coordinates, counts
+	return coordinates
 
 
 #============================================
@@ -102,15 +101,22 @@ def load(code: str, chains: str) -> Shell:
 	if missing:
 		raise ValueError(f'{code} assembly 1 does not contain label chains {sorted(missing)}')
 	rotations, translations = _operations(data, code)
-	coordinates, counts = _ca_coordinates(data, code, chains)
+	coordinates = _chain_ca_coordinates(data, code, chains)
 	# Average the images of the origin to find the common icosahedral center.
 	center = translations.mean(axis=0)
 	center_errors = numpy.linalg.norm(rotations @ center + translations - center, axis=1)
 	# Allow affine rounding up to one last-place step in the deposited site coordinates.
 	if center_errors.max() > 0.001:
 		raise ValueError(f'{code} assembly 1 operations disagree on the common center')
-	# The bounding sphere uses the deposited affine operations and site centers.
-	copies = coordinates @ rotations.transpose(0, 2, 1) + translations[:, None, :]
-	radius = float(numpy.linalg.norm(copies - center, axis=2).max())
-	result = Shell(source, rotations, center, radius, counts)
+	# Expand one chain at a time for the bounding radius and the mean of each copy.
+	counts = {}
+	copy_centers = {}
+	radius = 0.0
+	for chain, sites in coordinates.items():
+		counts[chain] = len(sites)
+		copies = sites @ rotations.transpose(0, 2, 1) + translations[:, None, :]
+		radius = max(radius, float(numpy.linalg.norm(copies - center, axis=2).max()))
+		for operation, mean in enumerate(copies.mean(axis=1), start=1):
+			copy_centers[chain, operation] = mean
+	result = Shell(source, rotations, center, radius, counts, copy_centers)
 	return result

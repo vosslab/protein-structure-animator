@@ -26,6 +26,7 @@ supply `--count` and `--fps` automatically.
 | Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
 | Hemoglobin in `output/quaternary/2HHB/` | 150 | 10 | 15 seconds |
 | Collagen-like peptide in `output/quaternary/1BKV/` | 300 | 20 | 15 seconds |
+| [Nine capsid tours](../../examples/showcase/CAPSIDS.md) and their synchronized comparison | 240 each | 20 | 12 seconds each |
 
 The first command prints the validated width and height without writing media.
 The other two re-encode trypsin and GroEL. Encoding replaces the media in the frame
@@ -46,9 +47,14 @@ Enable repeat in the MP4 player. For the separate 20-second GroEL course version
 [biochem.py](../../examples/groel_rotation/biochem.py) checks 500 frames, then runs
 FFmpeg itself to encode an opaque, lossy WebP at 25 fps.
 
+Use `--image-max-side` to reduce the file size of animated WebP and GIF downloads.
+It fits both inside the pixel limit, preserving aspect ratio up to even-pixel rounding
+and keeping the source frame rate. Capsid builders use `--image-max-side 420` at 20 fps.
+The MP4 and poster keep the full frame dimensions for the gallery and slides.
+
 ## Transparency and previews
 
-The shared encoder uses WebP quality 95 for full-size loops and posters
+The shared encoder uses WebP quality 95 for gallery loops and posters
 (`-quality 95` in FFmpeg's `libwebp_anim` and `quality=95` in Pillow).
 The README helper uses `quality=90` for loops and stills, matching the
 [screenshot setting](../REPO_STYLE.md#screenshot-format) of `cwebp -q 90`.
@@ -90,6 +96,10 @@ every frame. The other eleven use every second frame. This preserves each loop's
 duration at 8 or 10 fps. A selected frame shows
 the feature in the reduced-motion view, even when the first frame hides it.
 
+Each capsid README loop fits within 336 x 336 pixels and samples every second frame at 10 fps.
+The all-nine README preview samples `output/showcase/capsids.mp4` at 10 fps and scales its
+1920 x 1080 layout to 1152 x 648. Each reduced-motion still shows the opening fivefold view.
+
 The eight [replication previews](../../README.md#opening-the-replication-origin) include seven
 bacterial chapters and a separate human Top1 comparison. They keep the full diagrams at 896 x 448
 pixels and sample every second frame. Their selected stills are the reduced-motion images. WebP
@@ -98,8 +108,8 @@ may combine identical frames and retain their total display time. The
 evidence.
 
 The [classroom gallery](../../examples/showcase/README.md) plays the full MP4s. Keep each
-README delivery file under 20 MiB. The [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)
-records the media and playback checks.
+README delivery file under 20 MiB. The [original classroom verification](../../examples/showcase/README.md#verification-on-2026-12-23)
+records media and playback checks for the twelve original loops.
 
 Keep the input frames and native sessions until delivery and reproduction checks pass.
 Modern FFmpeg versions can differ in animated WebP decoding; Pillow is also used to inspect frame

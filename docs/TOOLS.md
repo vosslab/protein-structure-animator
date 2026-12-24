@@ -10,7 +10,7 @@ Choose other tools according to the representation and the motion you want to te
 | Illustrate registered endpoint or authored hinge motion | [USAGE.md](USAGE.md#build-the-replication-series) | [Replication series](../examples/replication/README.md) |
 | Find a documented conformational change and candidate PDB endpoints | [MOLMOVDB.md](tools/MOLMOVDB.md) | [Taq polymerase](tools/MOLMOVDB.md#taq-polymerase) |
 | Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Twelve structures in motion](../README.md#twelve-structures-in-motion) |
-| Compare fivefold, twofold and threefold views across six capsids | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md#capsid-symmetry-tours) | [Icosahedral virus capsids](../README.md#icosahedral-virus-capsids) |
+| Compare symmetry axes and lattice classes across nine capsids | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md#capsid-symmetry-tours) | [CAPSIDS.md](../examples/showcase/CAPSIDS.md) |
 | Show a complete assembly at two speeds | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [groel_rotation/README.md](../examples/groel_rotation/README.md) |
 | Turn a rotor inside a stationary cutaway | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md) |
 | Interpolate aligned structures and render a smooth surface | [CHIMERAX.md](tools/CHIMERAX.md) and [MOLSTAR.md](tools/MOLSTAR.md) | [hexokinase_closure/README.md](../examples/hexokinase_closure/README.md) |

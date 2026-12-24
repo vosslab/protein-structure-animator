@@ -30,10 +30,10 @@ It writes to `output/replication_top1/` and does not enter the chaptered film.
 
 ## Watch the proteins move
 
-<a href="../../docs/screenshots/replication_closeups_demo.webp">
+<a href="../../docs/animations/replication_closeups_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/screenshots/replication_closeups_poster.webp">
-    <img src="../../docs/screenshots/replication_closeups_demo.webp" width="896"
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/animations/replication_closeups_poster.webp">
+    <img src="../../docs/animations/replication_closeups_demo.webp" width="896"
       alt="Eight protein close-ups. A teal Pol III tau fragment approaches an orange beta clamp, a gold Klenow loop moves, and the light human Top1 cap moves toward its fixed catalytic side.">
   </picture>
 </a>
@@ -74,7 +74,7 @@ stills, native pose settings, and render record in its own `output/replication_<
 
 ## Opening the replication origin
 
-Watch [the loop](../../docs/screenshots/replication_origin_demo.webp). Watch DnaC hold DnaB
+Watch [the loop](../../docs/animations/replication_origin_demo.webp). Watch DnaC hold DnaB
 open, then watch DnaB encircle the entering template before DnaC releases.
 
 **Predict.** How can the ring surround DNA when the chromosome has no free end?
@@ -90,7 +90,7 @@ the structures, species choices and omitted molecules.
 
 ## Opening a DNA replication fork
 
-Watch [the loop](../../docs/screenshots/replication_fork_demo.webp). Suggested user pause times
+Watch [the loop](../../docs/animations/replication_fork_demo.webp). Suggested user pause times
 are 10.1, 12.3 and 15.1 s for inspecting the breaks, passage and resealing.
 
 **Predict.** Which DNA remains continuous while gyrase opens its gate?
@@ -110,7 +110,7 @@ and gyrase poses from the staged mechanism.
 A primer is an RNA substrate whose free 3&#8242; OH Pol III extends. Primer replacement leaves
 LigA's substrate, a nick between adjacent nucleotides. LigA joins the upstream 3&#8242; OH to the
 downstream 5&#8242; phosphate. The human [Top1 guide](TYPE_IB.md) and
-[18-second Top1 companion](../../docs/screenshots/replication_top1_demo.webp) show viewing pause
+[18-second Top1 companion](../../docs/animations/replication_top1_demo.webp) show viewing pause
 points near 5, 9 and 15 s for the nick, swivel and resealing. They are teaching views, not exact
 onset times. Top1 holds the nicked teal strand's 3&#8242; phosphate through Tyr723. Its free 5&#8242; OH
 end swivels around the continuous blue strand. Every base remains in the diagram, and the helix
@@ -123,7 +123,7 @@ IV passes a segment of the other daughter chromosome to resolve a chromosome lin
 
 ## Protecting strands and making primers
 
-Watch [the loop](../../docs/screenshots/replication_priming_demo.webp). The captions mark SSB
+Watch [the loop](../../docs/animations/replication_priming_demo.webp). The captions mark SSB
 protection at 1.4 s, DnaG binding at 5.1 s, RNA growth at 6.1 s, and the usable free 3&#8242; end
 at 9.1 s.
 
@@ -142,7 +142,7 @@ coordinates. See the
 
 ## Loading a clamp and extending the leading strand
 
-Watch [the loop](../../docs/screenshots/replication_leading_demo.webp). Watch the clamp close,
+Watch [the loop](../../docs/animations/replication_leading_demo.webp). Watch the clamp close,
 remain loaded after the loader leaves, and tether Pol III at the growing end.
 
 **Predict.** What stays with Pol III as the leading strand grows toward the fork?
@@ -160,7 +160,7 @@ the growing DNA are teaching staging. See the
 
 ## Making Okazaki fragments
 
-Watch [the loop](../../docs/screenshots/replication_lagging_demo.webp). The 11.8-s caption cues
+Watch [the loop](../../docs/animations/replication_lagging_demo.webp). The 11.8-s caption cues
 the remaining nick. `fragments.svg` is first unobscured at 11.9 s, frame 238, once Pol III has
 released.
 
@@ -180,7 +180,7 @@ See the [chapter 5 record](STRUCTURES.md#chapters-4-and-5-clamp-and-pol-iii) and
 
 ## Replacing primers and sealing nicks
 
-Watch [the loop](../../docs/screenshots/replication_maturation_demo.webp). Watch Pol I replace
+Watch [the loop](../../docs/animations/replication_maturation_demo.webp). Watch Pol I replace
 the primer, then find the nick that LigA clasps and seals.
 
 **Predict.** Why can the daughter strand still have a break after RNA has been replaced?
@@ -199,7 +199,7 @@ source. See the
 
 ## Converging forks and separating chromosomes
 
-Watch [the loop](../../docs/screenshots/replication_termination_demo.webp). Pause at 9 s for
+Watch [the loop](../../docs/animations/replication_termination_demo.webp). Pause at 9 s for
 the end-on intact duplex passing through the purple gate, at 10.8 s for resealing, and at 12 s
 for daughter-chromosome separation.
 

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="882"
+     viewBox="0 0 1440 882" role="img"
+     aria-labelledby="lattice-title lattice-description">
+  <title id="lattice-title">Two hands of the class III T = 7 lattice</title>
+  <desc id="lattice-description">Exterior views of the HK97 and SV40 capsids. Numbered arrows walk between
+    the fivefold vertices, turning left after two steps in HK97 and right in SV40.
+    HK97 uses hexamers at the six-neighbor sites, and SV40 uses pentamers at all sites.</desc>
+  <g font-family="Atkinson Hyperlegible Next, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="lattice-heading">
+      <text x="40" y="58" font-size="48" font-weight="700" text-anchor="start" fill="#142c39">Two hands of the class III T = 7 lattice</text>
+      <text x="40" y="99" font-size="30" font-weight="400" text-anchor="start" fill="#47616e">Walk from one 5-fold vertex to the next. Take two steps along a row, then turn.</text>
+      <path d="M40 118H1400 M720 141V865" fill="none" stroke="#dce4e8" stroke-width="2" />
+    </g>
+    <g id="hk97">
+      <g id="hk97-heading">
+        <text x="52" y="163" font-size="41" font-weight="700" text-anchor="start" fill="#142c39">HK97</text>
+        <text x="195" y="160" font-size="30" font-weight="700" text-anchor="start" fill="#125653">Left-handed (laevo)</text>
+        <text x="645" y="160" font-size="27" font-weight="400" text-anchor="middle" fill="#47616e">1OHG</text>
+      </g>
+      <g id="hk97-walk">
+        <g id="hk97-step-1">
+          <polyline points="238.539,502.494 291.736,523.073" stroke="white" stroke-width="9" />
+          <polygon points="303.861,527.764 286.985,529.813 292.757,514.891" fill="white" stroke="white" stroke-width="9" />
+          <polyline points="238.539,502.494 291.736,523.073" stroke="#125653" stroke-width="4" />
+          <polygon points="303.861,527.764 286.985,529.813 292.757,514.891" fill="#125653" stroke="#125653" stroke-width="4" />
+          <circle cx="259.593" cy="539.589" r="14" fill="white" />
+          <text x="260" y="547" font-size="23" font-weight="700" text-anchor="middle" fill="#125653">1</text>
+        </g>
+        <g id="hk97-step-2">
+          <polyline points="328.339,536.495 398.814,559.207" stroke="white" stroke-width="9" />
+          <polygon points="411.187,563.195 394.456,566.208 399.364,550.980" fill="white" stroke="white" stroke-width="9" />
+          <polyline points="328.339,536.495 398.814,559.207" stroke="#125653" stroke-width="4" />
+          <polygon points="411.187,563.195 394.456,566.208 399.364,550.980" fill="#125653" stroke="#125653" stroke-width="4" />
+          <circle cx="362.433" cy="575.850" r="14" fill="white" />
+          <text x="362" y="583" font-size="23" font-weight="700" text-anchor="middle" fill="#125653">2</text>
+        </g>
+        <g id="hk97-step-3">
+          <polyline points="433.128,559.136 474.556,518.971" stroke="white" stroke-width="9" />
+          <polygon points="483.890,509.922 478.689,526.107 467.551,514.619" fill="white" stroke="white" stroke-width="9" />
+          <polyline points="433.128,559.136 474.556,518.971" stroke="#125653" stroke-width="4" />
+          <polygon points="483.890,509.922 478.689,526.107 467.551,514.619" fill="#125653" stroke="#125653" stroke-width="4" />
+          <circle cx="480.175" cy="551.130" r="14" fill="white" />
+          <text x="480" y="558" font-size="23" font-weight="700" text-anchor="middle" fill="#125653">3</text>
+        </g>
+        <g id="hk97-start-vertex">
+          <polygon points="221.751,480.000 236.968,491.056 231.156,508.944 212.347,508.944 206.534,491.056" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <polygon points="221.751,480.000 236.968,491.056 231.156,508.944 212.347,508.944 206.534,491.056" fill="white" stroke="#125653" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+        <g id="hk97-first-row-site">
+          <circle cx="316.918" cy="532.815" r="9" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <circle cx="316.918" cy="532.815" r="9" fill="white" stroke="#125653" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+        <g id="hk97-second-row-site">
+          <circle cx="424.512" cy="567.489" r="9" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <circle cx="424.512" cy="567.489" r="9" fill="white" stroke="#125653" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+        <g id="hk97-end-vertex">
+          <polygon points="498.249,480.000 513.466,491.056 507.653,508.944 488.844,508.944 483.032,491.056" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <polygon points="498.249,480.000 513.466,491.056 507.653,508.944 488.844,508.944 483.032,491.056" fill="white" stroke="#125653" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="hk97-legend">
+        <polygon points="61.000,790.000 76.217,801.056 70.405,818.944 51.595,818.944 45.783,801.056" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+        <polygon points="61.000,790.000 76.217,801.056 70.405,818.944 51.595,818.944 45.783,801.056" fill="white" stroke="#125653" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="61.000" cy="847.000" r="9" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+        <circle cx="61.000" cy="847.000" r="9" fill="white" stroke="#125653" stroke-width="3.5" stroke-linejoin="round" />
+        <text x="87" y="815" font-size="30" font-weight="400" text-anchor="start" fill="#142c39">5 neighbors &#183; 12 pentamers</text>
+        <text x="87" y="856" font-size="30" font-weight="400" text-anchor="start" fill="#142c39">6 neighbors &#183; 60 hexamers</text>
+      </g>
+    </g>
+    <g id="sv40">
+      <g id="sv40-heading">
+        <text x="772" y="163" font-size="41" font-weight="700" text-anchor="start" fill="#142c39">SV40</text>
+        <text x="915" y="160" font-size="30" font-weight="700" text-anchor="start" fill="#813645">Right-handed (dextro)</text>
+        <text x="1365" y="160" font-size="27" font-weight="400" text-anchor="middle" fill="#47616e">1SVA</text>
+      </g>
+      <g id="sv40-walk">
+        <g id="sv40-step-1">
+          <polyline points="967.340,489.858 1018.855,471.159" stroke="white" stroke-width="9" />
+          <polygon points="1031.075,466.724 1019.704,479.362 1014.245,464.322" fill="white" stroke="white" stroke-width="9" />
+          <polyline points="967.340,489.858 1018.855,471.159" stroke="#813645" stroke-width="4" />
+          <polygon points="1031.075,466.724 1019.704,479.362 1014.245,464.322" fill="#813645" stroke="#813645" stroke-width="4" />
+          <circle cx="988.115" cy="453.594" r="14" fill="white" />
+          <text x="988" y="461" font-size="23" font-weight="700" text-anchor="middle" fill="#813645">1</text>
+        </g>
+        <g id="sv40-step-2">
+          <polyline points="1055.137,456.932 1119.647,427.259" stroke="white" stroke-width="9" />
+          <polygon points="1131.458,421.827 1121.173,435.363 1114.487,420.827" fill="white" stroke="white" stroke-width="9" />
+          <polyline points="1055.137,456.932 1119.647,427.259" stroke="#813645" stroke-width="4" />
+          <polygon points="1131.458,421.827 1121.173,435.363 1114.487,420.827" fill="#813645" stroke="#813645" stroke-width="4" />
+          <circle cx="1082.923" cy="414.432" r="14" fill="white" />
+          <text x="1083" y="421" font-size="23" font-weight="700" text-anchor="middle" fill="#813645">2</text>
+        </g>
+        <g id="sv40-step-3">
+          <polyline points="1151.771,425.268 1188.696,470.448" stroke="white" stroke-width="9" />
+          <polygon points="1196.923,480.514 1181.236,473.962 1193.625,463.837" fill="white" stroke="white" stroke-width="9" />
+          <polyline points="1151.771,425.268 1188.696,470.448" stroke="#813645" stroke-width="4" />
+          <polygon points="1196.923,480.514 1181.236,473.962 1193.625,463.837" fill="#813645" stroke="#813645" stroke-width="4" />
+          <circle cx="1197.784" cy="438.902" r="14" fill="white" />
+          <text x="1198" y="446" font-size="23" font-weight="700" text-anchor="middle" fill="#813645">3</text>
+        </g>
+        <g id="sv40-start-vertex">
+          <polygon points="950.420,480.000 965.637,491.056 959.825,508.944 941.016,508.944 935.203,491.056" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <polygon points="950.420,480.000 965.637,491.056 959.825,508.944 941.016,508.944 935.203,491.056" fill="white" stroke="#813645" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+        <g id="sv40-first-row-site">
+          <circle cx="1044.235" cy="461.947" r="9" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <circle cx="1044.235" cy="461.947" r="9" fill="white" stroke="#813645" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+        <g id="sv40-second-row-site">
+          <circle cx="1144.177" cy="415.976" r="9" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <circle cx="1144.177" cy="415.976" r="9" fill="white" stroke="#813645" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+        <g id="sv40-end-vertex">
+          <polygon points="1209.580,480.000 1224.797,491.056 1218.984,508.944 1200.175,508.944 1194.363,491.056" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+          <polygon points="1209.580,480.000 1224.797,491.056 1218.984,508.944 1200.175,508.944 1194.363,491.056" fill="white" stroke="#813645" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="sv40-legend">
+        <polygon points="781.000,790.000 796.217,801.056 790.405,818.944 771.595,818.944 765.783,801.056" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+        <polygon points="781.000,790.000 796.217,801.056 790.405,818.944 771.595,818.944 765.783,801.056" fill="white" stroke="#813645" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="781.000" cy="847.000" r="9" fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" />
+        <circle cx="781.000" cy="847.000" r="9" fill="white" stroke="#813645" stroke-width="3.5" stroke-linejoin="round" />
+        <text x="807" y="815" font-size="30" font-weight="400" text-anchor="start" fill="#142c39">5 neighbors &#183; 12 pentamers</text>
+        <text x="807" y="856" font-size="30" font-weight="400" text-anchor="start" fill="#142c39">6 neighbors &#183; 60 pentamers</text>
+      </g>
+    </g>
+  </g>
+</svg>

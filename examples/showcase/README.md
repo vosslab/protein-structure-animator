@@ -1,32 +1,29 @@
 # Molecules in motion
 
 Watch the [original twelve loops](../../README.md#twelve-structures-in-motion) and
-[six capsid tours](../../README.md#icosahedral-virus-capsids). Ask students what a single
+[nine capsid tours](../../README.md#icosahedral-virus-capsids). Ask students what a single
 view hides. In the local gallery, filter by topic, pause the group or enlarge a molecule
 and scrub through its motion. The structures have independent scales. Cameras, colors
 and opacity change while coordinates stay fixed.
 
-<!-- screenshots:begin (managed by screenshot-docs) -->
-[![Twelve labeled structure posters grouped by assembly, binding sites, DNA and RNA, and single chains](../../docs/screenshots/showcase_overview.webp)](../../docs/screenshots/showcase_overview.webp)
+[![Twelve labeled structure posters grouped by assembly, binding sites, DNA and RNA, and single chains](../../docs/figures/showcase_overview.webp)](../../docs/figures/showcase_overview.webp)
 
-[Enlarge the posters](../../docs/screenshots/showcase_overview.webp) or jump to the
+[Enlarge the posters](../../docs/figures/showcase_overview.webp) or jump to the
 [teaching questions and builders](#teaching-questions-and-selections).
 
 ## Look inside a pocket
 
-<a href="../../docs/screenshots/trypsin_demo.webp">
+<a href="../../docs/animations/trypsin_demo.webp">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/screenshots/trypsin_poster.webp">
-    <img src="../../docs/screenshots/trypsin_demo.webp" width="192"
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/animations/trypsin_poster.webp">
+    <img src="../../docs/animations/trypsin_demo.webp" width="192"
       alt="Blue trypsin turns to reveal more and then less of pink benzamidine in the pocket">
   </picture>
 </a>
 
 The camera rocks around trypsin. Pink benzamidine stays bound even when the protein hides
 part of it. This ten-second preview uses every other source frame.
-[Static poster](../../docs/screenshots/trypsin_poster.webp)
-<!-- screenshots:end -->
-
+[Static poster](../../docs/animations/trypsin_poster.webp)
 To make this clip, follow the [quick start](../../README.md#quick-start).
 For a tour of the gallery controls, see [USAGE.md](../../docs/USAGE.md).
 
@@ -42,24 +39,28 @@ bash examples/showcase/download_inputs.sh
 source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
 ```
 
-Open `output/showcase/index.html` in a browser. The gallery reads sixteen clips from
+Open `output/showcase/index.html` in a browser. The gallery reads nineteen clips from
 `output/showcase/<ID>/` and two from `output/quaternary/<ID>/`. Keep these directories
 side by side. The [quaternary comparison](../quaternary/README.md) has its own page at
 `output/quaternary/index.html`.
 
 Each builder writes a transparent WebP loop and poster at quality 95, an MP4 and GIF
 on white, PNG frames, native scenes, crop metadata and a render record.
-[render.py](render.py) calls the individual builders, makes the synchronized capsid comparison
-and copies both gallery pages after rendering.
+Capsid WebP and GIF loops fit within 420 pixels per side to reduce file size while retaining
+the tour's 20 fps. Their MP4s and posters use the full frame dimensions.
+[render.py](render.py) calls the individual builders, makes the synchronized capsid comparison,
+generates the full and capsid-only galleries, and copies the quaternary page.
 
 ## Compare capsid symmetry
 
-Open `output/showcase/index.html#capsids` to start with the six capsids paused at the
-fivefold vertex. Use the symmetry buttons to jump to the vertex, edge midpoint or face
-center together, then choose **Play together** to resume. For one movie with all six views,
-choose **Watch synchronized comparison**.
+Open `output/showcase/capsids.html` after either build, or use `output/showcase/index.html#capsids`
+in the full gallery. All nine capsids start paused at the fivefold vertex.
+Filter by lattice class to compare the `h` and `k` step patterns. Use the symmetry buttons to
+jump to the vertex, edge midpoint or face center, then choose **Play together** to resume.
+Choose **Watch all capsids together** for one 3 x 3 movie.
 
 See [CAPSIDS.md](CAPSIDS.md) for teaching prompts, coat selections and the capsid-only build.
+Find lattice geometry and coat terminology in [docs/VIRUS_CAPSIDS.md](../../docs/VIRUS_CAPSIDS.md).
 
 ## Teaching questions and selections
 

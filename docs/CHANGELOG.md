@@ -4,12 +4,28 @@
 
 ### Additions and New Features
 
-- Add six icosahedral capsid tours for T = 1, 3, 4, 7, 9 and 13. Color coat positions
-  across the 60 repeats and trace a fivefold, twofold, threefold, fivefold camera loop
-  around each fixed shell. Record sources and selections in
+- Add native Goodsell capsid tours for T = 1, 3, 4, 7, 9 and 13. Color coat positions across
+  the 60 repeats and trace a fivefold, twofold, threefold, fivefold camera loop around each
+  fixed shell. Record sources and selections in
   [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
-- Add the six capsid loops and stills to the README, symmetry-view controls to the local
-  gallery and a synchronized, labeled MP4 for classroom slides.
+- Add PM2 (2W0C), Sputnik (3J26) and STIV (3J31) to show trimeric coats at pseudo-T = 21,
+  27 and 31. Derive T and lattice class from the `(h, k)` steps independently of the palette.
+- Show nine capsid WebP previews and stills in the README. Synchronize the nine capsid tours
+  in the 21-structure local gallery, with lattice-class and symmetry-view controls. Deliver
+  a labeled comparison MP4 for classroom slides.
+- Add [VIRUS_CAPSIDS.md](VIRUS_CAPSIDS.md) with virus records, an ideal-lattice lookup
+  through T = 100, and an illustrated comparison of straight, equal-step and skew lattices.
+- Add seven native scenes and three editable SVG overlays for the CCMV symmetry-axis plate,
+  the HK97 versus SV40 handedness plate and the same-scale Sputnik versus STIV trimer plate.
+  Document optional capture commands in
+  [capsid_plates/README.md](figures/capsid_plates/README.md).
+- Register nine `(h, k)` lattice walks on their tours' held twofold views using chain centroids
+  from the deposited assemblies. Place rice dwarf virus stops at junctions of P8 trimers.
+  [walks.json](figures/capsid_plates/walks.json)
+- Add SV40 (1SVA) as a plate-only structure in the 40-input showcase manifest.
+  [inputs.sha256](../examples/showcase/inputs.sha256)
+- Limit individual capsid animated WebP and GIF downloads to 420 pixels on the longer side.
+  Keep MP4s and posters at rendered size.
 - Add five paired C-alpha endpoint motions for SSB (4MZ9 to 1EYG), clamp loader
   (8VAL to 8VAQ), DnaB-DnaC (6QEL to 6QEM), Pol III (5FKU to 5FKV), and Pol I
   (8OO6 to 8OOY).
@@ -28,8 +44,13 @@
 
 ### Fixes and Maintenance
 
+- Reuse `Shell.copy_centers` and the comparison builder's completed-tour checks when adding
+  lattice walks to held frames.
 - Invalidate the render completion record before rebuilding a tour, and reuse repeated poses
   during native rendering and comparison compositing.
+- In the local capsid galleries, realign visible tours at shared symmetry holds and correct
+  clips that resume late during a hold. Pause the group if a playback request fails.
+  [index.html](../examples/showcase/index.html)
 - Record structural sources, construct limits, and omissions for the new motion examples.
   Clarify teaching cues for loading, primer and strand-end use, clamp closure, nick sealing,
   gate passage, the Top1 nick-and-swivel comparison, and the released Okazaki-fragment still
@@ -39,6 +60,11 @@
 
 ### Developer Tests and Notes
 
+- Cover a displaced assembly center and the Class I and III lattices that share T = 49.
+  [test_capsid_shell.py](../tests/test_capsid_shell.py)
+- Check that scaled WebP and GIF loops retain motion and their respective transparency and white
+  matte. Verify scaled loop dimensions and native poster and MP4 dimensions with real codecs.
+  [e2e_encode_alpha.py](../tests/e2e/e2e_encode_alpha.py)
 - Add regression coverage for C-alpha identity matching, handed registration, constrained
   intermediate geometry, rigid hinge ranges, replication motion order, Top1 semantics, and
   fixed native viewport bounds.
