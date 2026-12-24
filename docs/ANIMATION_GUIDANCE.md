@@ -4,7 +4,8 @@ Read the request and [HUMAN_GUIDANCE.md](HUMAN_GUIDANCE.md). Use [TOOLS.md](TOOL
 to find the closest example for the requested representation, science and delivery.
 
 For a changing view of a fixed structure, start with the
-[classroom examples](../examples/showcase/README.md). Keep the selection, colors, motion
+[README showcase](../README.md#twelve-structures-in-motion) and its
+[classroom notes](../examples/showcase/README.md). Keep the selection, colors, motion
 and timing in one script in [builders/](../builders/). Shared functions live in
 [protein_animator/](../protein_animator/). The classroom downloader reads
 [inputs.sha256](../examples/showcase/inputs.sha256). The original examples use

@@ -4,19 +4,25 @@
 
 ### Additions and New Features
 
-- Add twelve course animations, a filterable gallery and a pausable chain comparison.
-  Separate directly runnable builders from the shared protein_animator package.
-  Share GroEL framing and validation and restore the standalone encoder import boundary.
-  Let the loop encoder accept frame count and playback rate while preserving its defaults.
+- Show twelve classroom loops with reduced-motion stills and builder links in the README.
+  Add a filterable local gallery and a side-by-side comparison of two assemblies.
+- Use adaptive outlines, identify paired bases and disulfides, and fade proteins to
+  reveal heme, the center of GFP and a subunit interface.
+- Give each structure a builder. Share framing, coloring, compositing and validation in
+  `protein_animator`. Keep the encoder standalone and let callers set frame count and rate.
 
 ### Fixes and Maintenance
 
+- Refresh the README images without rewriting captions. Sample hemoglobin's 15-second
+  turn at 10 fps to stay under 20 MiB. On shorter rebuilds, remove surplus frames and
+  scenes from the previous render before encoding.
+- Preserve the research report's imported citation IDs in Markdown comments and use
+  ASCII degree references so the report passes the repository character check.
 - Check the classroom input and renderer hashes around frame rendering. A renderer rebuild
   during encoding could otherwise put the wrong executable hash in `render.json`.
-- Document the twelve builders and shared library with a trypsin quick start, setup guide,
-  file map and input-to-media walkthrough. Add a looping trypsin preview, its reduced-motion
-  poster, a labeled overview and a gallery screenshot. Clarify the separate downloaders
-  and playback timings. Rebuild all twelve clips and verify both local galleries in Chrome.
+- Document the builders and library with a trypsin quick start, setup guide, file map
+  and input-to-media walkthrough. Add a labeled overview and a gallery screenshot.
+  Clarify the two downloaders and verify both local galleries in Chrome.
 - Complete the switch to type-aware Oxlint with `oxlint-tsgolint` and one TypeScript compiler.
   Remove obsolete configuration, dependencies, cache cleanup and lint audits. Move the Mol*
   browser globals and CLI logging rules into the local Oxlint configuration.

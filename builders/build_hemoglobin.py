@@ -14,8 +14,9 @@ def build(binary: pathlib.Path) -> None:
 	rules = [v.paint([.68, .12, .23], residue_name='HEM')]
 	rules.extend({'selector': {'residue_name': name}, 'omit': True} for name in omit)
 	rules.extend(v.chains([[.19, .53, .76], [.94, .63, .18], [.35, .73, .9], [.78, .42, .09]]))
-	angles = [90, 0, 90]
-	v.render_views(binary, source, xyz, angles, rules, out, 300, 20)
+	# Keep the 15-second turn and all four chains in a compact lossless loop.
+	views = v.orbit([90, 0, 90], rules, 150)
+	v.render_views(binary, source, xyz, views, out, 10)
 
 
 if __name__ == '__main__':

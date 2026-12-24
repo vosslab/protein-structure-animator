@@ -2,8 +2,9 @@
 
 BIOL 301 Lecture 4 pairs a compact tetramer with a long triple helix. Biochemistry Lecture 3e
 introduces the tetramer and Lecture 7c returns to its hemes. Pause the comparison, pick one color
-and predict where it will reappear. Each model turns rigidly in 15 seconds at 20 fps. The two
-views have independent scales. Neither shows assembly, oxygen binding or conformational change.
+and predict where it will reappear. Both turns last 15 seconds. Hemoglobin uses 10 fps and
+collagen uses 20 fps. The views have independent scales. Neither shows assembly, oxygen
+binding or conformational change. Watch the [two loops in the README](../../README.md#count-the-chains).
 
 ## Molecular selections
 
@@ -19,7 +20,8 @@ lists alternate atom positions or flagged mutations. Missing coordinates stay mi
   30-residue model sequence. Pro1 of chain A lacks coordinates. Keep all 563 peptide atoms,
   including 168 hydroxyproline atoms recorded as HETATM and the 12 peptide atoms at occupancy
   0.8. Omit 111 waters and 18 acetate atoms, including two incomplete acetate groups.
-  The long principal axis sets the rotation axis. This is a short peptide, not a fibril.
+  The model turns about its long axis. Pink highlights hydroxyproline halfway through the
+  turn. This short model peptide represents a segment of a triple helix.
 
 ## Render the pair
 

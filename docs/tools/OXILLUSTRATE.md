@@ -18,8 +18,14 @@ For the classroom inputs, run one builder from the project root.
 source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
-The classroom builders require `--illustrate`. They invoke the CLI once per frame and
-encode the finished sequence. [USAGE.md](../USAGE.md) describes the outputs.
+The classroom builders require `--illustrate`. They use the Rust renderer's default
+outlines. The 2026-12-23 build uses adaptive outlines that adjust to the size of
+the projected spheres. To see the effect, compare the edges around the trypsin pocket
+in the [README](../../README.md#look-inside-a-pocket).
+
+Most builders invoke the CLI once per frame. For a translucent view, the builder also
+renders the highlighted atoms alone, using the same camera. [USAGE.md](../USAGE.md)
+describes the outputs.
 [CODE_ARCHITECTURE.md](../CODE_ARCHITECTURE.md) explains the common camera, crop and
 coordinate checks.
 

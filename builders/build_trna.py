@@ -12,8 +12,9 @@ def build(binary: pathlib.Path) -> None:
 	source, out, xyz, _ = structures.load('1EHZ', omit=('HOH', 'MG', 'MN'))
 	rules = [v.paint(v.GOLD, residue_range=v.segment(74, 76)),
 		v.paint(v.ROSE, residue_range=v.segment(34, 36)), v.paint(v.TEAL)]
-	angles = v.upright(xyz)
-	v.render_views(binary, source, xyz, angles, rules, out, 160, 16)
+	# Face the plane of the L, with the anticodon to the right and CCA above.
+	views = v.orbit([114, -34, -42], rules, 160, swing=62)
+	v.render_views(binary, source, xyz, views, out, 16)
 
 
 if __name__ == '__main__':

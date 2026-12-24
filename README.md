@@ -1,16 +1,202 @@
 # protein-structure-animator
 
 Biology instructors can turn published molecular structures into looping animations for slides.
-Each example explains what moves, from a change in viewpoint to a motor turning inside a cutaway.
+A moving band of color traces the base pairs in DNA. A cutaway reveals the turning shaft
+of a molecular motor.
 
-**How much of a bound ligand can you see?** In the [trypsin preview](examples/showcase/README.md#look-inside-a-pocket),
-the camera moves while pink benzamidine stays in its pocket. [Render it yourself](#quick-start)
-or see all twelve structures side by side in [examples/showcase/README.md](examples/showcase/README.md).
+## Twelve structures in motion
+
+Select a name to see its builder or a molecule to open its loop.
+[Render trypsin](#quick-start) or [browse the stills](docs/screenshots/showcase_overview.webp).
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
-## Animation gallery
 
-### ATP synthase: see the motor
+### Follow DNA and RNA
+
+Watch the nucleosome tip on edge. Then find the pink anticodon and the gold CCA end on tRNA.
+
+<table>
+  <tr>
+    <th width="288"><a href="builders/build_dna.py">B-DNA</a><br>1BNA</th>
+    <th width="288"><a href="builders/build_nucleosome.py">Nucleo&shy;some</a><br>1AOI</th>
+    <th width="288"><a href="builders/build_trna.py">tRNA</a><br>1EHZ</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/dna_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/dna_poster.webp">
+          <img src="docs/screenshots/dna_demo.webp" alt="A pink band traces base pairs along the DNA helix">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/nucleosome_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/nucleosome_poster.webp">
+          <img src="docs/screenshots/nucleosome_demo.webp" alt="The nucleosome tips from a face-on view to show two arcs of orange and gold DNA in profile">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/trna_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/trna_poster.webp">
+          <img src="docs/screenshots/trna_demo.webp" alt="Folded tRNA rocks between a broad L and a narrow profile with two colored tips">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Pink traces base pairs.</td>
+    <td align="center">DNA wraps around eight histones.</td>
+    <td align="center">Two sites lie at opposite tips.</td>
+  </tr>
+</table>
+
+### Look inside a pocket
+
+Pink marks bound benzamidine in trypsin. In lysozyme it marks part of the protein itself.
+Watch the blue shell of myoglobin fade until you can see the face of the heme.
+
+<table>
+  <tr>
+    <th width="288"><a href="builders/build_trypsin.py">Trypsin</a><br>3PTB</th>
+    <th width="288"><a href="builders/build_lysozyme.py">Lyso&shy;zyme</a><br>1LYZ</th>
+    <th width="288"><a href="builders/build_myoglobin.py">Myo&shy;globin</a><br>1MBN</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/trypsin_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/trypsin_poster.webp">
+          <img src="docs/screenshots/trypsin_demo.webp" alt="Blue trypsin rocks around pink benzamidine lodged in its pocket">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/lysozyme_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/lysozyme_poster.webp">
+          <img src="docs/screenshots/lysozyme_demo.webp" alt="A tilted view of a teal cleft reveals pink Glu35 and gold Asp52">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/myoglobin_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/myoglobin_poster.webp">
+          <img src="docs/screenshots/myoglobin_demo.webp" alt="Blue globin fades to reveal the face of a burgundy heme and its gold iron atom">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">A bound ligand in pink</td>
+    <td align="center">Glu35 in pink, Asp52 in gold</td>
+    <td align="center">Heme iron in gold</td>
+  </tr>
+</table>
+
+### Count the chains
+
+Triose phosphate isomerase (TIM) fades one subunit at a time. In the triple helix, pink
+marks hydroxyproline. As hemoglobin turns, look for the burgundy hemes.
+
+<table>
+  <tr>
+    <th width="288"><a href="builders/build_isomerase.py">TIM dimer</a><br>1TIM</th>
+    <th width="288"><a href="builders/build_collagen.py">Collagen model</a><br>1BKV</th>
+    <th width="288"><a href="builders/build_hemoglobin.py">Hemo&shy;globin</a><br>2HHB</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/isomerase_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/isomerase_poster.webp">
+          <img src="docs/screenshots/isomerase_demo.webp" alt="Teal and violet copies of triose phosphate isomerase fade in turn, exposing their interface">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/collagen_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/collagen_poster.webp">
+          <img src="docs/screenshots/collagen_demo.webp" alt="Three chains wind around one axis as hydroxyprolines turn pink">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/hemoglobin_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/hemoglobin_poster.webp">
+          <img src="docs/screenshots/hemoglobin_demo.webp" alt="Four globin chains rotate to bring burgundy hemes into view">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Two copies of one chain</td>
+    <td align="center">Three chains in a helix</td>
+    <td align="center">Two alpha and two beta chains</td>
+  </tr>
+</table>
+
+### Trace a single chain
+
+Follow the teal highlight along ubiquitin. Look through the barrel of green fluorescent
+protein (GFP). In crambin, count the disulfides when the sulfur pairs come into view.
+
+<table>
+  <tr>
+    <th width="288"><a href="builders/build_ubiquitin.py">Ubiquitin</a><br>1UBQ</th>
+    <th width="288"><a href="builders/build_gfp.py">GFP</a><br>1GFL</th>
+    <th width="288"><a href="builders/build_crambin.py">Crambin</a><br>1CRN</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/ubiquitin_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/ubiquitin_poster.webp">
+          <img src="docs/screenshots/ubiquitin_demo.webp" alt="Teal color advances across folded ubiquitin toward a gold tail">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/gfp_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/gfp_poster.webp">
+          <img src="docs/screenshots/gfp_demo.webp" alt="The green fluorescent protein barrel turns transparent around a gold segment with pink residues 65 to 67">
+        </picture>
+      </a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/crambin_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/crambin_poster.webp">
+          <img src="docs/screenshots/crambin_demo.webp" alt="Three colored pairs of sulfur atoms turn inside a translucent violet protein">
+        </picture>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Gold tail (71-76)</td>
+    <td align="center">Residues 65-67 in pink</td>
+    <td align="center">One color per sulfur pair</td>
+  </tr>
+</table>
+
+All twelve structures keep their original coordinates. The camera, color and opacity change.
+Each molecule has its own scale. The loops show neither chemical reactions nor measured kinetics.
+[Teaching questions and PDB sources](examples/showcase/README.md#teaching-questions-and-selections)
+give the selections behind each view.
+
+## What actually moves?
+
+Compare a staged motor, a change of viewpoint and a protein shape change. Each five-second
+loop links to its recipe.
+
+### ATP synthase motor
 
 <a href="examples/atp_synthase_motor/README.md">
   <picture>
@@ -21,15 +207,17 @@ or see all twelve structures side by side in [examples/showcase/README.md](examp
   </picture>
 </a>
 
-ATP synthase couples rotation to ATP production. This authored Rust Goodsell
-illustration turns the rotor against a fixed stator; a cutaway exposes the shaft. The camera stays
-fixed. It illustrates neither measured kinetics, validated steric motion nor the full reaction.
-Try: "Turn the ATP synthase rotor inside a fixed stator, exposing the shaft through a cutaway."
-Reproduce: [examples/atp_synthase_motor/README.md](examples/atp_synthase_motor/README.md) |
+The rotor turns against a fixed stator. A cutaway exposes the shaft while the camera stays
+still. The rotor can overlap the frozen head. This staged illustration does not predict the
+rate of ATP production.
+
+> "Turn the ATP synthase rotor inside a fixed stator, exposing the shaft through a cutaway."
+
+[examples/atp_synthase_motor/README.md](examples/atp_synthase_motor/README.md) |
 [Transparent WebP](docs/screenshots/atp_synthase_motor.webp) |
 [Static poster](docs/screenshots/atp_synthase_motor_poster.webp).
 
-### GroEL: see the assembly
+### GroEL assembly
 
 <a href="examples/groel_rotation/README.md">
   <picture>
@@ -40,14 +228,16 @@ Reproduce: [examples/atp_synthase_motor/README.md](examples/atp_synthase_motor/R
   </picture>
 </a>
 
-The complete fourteen-subunit chaperonin provides a compartment for protein folding. This Rust
-Goodsell loop changes viewpoint only; it shows neither GroES nor a folding cycle.
-Try: "Rotate the complete GroEL assembly once, keeping its chain colors and a transparent background."
-Reproduce: [examples/groel_rotation/README.md](examples/groel_rotation/README.md) |
+The camera circles all fourteen GroEL subunits. The two rings stay fixed relative to each
+other. This view shows the folding compartment without GroES or a folding cycle.
+
+> "Rotate the complete GroEL assembly once, keeping its chain colors and a transparent background."
+
+[examples/groel_rotation/README.md](examples/groel_rotation/README.md) |
 [Transparent WebP](docs/screenshots/groel_rotation_alpha.webp) |
 [Static poster](docs/screenshots/groel_rotation_alpha_poster.webp).
 
-### Hexokinase: see the closure
+### Hexokinase closure
 
 <a href="examples/hexokinase_closure/README.md">
   <picture>
@@ -58,17 +248,19 @@ Reproduce: [examples/groel_rotation/README.md](examples/groel_rotation/README.md
   </picture>
 </a>
 
-Hexokinase's lobes close around glucose: a teaching illustration of induced fit. This Mol* loop
-interpolates experimental protein endpoints around a fixed, staged glucose
-pose; it is not a measured binding path or a catalytic cycle.
-Try: "Show hexokinase closing and reopening, with glucose visible through the surface."
-Reproduce: [examples/hexokinase_closure/README.md](examples/hexokinase_closure/README.md) |
+The lobes close and reopen around magenta glucose. Mol* shows an interpolation between
+two experimental protein structures with glucose held in a staged pose. The intermediate
+shapes illustrate induced fit. The animation cannot establish a binding path or reaction rate.
+
+> "Show hexokinase closing and reopening, with glucose visible through the surface."
+
+[examples/hexokinase_closure/README.md](examples/hexokinase_closure/README.md) |
 [Transparent WebP](docs/screenshots/hexokinase_closure_alpha.webp) |
 [Static poster](docs/screenshots/hexokinase_closure_alpha_poster.webp).
 
-All three transparent previews loop continuously over five seconds. Reduced-motion preferences
-select matching static posters; the poster links also work independently. Each clip keeps one
-fixed canvas and protein scale through the complete motion.
+All previews loop continuously and include static alternatives for browsers that request
+reduced motion. The [capture record](docs/active_plans/reports/atp_synthase_gallery.md)
+covers the framing and timing of these three examples.
 
 ### Appearance options
 
@@ -87,14 +279,11 @@ Choose spheres for atom detail or a smooth surface for overall shape.
     alt="Mol*: smooth molecular surface"></a>
 </p>
 
-In order: **Rust oxillustrate spheres** (canonical Goodsell), **Mol\* spheres**,
-**Mol\* smooth surface**. Blue protein, contrasting ligand and magnesium retain the example palette.
+From left to right, the views use Rust oxillustrate spheres, Mol\* spheres and a Mol\* smooth
+surface. Compare the ligand and magnesium in the
+[3N0G example](examples/appearance_3n0g/README.md).
 
-Reproduce: [examples/appearance_3n0g/README.md](examples/appearance_3n0g/README.md).
 <!-- screenshots:end -->
-
-The three README loops use 12 fps. See the [gallery capture record](docs/active_plans/reports/atp_synthase_gallery.md)
-for the framing and timing of these previews. The classroom gallery below uses longer clips.
 
 ## Quick start
 
@@ -134,17 +323,9 @@ Open `output/showcase/index.html` in a browser. Filter by topic, pause the group
 one molecule. Keep `output/quaternary/` beside `output/showcase/` because the gallery loads
 two clips from it. The pair also has a separate comparison at `output/quaternary/index.html`.
 
-- **Count chains.** Follow one color through a collagen-like triple helix and compare it with
-  hemoglobin's four chains in [examples/quaternary/README.md](examples/quaternary/README.md).
-- **Explore a pocket.** Compare trypsin, lysozyme and myoglobin as the camera rocks around
-  a selected site.
-- **Trace a strand.** Compare a DNA duplex with DNA wrapped around histones, then find the
-  pink anticodon and gold CCA end on folded tRNA.
-- **Inspect a single chain.** Look for ubiquitin's tail, the outline of GFP or exposed sulfur
-  atoms in crambin.
-
-These views show fixed structures at independent scales. The
-[collection verification](examples/showcase/README.md#verification-on-2026-12-23) covers Chrome
+See [examples/showcase/README.md](examples/showcase/README.md) for classroom questions
+and [examples/quaternary/README.md](examples/quaternary/README.md) for the two-structure
+comparison. The [collection verification](examples/showcase/README.md#verification-on-2026-12-23) covers Chrome
 playback. Test the clips in your presentation software before class. Earlier GroEL and ATP
 synthase MP4s played in Impress, while an animated WebP inserted as an image appeared blank
 in an earlier test. See [docs/tools/MEDIA.md](docs/tools/MEDIA.md).

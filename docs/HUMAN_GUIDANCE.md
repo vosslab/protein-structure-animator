@@ -41,6 +41,10 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - I want a dozen or more animations to show off the repository. Give each animation its own
   builder and put shared functions in a dedicated import package.
 - I handle Git and staging myself.
+- Show the animations directly in the README. I do not want a ZIP download or a showcase
+  that depends on the ignored output directory. Keep each file under 20 MiB.
+- Give each animation a distinct treatment. Consider the improvements in
+  `goodsell-oxillustrate-rs`.
 - Keep the library and builders in separate folders. The exam-formatting-tools repository is
   a useful example.
 - Keep the design simple. Add options, abstractions and permanent tests only for demonstrated

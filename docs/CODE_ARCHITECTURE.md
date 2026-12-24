@@ -18,7 +18,7 @@ function for each molecule.
   local MP4s. A single builder produces its own media without assembling either page.
 - [structures.py](../protein_animator/structures.py) checks the original file hash and
   selects atom rows with Biopython. [views.py](../protein_animator/views.py) creates the
-  native JSON scenes and invokes the external Rust renderer once per frame.
+  native JSON scenes and invokes the external Rust renderer for each view.
 - [native.py](../protein_animator/native.py) supplies NumPy rotation and framing math,
   SHA-256 hashing and Pillow canvas restoration. Both GroEL scripts also use it.
 - [delivery.py](../protein_animator/delivery.py) runs [tools/encode_loop.py](../tools/encode_loop.py)
@@ -36,7 +36,8 @@ function for each molecule.
    Hemoglobin and collagen use a different handoff. Their native scenes omit unwanted
    residues while the renderer reads the original files directly.
 3. The builder points the camera at benzamidine and offsets the viewing angle by 26 degrees.
-   A 22-degree swing to either side keeps the pocket visible. The atoms stay fixed.
+   `orbit` produces 160 views. A 22-degree swing to either side keeps the pocket visible.
+   The atoms stay fixed.
 4. The library starts from [oxillustrate.json](../examples/groel_rotation/oxillustrate.json).
    It sets a transparent background, atom rules, orientation and framing. Each rotation
    has determinant +1, preserving handedness. One origin, scale and depth cover the motion.
@@ -48,6 +49,18 @@ function for each molecule.
    at 16 fps. The library writes the saved hashes, selected atom count, crop, size and timing
    to `render.json`. Here the coordinate hash identifies `selected.cif`. The manifest
    identifies the deposit.
+
+## Revealing a buried feature
+
+A `View` holds camera angles and atom rules. For example, [build_dna.py](../builders/build_dna.py)
+changes the rules to move a pink highlight along the helix. Only the colors change along
+the sequence. The camera turns around fixed coordinates.
+
+[build_gfp.py](../builders/build_gfp.py) uses two renders per frame. The first shows the whole
+barrel. The second shows just residues 57-74. Both use the same origin, angle and scale.
+[views.py](../protein_animator/views.py) restores each layer to the native canvas before
+blending with premultiplied alpha. This keeps the segment in place while the barrel fades.
+Myoglobin, crambin and triose phosphate isomerase use the same method.
 
 ## Other animation paths
 

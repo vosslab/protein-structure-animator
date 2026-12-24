@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Triose phosphate isomerase dimer (1TIM)."""
 
+import math
 import pathlib
 
 import protein_animator.cli
@@ -11,8 +12,13 @@ import protein_animator.views as v
 def build(binary: pathlib.Path) -> None:
 	source, out, xyz, _ = structures.load('1TIM')
 	rules = v.chains([v.TEAL, v.VIOLET])
-	angles = v.upright(xyz)
-	v.render_views(binary, source, xyz, angles, rules, out, 160, 16)
+	views = v.orbit(v.upright(xyz, 24), rules, 160, swing=45)
+	# Alternate which subunit stays opaque to expose the same interface from both sides.
+	for i, view in enumerate(views):
+		phase = math.sin(math.tau * i / len(views))
+		chain = rules[0] if phase > 0 else rules[1]
+		view.reveal = ([chain], .82 * phase ** 2)
+	v.render_views(binary, source, xyz, views, out, 16)
 
 
 if __name__ == '__main__':

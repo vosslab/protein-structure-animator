@@ -14,7 +14,8 @@ def build(binary: pathlib.Path) -> None:
 	angles = v.face_site(xyz, data, ('BEN',))
 	# Look into the pocket throughout the swing, including its deepest angle.
 	angles[0] += 26
-	v.render_views(binary, source, xyz, angles, rules, out, 160, 16, swing=22)
+	views = v.orbit(angles, rules, 160, swing=22)
+	v.render_views(binary, source, xyz, views, out, 16)
 
 
 if __name__ == '__main__':

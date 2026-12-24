@@ -45,8 +45,10 @@ to their locations. Keep the two output directories side by side when copying th
 | `biochem_groel/` | Separate 20-second course rotation |
 
 Each classroom build contains `frames/`, `scenes/`, `render.json`, `poster.webp`,
-`animation.mp4`, `animation.webp` and `animation.gif`. Selected documentation assets live
-in [screenshots/](screenshots/) and beside the original examples.
+`animation.mp4`, `animation.webp` and `animation.gif`. The [README showcase](../README.md#twelve-structures-in-motion)
+loads its loops and reduced-motion stills from [screenshots/](screenshots/).
+[capture_readme_visuals.py](../devel/capture_readme_visuals.py) refreshes these assets
+from local frames. The 3N0G stills live beside their [example](../examples/appearance_3n0g/).
 
 ## Where to add work
 

@@ -34,24 +34,24 @@ dialog button{float:right}
 <body>
 <header><div><small>BIOL 301 &nbsp; / &nbsp; Biochemistry</small>
 <h1>Molecules in motion</h1></div><button id="motion">Pause all</button></header>
-Each view moves around a fixed structure. Sizes are scaled independently.
+The atoms stay fixed. Watch the camera, color and transparency change. Each view has its own scale.
 <nav aria-label="Filter animations"></nav>
 <main></main>
 <dialog><button id="close">Close</button><h2></h2><video muted loop playsinline controls></video><p></p></dialog>
 <script>
 const rows=[
  ['2HHB','Hemoglobin','Assembly','Follow the two blue alpha chains and two gold beta chains. Where can you see the burgundy hemes?'],
- ['1BKV','Collagen-like peptide','Assembly','Trace one chain through the triple helix. Can you predict where it will reappear?'],
- ['1TIM','Triose phosphate isomerase','Assembly','Find the interface between the two identical subunits. How much of each surface faces the other?'],
+ ['1BKV','Collagen-like peptide','Assembly','Trace one chain through the triple helix. Where do the pink hydroxyprolines cluster?'],
+ ['1TIM','Triose phosphate isomerase','Assembly','The identical subunits fade in turn. Where does one fit into the other?'],
  ['3PTB','Trypsin','Binding sites','How deeply does pink benzamidine sit in the pocket? A gold calcium ion is mostly hidden.'],
- ['1LYZ','Lysozyme','Binding sites','Find the two pink residues, Glu35 and Asp52. What shape does the surrounding surface make?'],
- ['1MBN','Myoglobin','Binding sites','Look for the burgundy heme. Compare its surroundings with those in hemoglobin.'],
- ['1BNA','B-DNA','DNA & RNA','Track the two strands along this short duplex. Can you distinguish the wider groove from the narrower one?'],
- ['1AOI','Nucleosome','DNA & RNA','Follow the orange and gold DNA strands around the histone core. Where do they enter and leave?'],
+ ['1LYZ','Lysozyme','Binding sites','Find pink Glu35 and gold Asp52. What shape does the surrounding surface make?'],
+ ['1MBN','Myoglobin','Binding sites','Watch the outer protein fade. Where is the gold iron atom in the burgundy heme?'],
+ ['1BNA','B-DNA','DNA & RNA','The pink band follows base pairs. Which two strands contribute to each pair?'],
+ ['1AOI','Nucleosome','DNA & RNA','Watch the orange and gold DNA tip into profile. How many wraps can you see?'],
  ['1EHZ','Phenylalanine tRNA','DNA & RNA','Find the pink anticodon and the gold CCA end. How far apart are they in the folded RNA?'],
- ['1UBQ','Ubiquitin','Single chains','Follow the gold tail, residues 71 to 76. Where does it extend beyond the compact fold?'],
- ['1GFL','Green fluorescent protein','Single chains','Trace the outline as the protein turns. Which dimension changes the least?'],
- ['1CRN','Crambin','Single chains','Gold marks sulfur atoms. Which ones can you see from the surface of this small protein?']
+ ['1UBQ','Ubiquitin','Single chains','Teal follows the sequence. Where does the gold tail, residues 71 to 76, leave the fold?'],
+ ['1GFL','Green fluorescent protein','Single chains','As the green barrel fades, where are the pink residues 65 to 67?'],
+ ['1CRN','Crambin','Single chains','Each disulfide pair has its own color. Which pairs look like one sphere from some angles?']
 ]
 const main=document.querySelector('main')
 const dialog=document.querySelector('dialog')

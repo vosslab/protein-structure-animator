@@ -24,19 +24,19 @@ authoritative code or contract document, rather than a person.
 
 ### Fixed-aspect README motion previews
 
-**Decision.** Present existing verified examples as continuous five-second WebP previews, each
-with one fixed aspect and a matching reduced-motion poster. Current tighter framing uses 4:3
-GroEL and 2:3 hexokinase/ATP synthase. Retain molecular proportions and downsize-only fixed framing.
+**Decision.** Embed continuous WebP loops in the [README](../README.md) with one fixed aspect
+and a matching reduced-motion poster per example. The classroom collection keeps its 10- and
+15-second timings. GroEL, hexokinase and ATP synthase use five-second previews.
 
-**Why.** The human requested looping examples and varied protein-appropriate canvas shapes, with
-exactly one aspect per video.
+**Why.** Readers can compare the structures without rendering local files. One crop per
+molecule fits both long helices and compact assemblies while preserving proportions.
 
-**Consequence.** The gallery derives lightweight presentation assets from existing native frames.
-Scientific motion and source coordinates stay owned by the original examples. Native transparent
-rerenders use separate generated directories; retain historical gallery assets and their receipts.
-The gallery itself adds no molecular or renderer capability claim.
+**Consequence.** The README owns its captions and links. The capture helper only updates images
+in [screenshots/](screenshots/), preserving the gallery when new examples are added.
+Keep local frames, scenes and full encodings under `output/`. Retain the original gallery
+assets and their capture records.
 
-**Owner.** [animation_gallery.md](archive/animation_gallery.md) and
+**Owner.** [MEDIA.md](tools/MEDIA.md) and
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py).
 
 ### Preserve native alpha and registration

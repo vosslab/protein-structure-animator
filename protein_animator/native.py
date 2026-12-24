@@ -47,7 +47,7 @@ def sha256(filename: pathlib.Path) -> str:
 
 
 #============================================
-def restore_canvas(filename: pathlib.Path, bounds_path: pathlib.Path, alpha: bool) -> None:
+def canvas_image(filename: pathlib.Path, bounds_path: pathlib.Path, alpha: bool) -> PIL.Image.Image:
 	"""Reinsert the native trimmed pixels at their original raster position."""
 	bounds = json.loads(bounds_path.read_text())
 	canvas = tuple(bounds['canvas'])
@@ -61,4 +61,10 @@ def restore_canvas(filename: pathlib.Path, bounds_path: pathlib.Path, alpha: boo
 		frame = PIL.Image.new('RGBA' if alpha else 'RGB', canvas, background)
 		# No mask: copying straight RGBA preserves the native coverage exactly.
 		frame.paste(image.convert('RGBA'), (left, top))
-		frame.save(filename, dpi=(300, 300))
+	return frame
+
+
+#============================================
+def restore_canvas(filename: pathlib.Path, bounds_path: pathlib.Path, alpha: bool) -> None:
+	frame = canvas_image(filename, bounds_path, alpha)
+	frame.save(filename, dpi=(300, 300))

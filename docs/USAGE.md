@@ -1,6 +1,7 @@
 # Building teaching animations
 
-Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root and set `illustrate`
+Watch the [twelve examples](../README.md#twelve-structures-in-motion) directly in the README.
+To render them, start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root and set `illustrate`
 to your native executable. The commands below assume the classroom inputs are in
 `output/inputs/`. Run `bash examples/showcase/download_inputs.sh` to fetch missing files.
 
@@ -27,7 +28,8 @@ ten seconds. The other files in that directory serve different purposes.
 [examples/showcase/README.md](../examples/showcase/README.md) pairs every builder with its
 PDB ID. Substitute the script you want. Hemoglobin and collagen write to
 `output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other ten use
-`output/showcase/<ID>/`. Rebuilding a clip replaces its generated media.
+`output/showcase/<ID>/`. Rebuilding a clip replaces its generated media. A shorter
+rebuild removes surplus numbered frames and scene files from the previous render.
 
 If the input or renderer changes during frame rendering, the builder stops before
 encoding. Rerun that builder once both files are stable.
@@ -42,15 +44,16 @@ source source_me.sh && python3 -m examples.showcase.render --illustrate "$illust
 ```
 
 Open `output/showcase/index.html`. Select **Binding sites** and **Pause all**. Choose
-**Enlarge** to scrub through one clip. Can students tell which pink highlight is a bound
-ligand and which marks two residues of the protein?
+**Enlarge** to scrub through one clip. Which pink highlight is a bound ligand? Which
+belongs to the protein itself?
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
 [![Paused binding-site gallery showing trypsin, lysozyme and myoglobin](screenshots/showcase_binding_sites.webp)](screenshots/showcase_binding_sites.webp)
 <!-- screenshots:end -->
 
 [Enlarge the comparison](screenshots/showcase_binding_sites.webp). Trypsin shows bound
-benzamidine. Lysozyme highlights Glu35 and Asp52. Myoglobin shows heme in burgundy.
+benzamidine. Lysozyme highlights Glu35 in pink and Asp52 in gold. Myoglobin fades to
+show the gold iron atom in a burgundy heme.
 The gallery starts paused if your browser requests reduced motion.
 
 To compare hemoglobin with collagen, open `output/quaternary/index.html`. To build
@@ -63,7 +66,10 @@ In [build_trypsin.py](../builders/build_trypsin.py), `face_site` aims at benzami
 in degrees on each side. For a smaller arc, try `swing=12` and rerun just that script.
 Check the ligand at both extremes and watch the loop restart. A wider swing can hide it.
 
-For a full turn, see [build_dna.py](../builders/build_dna.py). It omits `swing`.
+For a full turn, see [build_hemoglobin.py](../builders/build_hemoglobin.py). It omits `swing`.
+For a moving highlight, see how [build_dna.py](../builders/build_dna.py) colors paired
+nucleotides. [build_gfp.py](../builders/build_gfp.py) fades the barrel by blending in
+a second view of the central segment from exactly the same angle.
 Keep molecule-specific choices in the builder. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md)
 explains the shared rendering steps and how to add an example. [MEDIA.md](tools/MEDIA.md)
 covers checking or encoding existing frames.

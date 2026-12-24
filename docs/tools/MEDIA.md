@@ -16,7 +16,8 @@ supply `--count` and `--fps` automatically.
 | --- | --- | --- | --- |
 | ATP synthase, hexokinase or short GroEL | 125 | 25 | 5 seconds |
 | Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
-| Hemoglobin and collagen in `output/quaternary/` | 300 | 20 | 15 seconds |
+| Hemoglobin in `output/quaternary/2HHB/` | 150 | 10 | 15 seconds |
+| Collagen-like peptide in `output/quaternary/1BKV/` | 300 | 20 | 15 seconds |
 
 The first command prints the validated width and height without writing media.
 The other two re-encode trypsin and GroEL. Encoding replaces the media in the frame
@@ -48,7 +49,7 @@ identity at fully transparent pixels is not promised for native sources.
 
 Transparent source examples use `output/groel_rotation_alpha/frames` and
 `output/hexokinase_closure_alpha/frames`; ATP uses `output/atp_synthase_motor/frames`.
-The three README loops each use 60 samples totaling five seconds at 12 fps average, quality-90 color and exact
+These three README loops each use 60 samples totaling five seconds at 12 fps average, quality-90 color and exact
 source alpha. Fixed canvases are 480 x 720 ATP, 640 x 480 GroEL and 360 x 540 hexokinase. See
 [atp_synthase_gallery.md](../active_plans/reports/atp_synthase_gallery.md) for crops and checks.
 A preview uses one union crop across the full motion, including outlines and labels, with one
@@ -57,10 +58,26 @@ coverage. Inspect all decoded frames and composites over light
 and dark backgrounds. Actual browser motion, reduced-motion fallback and replay remain separate
 acceptance checks; a synthetic codec pass does not establish them.
 
-The [trypsin preview](../../examples/showcase/README.md#look-inside-a-pocket) uses every
-other frame at half size, giving 80 frames at 8 fps. The classroom gallery itself plays
-the full MP4s. See the [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)
-for the measured durations and Chrome results.
+## Refresh the README loops
+
+Run the [classroom build](../USAGE.md#compare-several-molecules) first. With `cwebp` on
+your path, run the capture helper at the checkout root.
+
+```bash
+source source_me.sh && python3 devel/capture_readme_visuals.py
+```
+
+[capture_readme_visuals.py](../../devel/capture_readme_visuals.py) refreshes the available
+loops and reduced-motion stills in [screenshots/](../screenshots/). It leaves the Markdown
+and previews without local sources alone. The [twelve classroom loops](../../README.md#twelve-structures-in-motion)
+use the builders' existing crops, scaled to fit within 192 x 192 pixels. Hemoglobin keeps
+every frame. The other eleven use every second frame. This preserves each loop's
+duration at 8 or 10 fps. A selected frame shows
+the feature in the reduced-motion view, even when the first frame hides it.
+
+The [classroom gallery](../../examples/showcase/README.md) plays the full MP4s. Keep each
+showcase file under 20 MiB. The [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)
+records the media and playback checks.
 
 Keep the input frames and native sessions until delivery and reproduction checks pass.
 Modern FFmpeg versions can differ in animated WebP decoding; Pillow is also used to inspect frame

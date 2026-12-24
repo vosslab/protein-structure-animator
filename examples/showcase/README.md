@@ -1,8 +1,10 @@
 # Molecules in motion
 
-Use the gallery to ask students what stays hidden in a single view. Filter by topic, pause the
-group or enlarge a molecule and scrub through its turn. The structures have independent scales.
-All twelve clips change viewpoint only. They show no folding, binding event or measured kinetics.
+[Watch the twelve loops](../../README.md#twelve-structures-in-motion) and ask students
+what a single view hides. In the local gallery, filter by topic, pause the group or enlarge
+a molecule and scrub through its motion. The structures have independent scales. Cameras,
+colors and opacity change while coordinates stay fixed. No clip models a binding event,
+a folding pathway or measured kinetics.
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
 [![Twelve labeled structure posters grouped by assembly, binding sites, DNA and RNA, and single chains](../../docs/screenshots/showcase_overview.webp)](../../docs/screenshots/showcase_overview.webp)
@@ -15,13 +17,13 @@ All twelve clips change viewpoint only. They show no folding, binding event or m
 <a href="../../docs/screenshots/trypsin_demo.webp">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/screenshots/trypsin_poster.webp">
-    <img src="../../docs/screenshots/trypsin_demo.webp" width="271"
+    <img src="../../docs/screenshots/trypsin_demo.webp" width="192"
       alt="Blue trypsin turns to reveal more and then less of pink benzamidine in the pocket">
   </picture>
 </a>
 
 The camera rocks around trypsin. Pink benzamidine stays bound even when the protein hides
-part of it. This ten-second preview uses every other source frame at half size.
+part of it. This ten-second preview uses every other source frame.
 [Static poster](../../docs/screenshots/trypsin_poster.webp)
 <!-- screenshots:end -->
 
@@ -55,23 +57,36 @@ packaging in Lecture 18, GFP and tRNA in Lecture 21, and ubiquitin in Lecture 25
 Biochemistry Lectures 3e and 7c connect the hemoglobin tetramer to a comparison with
 myoglobin. Try the questions below with the gallery paused, then play to check predictions.
 
-The camera rocks around a site for trypsin, lysozyme and myoglobin. The other nine views
-make a full turn.
+Biochemistry Lecture 2e also asks which amino acid can form a disulfide bond.
+Try the crambin view before naming cysteine.
 
 | Builder | PDB | Ask the class |
 | --- | --- | --- |
 | [build_hemoglobin.py](../../builders/build_hemoglobin.py) | [2HHB](https://www.rcsb.org/structure/2HHB) | As the four chains turn, where do the burgundy hemes come into view? |
-| [build_collagen.py](../../builders/build_collagen.py) | [1BKV](https://www.rcsb.org/structure/1BKV) | Where will one chain reappear after it passes behind the other two? |
-| [build_isomerase.py](../../builders/build_isomerase.py) | [1TIM](https://www.rcsb.org/structure/1TIM) | Where do the teal and violet copies of the same protein meet? |
-| [build_lysozyme.py](../../builders/build_lysozyme.py) | [1LYZ](https://www.rcsb.org/structure/1LYZ) | What shape surrounds the two pink residues, Glu35 and Asp52? |
+| [build_collagen.py](../../builders/build_collagen.py) | [1BKV](https://www.rcsb.org/structure/1BKV) | Where do the pink hydroxyprolines cluster along the triple helix? |
+| [build_isomerase.py](../../builders/build_isomerase.py) | [1TIM](https://www.rcsb.org/structure/1TIM) | As the two copies fade in turn, which parts interlock? |
+| [build_lysozyme.py](../../builders/build_lysozyme.py) | [1LYZ](https://www.rcsb.org/structure/1LYZ) | What shape surrounds pink Glu35 and gold Asp52? |
 | [build_trypsin.py](../../builders/build_trypsin.py) | [3PTB](https://www.rcsb.org/structure/3PTB) | Which angle reveals the most pink benzamidine? Can you spot the gold calcium? |
-| [build_myoglobin.py](../../builders/build_myoglobin.py) | [1MBN](https://www.rcsb.org/structure/1MBN) | How much of the burgundy heme can you see compared with hemoglobin? |
-| [build_dna.py](../../builders/build_dna.py) | [1BNA](https://www.rcsb.org/structure/1BNA) | Where do the two strands of this 12-base-pair duplex form a wider groove? |
-| [build_nucleosome.py](../../builders/build_nucleosome.py) | [1AOI](https://www.rcsb.org/structure/1AOI) | Where do the orange and gold DNA strands enter and leave the histone core? |
+| [build_myoglobin.py](../../builders/build_myoglobin.py) | [1MBN](https://www.rcsb.org/structure/1MBN) | Where is the gold iron atom when you see the burgundy heme face-on? |
+| [build_dna.py](../../builders/build_dna.py) | [1BNA](https://www.rcsb.org/structure/1BNA) | As the band moves along 12 base pairs, where do you see a wider groove? |
+| [build_nucleosome.py](../../builders/build_nucleosome.py) | [1AOI](https://www.rcsb.org/structure/1AOI) | When the disc tips on edge, how many DNA wraps can you distinguish? |
 | [build_trna.py](../../builders/build_trna.py) | [1EHZ](https://www.rcsb.org/structure/1EHZ) | Where is the pink anticodon (34-36) relative to the gold CCA end (74-76)? |
-| [build_ubiquitin.py](../../builders/build_ubiquitin.py) | [1UBQ](https://www.rcsb.org/structure/1UBQ) | Where does the gold tail (71-76) extend beyond the rest of the protein? |
-| [build_gfp.py](../../builders/build_gfp.py) | [1GFL](https://www.rcsb.org/structure/1GFL) | As the green barrel turns, does its height or width change more? |
-| [build_crambin.py](../../builders/build_crambin.py) | [1CRN](https://www.rcsb.org/structure/1CRN) | Which gold sulfur atoms disappear as the structure turns? |
+| [build_ubiquitin.py](../../builders/build_ubiquitin.py) | [1UBQ](https://www.rcsb.org/structure/1UBQ) | Where does the teal sequence trace meet the gold tail (71-76)? |
+| [build_gfp.py](../../builders/build_gfp.py) | [1GFL](https://www.rcsb.org/structure/1GFL) | Where do the pink residues 65-67 sit relative to the green barrel? |
+| [build_crambin.py](../../builders/build_crambin.py) | [1CRN](https://www.rcsb.org/structure/1CRN) | When do two sulfur atoms of one color appear to overlap? |
+
+## How to read the highlights
+
+- **Sequence.** The B-DNA highlight follows paired residues `n` and `25 - n` on the
+  antiparallel strands. On ubiquitin, teal advances from residue 1 toward 70 and retreats.
+  The gold tail stays in place. These color changes are reading aids.
+- **Depth.** Myoglobin, GFP, crambin and isomerase use a second render of the highlighted
+  atoms from the same viewpoint. Blending the two images reveals heme, GFP's central
+  segment, the disulfides or one subunit. In myoglobin the camera moves from the exposed
+  heme edge to a view along the normal to its four nitrogen atoms.
+- **Pairs.** Crambin's deposit lists three disulfides. Gold marks Cys3-Cys40, pink marks
+  Cys4-Cys32 and teal marks Cys16-Cys26. Smaller sulfur spheres help separate the two
+  partners in each pair. The background protein stays translucent.
 
 ## Coordinate review
 
@@ -81,9 +96,10 @@ positive-occupancy rows and omit waters. [structures.py](../../protein_animator/
 compares every field of the selected atom table after writing and reloading `selected.cif`.
 
 - 1GFL uses the Q80R construct, chain A alone. Chain B forms a separate assembly. Residues
-  231-238 are unobserved in A. The view shows no emission or chromophore chemistry.
+  231-238 are unobserved in A. The central segment spans 57-74, with Ser65, Tyr66 and
+  Gly67 shown in pink as represented in the deposit. No emission or chemistry is modeled.
 - 3PTB omits 86 zero-occupancy atoms. 1LYZ has no bound substrate. 1MBN retains the
-  deposited OH group in gold.
+  deposited OH group in teal in the full view. The second layer shows heme alone.
 - 1AOI shows DNA chains I and J around eight histones. It lacks 31 residues across A, B,
   C and G. The builder omits six Mn ions. 1EHZ retains modified nucleotides and omits
   six Mg and three Mn ions.
@@ -96,18 +112,22 @@ compares every field of the selected atom table after writing and reloading `sel
 - The native renderer read original or reimported atom tables. Selected atom counts were
   4,556 (2HHB), 563 (1BKV), 3,740 (1TIM), 1,001 (1LYZ), 1,553 (3PTB), 1,260 (1MBN),
   486 (1BNA), 12,366 (1AOI), 1,652 (1EHZ), 602 (1UBQ), 1,825 (1GFL) and 327 (1CRN).
-- Reviewed intermediate views and seam differences. The first trypsin swing hid benzamidine.
-  Offsetting the camera by 26 degrees and reducing the swing to 22 degrees each way kept
-  pink visible throughout. Calcium and crambin sulfur can disappear behind other atoms.
-- Decoded all MP4s. The pair has 300 frames at 20 fps, the others 160 at 16 fps.
-  GIF and WebP have continuous-loop flags and the same frame counts. Measured durations were
-  15 seconds for the pair and 10 seconds for the others (9.999 seconds for their WebPs).
-  The decoded WebPs retained transparent corners.
-- Compared five fresh native renders per builder with the corresponding source frames,
-  including first and last. All 60 matched. A separate run of the collection command
-  rendered and encoded all 2,200 frames. The external executable changed while crambin
-  was encoding. Rebuilding that clip with a stable copy reproduced its frames and media.
-  Each build now checks the input and executable hashes before and after rendering.
-- Chrome played all twelve MP4s from a copy containing just the gallery pages and media.
-  Checked pause, all four filters, enlargement, resume and the reduced-motion start.
-  All 48 local media paths resolved. Impress playback of this collection remains untested.
+- Checked the selected atom tables against the deposits. The three sulfur pairs matched
+  the recorded disulfides at 2.004, 2.035 and 2.051 angstroms. Each highlighted DNA pair
+  combined complementary bases on opposite strands.
+- Compared adaptive and reference outlines on trypsin, crambin, hemoglobin and the nucleosome.
+  Used the updated Rust default for all twelve. The first trypsin swing hid benzamidine.
+  A 26-degree offset and a 22-degree swing kept pink visible. Shifting the lysozyme camera
+  kept both Glu35 and Asp52 visible. Calcium can still disappear behind trypsin.
+- Rendered all 2,050 frames with a single Rust executable. Five fresh renders per builder,
+  including the first and last views, matched the corresponding saved frames. The builders
+  check input and executable hashes around rendering.
+- Decoded every MP4, GIF and WebP and inspected intermediate frames and loop seams.
+  Hemoglobin uses 150 frames at 10 fps and collagen uses 300 at 20 fps, both for 15 seconds.
+  The other ten use 160 frames at 16 fps for 10 seconds (9.999 seconds in WebP). GIFs and
+  WebPs loop continuously. WebPs retained transparent margins. All 48 classroom media files
+  were under 20 MiB.
+- Chrome played all twelve local MP4s. Checked pause, four filters, enlargement, resume
+  and reduced-motion start. On a local rendering of the README, the twelve classroom
+  previews and three earlier loops continued past their first cycle. Reduced motion
+  selected stills. Impress playback of the classroom clips remains untested.
