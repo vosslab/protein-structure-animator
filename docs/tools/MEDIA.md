@@ -22,6 +22,7 @@ supply `--count` and `--fps` automatically.
 | Replication termination | 320 | 20 | 16 seconds |
 | Human Top1 type IB companion | 360 | 20 | 18 seconds |
 | Replication series film | 2,240 | 20 | 112 seconds |
+| Replication protein-only reel | 800 | 20 | 40 seconds |
 | ATP synthase, hexokinase or short GroEL | 125 | 25 | 5 seconds |
 | Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
 | Hemoglobin in `output/quaternary/2HHB/` | 150 | 10 | 15 seconds |
@@ -29,7 +30,7 @@ supply `--count` and `--fps` automatically.
 | [Nine capsid tours](../../examples/showcase/CAPSIDS.md) and their synchronized comparison | 240 each | 20 | 12 seconds each |
 
 The first command prints the validated width and height without writing media.
-The other two re-encode trypsin and GroEL. Encoding replaces the media in the frame
+The other two re-encode trypsin and GroEL. By default, encoding replaces the media in the frame
 directory's parent.
 
 ```bash
@@ -39,8 +40,14 @@ source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillu
 ```
 
 The standalone encoder writes H.264 MP4 with yuv420p and faststart, animated WebP,
-palette GIF and a static WebP poster. `--poster-frame` selects the zero-based source PNG used for
-the poster and defaults to frame 0. Replication builders pass their selected teaching frame, so
+palette GIF and a static WebP poster. It uses the names `animation.mp4`, `animation.webp`,
+`animation.gif` and `poster.webp` by default. Set `--output-stem` to a destination path without
+an extension to choose a different directory and basename. The encoder appends `.mp4`, `.webp`,
+`.gif` and `_poster.webp` to that stem. The capsid builders use this option for the numbered files
+in `output/showcase/capsids/`.
+
+`--poster-frame` selects the zero-based source PNG used for the poster and defaults to frame 0.
+Replication builders pass their selected teaching frame, so
 their static delivery matches the SVG fallback and reduced-motion view. GIF and WebP request
 continuous looping.
 Enable repeat in the MP4 player. For the separate 20-second GroEL course version,
@@ -51,6 +58,9 @@ Use `--image-max-side` to reduce the file size of animated WebP and GIF download
 It fits both inside the pixel limit, preserving aspect ratio up to even-pixel rounding
 and keeping the source frame rate. Capsid builders use `--image-max-side 420` at 20 fps.
 The MP4 and poster keep the full frame dimensions for the gallery and slides.
+
+The chaptered MP4s use a keyframe at each chapter start. See the
+[chaptered film workflow](ANIMATION_BUILDERS.md#stage-a-mechanism).
 
 ## Transparency and previews
 
@@ -89,16 +99,18 @@ source source_me.sh && python3 devel/capture_readme_visuals.py
 ```
 
 [capture_readme_visuals.py](../../devel/capture_readme_visuals.py) refreshes the available
-loops and reduced-motion stills in [screenshots/](../screenshots/). It leaves the Markdown
+loops and reduced-motion stills in [animations/](../animations/). It leaves the Markdown
 and previews without local sources alone. The [twelve classroom loops](../../README.md#twelve-structures-in-motion)
 use the builders' existing crops, scaled to fit within 192 x 192 pixels. Hemoglobin keeps
 every frame. The other eleven use every second frame. This preserves each loop's
 duration at 8 or 10 fps. A selected frame shows
 the feature in the reduced-motion view, even when the first frame hides it.
 
-Each capsid README loop fits within 336 x 336 pixels and samples every second frame at 10 fps.
-The all-nine README preview samples `output/showcase/capsids.mp4` at 10 fps and scales its
-1920 x 1080 layout to 1152 x 648. Each reduced-motion still shows the opening fivefold view.
+The [capsid README pairs](../animations/capsids/) use the same numbered stems as the individual
+tours, with `_demo.webp` and `_poster.webp` suffixes. Each loop fits within 336 x 336 pixels and
+samples every second frame at 10 fps. The all-nine `capsid_comparison_demo.webp` samples
+`output/showcase/capsids.mp4` at 10 fps and scales its 1920 x 1080 layout to 1152 x 648.
+Each reduced-motion still shows the opening fivefold view.
 
 The eight [replication previews](../../README.md#opening-the-replication-origin) include seven
 bacterial chapters and a separate human Top1 comparison. They keep the full diagrams at 896 x 448

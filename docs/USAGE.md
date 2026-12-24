@@ -8,7 +8,7 @@ Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root. Run
 
 ## Render one animation
 
-Each file in [builders/](../builders/) runs on its own. For example, use
+Run an individual animation script from [builders/](../builders/). Use
 [build_trypsin.py](../builders/build_trypsin.py) to look into a binding pocket.
 
 ```bash
@@ -24,7 +24,7 @@ ten seconds. The other files in that directory serve different purposes.
 | `animation.webp` | Transparent browser loop at quality 95 |
 | `animation.gif` | Loop on white with a limited palette |
 | `poster.webp` | Transparent selected teaching frame for a static slide |
-| `render.json` | Source and executable hashes, atom count, crop, dimensions and timing |
+| `render.json` | Deposit, native input and executable identities, atom count, crop, dimensions and timing |
 
 In LibreOffice Impress, insert one MP4 per slide. Only the first movie played when we
 put all twelve on one slide. Use the [browser gallery](#compare-several-molecules) for
@@ -33,9 +33,11 @@ side-by-side motion. See the [playback notes](tools/MEDIA.md#check-each-delivery
 [examples/showcase/README.md](../examples/showcase/README.md) lists the original twelve builders
 and [CAPSIDS.md](../examples/showcase/CAPSIDS.md) lists the nine capsid builders.
 Substitute the script you want. Hemoglobin and collagen write to
-`output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other nineteen use
-`output/showcase/<ID>/`. Rebuilding a clip replaces its generated media. A shorter
-rebuild removes surplus numbered frames and scene files from the previous render.
+`output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other ten in the original
+gallery use `output/showcase/<ID>/`. Each capsid keeps its frames, scenes and render record in
+`output/showcase/<ID>/` and writes its [numbered media](#compare-the-nine-capsids) separately.
+Rebuilding a clip replaces its generated media. A shorter rebuild removes surplus numbered frames
+and scene files from the previous render.
 
 If the input or renderer changes during frame rendering, the builder stops before
 encoding. Rerun that builder once both files are stable.
@@ -54,10 +56,10 @@ chapters make the film. `output/replication_top1/` holds the 18-second type IB c
 Each delivery folder contains its animated SVG, MP4, WebP, GIF, poster, editable stills, native
 pose SVGs and `render.json`. Coordinate-motion chapters also contain generated C-alpha `.cif`
 samples. `render.json` records the original source hashes, registration or hinge settings, and the
-sample hashes and frame use; it does not replace the native inputs. The replication poster uses
-the same selected teaching frame as its SVG fallback. Run an individual builder when revising one
-lesson. The [replication teaching guide](../examples/replication/README.md) gives the sequence,
-teaching prompts and structural limits. [STRUCTURES.md](../examples/replication/STRUCTURES.md)
+sample hashes and frame use. Each builder's `CHAPTER` sets its still times in seconds and
+chooses the still for both the poster and the SVG fallback. Run an individual builder when
+revising one lesson. See the sequence, teaching prompts and structural limits in the
+[replication teaching guide](../examples/replication/README.md). [STRUCTURES.md](../examples/replication/STRUCTURES.md)
 records the selected deposits and omissions.
 
 Optionally, build the protein-only reel from the same sources after the chaptered sequence.
@@ -107,6 +109,10 @@ Choose **Watch all capsids together** for one video that keeps all nine views on
 same frame. For a slide deck, insert `output/showcase/capsids.mp4` as a single movie or
 use `output/showcase/capsids_poster.webp` as a still.
 
+Each individual tour uses a stem in `output/showcase/capsids/` that combines its triangulation
+number, short name and PDB ID. For example, HK97 uses `T07_HK97_1OHG` and STIV uses
+`pT31_STIV_3J31`. Add `.mp4`, `.webp` or `.gif` for a loop, or `_poster.webp` for the static view.
+
 To build just the nine tours, their gallery and the comparison movie and poster, use the same
 [SVG label tools](INSTALL.md#svg-tools-for-capsid-labels) and run this command.
 
@@ -124,10 +130,9 @@ In [build_trypsin.py](../builders/build_trypsin.py), `face_site` aims at benzami
 in degrees on each side. For a smaller arc, try `swing=12` and rerun just that script.
 Check the ligand at both extremes and watch the loop restart. A wider swing can hide it.
 
-For a full turn, see [build_hemoglobin.py](../builders/build_hemoglobin.py). It omits `swing`.
-For a moving highlight, see how [build_dna.py](../builders/build_dna.py) colors paired
-nucleotides. [build_gfp.py](../builders/build_gfp.py) fades the barrel by blending in
-a second view of the central segment from exactly the same angle.
-Keep molecule-specific choices in the builder. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md)
-explains the shared rendering steps and how to add an example. [MEDIA.md](tools/MEDIA.md)
-covers checking or encoding existing frames.
+Omit `swing` for a full turn, as in [build_hemoglobin.py](../builders/build_hemoglobin.py).
+For a camera that eases toward a target and back, see `return_views` in
+[build_nucleosome.py](../builders/build_nucleosome.py). Each builder sets its own colors
+and camera angles. The gallery scene defaults are in [views.py](../protein_animator/views.py).
+The [animation builder recipes](tools/ANIMATION_BUILDERS.md) cover atom rules, reveals and whole
+scenes. For checking or encoding existing frames, see [MEDIA.md](tools/MEDIA.md).

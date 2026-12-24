@@ -9,8 +9,9 @@ binding or conformational change. Watch the [two loops in the README](../../READ
 ## Molecular selections
 
 Both original mmCIF files specify assembly 1 by identity. The renderer reads them directly.
-Each builder checks its input hash before applying the reviewed selections. Neither record
-lists alternate atom positions or flagged mutations. Missing coordinates stay missing.
+Each builder validates its input before applying the reviewed selections, records the source
+hash and checks that the input stayed stable during rendering. Neither inspected record lists
+alternate atom positions or flagged mutations. Missing coordinates stay missing.
 
 - [Human deoxyhemoglobin, 2HHB](https://www.rcsb.org/structure/2HHB) has alpha chains A and C
   (blue, 141 residues each) and beta chains B and D (gold, 146 each). Keep 4,384 protein atoms
@@ -26,7 +27,7 @@ lists alternate atom positions or flagged mutations. Missing coordinates stay mi
 ## Render the pair
 
 Follow [INSTALL.md](../../docs/INSTALL.md) and set `illustrate` to the renderer's path.
-The shared downloader fetches missing inputs for all twelve classroom examples. These
+The shared downloader fetches missing inputs for the gallery and replication series. These
 commands run just [build_hemoglobin.py](../../builders/build_hemoglobin.py) and
 [build_collagen.py](../../builders/build_collagen.py) from the repository root.
 

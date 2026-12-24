@@ -21,8 +21,10 @@ import PIL.Image
 import PIL.features
 
 # local repo modules
-import builders.build_capsid_comparison
+import builders.capsid_catalog as capsid_catalog
+import builders.molecule_catalog as molecule_catalog
 import examples.replication.render
+import protein_animator.capsids as capsids
 
 # ASVS 5.3.2: generated paths are fixed relative to this repository.
 ROOT = pathlib.Path(subprocess.run(
@@ -90,36 +92,24 @@ def classroom_previews(work: pathlib.Path) -> None:
 		name = 'replication_' + short_name
 		classroom_preview(work, name, name, None)
 	classroom_preview(work, 'replication/closeups', 'replication_closeups', None, frame_digits=4)
-	for folder, name, still in (
-		("quaternary/2HHB", "hemoglobin", 38),
-		("quaternary/1BKV", "collagen", 75),
-		("showcase/1TIM", "isomerase", 14),
-		("showcase/3PTB", "trypsin", 0),
-		("showcase/1LYZ", "lysozyme", 23),
-		("showcase/1MBN", "myoglobin", 35),
-		("showcase/1BNA", "dna", 37),
-		("showcase/1AOI", "nucleosome", 10),
-		("showcase/1EHZ", "trna", 0),
-		("showcase/1UBQ", "ubiquitin", 20),
-		("showcase/1GFL", "gfp", 40),
-		("showcase/1CRN", "crambin", 10),
-	):
-		classroom_preview(work, folder, name, still)
+	for molecule in molecule_catalog.MOLECULES:
+		folder = molecule.output_directory.relative_to(ROOT / "output").as_posix()
+		classroom_preview(work, folder, molecule.preview_stem, molecule.preview_sample)
 
 
 #============================================
 def capsid_previews(work: pathlib.Path) -> None:
 	"""Capture the individual capsid loops and the synchronized comparison."""
-	for builder in builders.build_capsid_comparison.TOURS:
-		capsid = builder.CAPSID
-		classroom_preview(work, "showcase/" + capsid.code, capsid.media_path.as_posix(), 0, size=(336, 336))
+	for capsid in capsid_catalog.CAPSIDS:
+		classroom_preview(work, "showcase/" + capsid.code, capsid.media_path.as_posix(), 0,
+			size=(336, 336))
 	capsid_comparison_preview(work)
 
 
 #============================================
 def capsid_comparison_preview(work: pathlib.Path) -> None:
-	"""Sample the 20 fps comparison movie at 10 fps from its opening frame."""
-	movie = ROOT / "output/showcase/capsids.mp4"
+	"""Sample the comparison movie at 10 fps from its opening frame."""
+	movie = capsids.OUT / "capsids.mp4"
 	if not movie.is_file():
 		return
 	fps = 10

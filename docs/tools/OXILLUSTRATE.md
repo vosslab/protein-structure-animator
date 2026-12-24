@@ -18,8 +18,9 @@ For the classroom inputs, run one builder from the project root.
 source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
-The [original twelve gallery builders](../../README.md#twelve-structures-in-motion) use the
-renderer's default style. The build used here draws SVG with ambient lighting
+The [original twelve gallery builders](../../README.md#twelve-structures-in-motion) use
+shared scene settings from [views.py](../../protein_animator/views.py) with native outline
+defaults. The build used here draws SVG with ambient lighting
 and hierarchical outlines, then rasterizes the result internally for PNG frames.
 Earlier builds used adaptive Goodsell outlines. The executable hash in `render.json`
 identifies the build used.
@@ -39,9 +40,10 @@ by mmCIF label chain. Other builders, such as trypsin, hand off a generated
 `selected.cif`. Each capsid retains its native scene and crop metadata for replay.
 
 The [capsid build commands](../../examples/showcase/CAPSIDS.md#build-the-comparison)
-produce nine native tours, including three pseudo-T shells, and a synchronized 1080p
-comparison MP4 in a 3-by-3 grid. The comparison reuses the PNG frames and adds labels
-with `rsvg-convert`.
+produce nine native tours, including three pseudo-T shells, and a synchronized 1080p comparison
+MP4 in a 3-by-3 grid. The individual tours write numbered delivery files in
+`output/showcase/capsids/`, with frames, scenes and `render.json` in the PDB ID directories.
+The comparison reuses those PNG frames and adds labels with `rsvg-convert`.
 
 ## Vector illustrations
 
@@ -117,9 +119,10 @@ varies per frame; equal front/back lightness of 1 disables that fog while retain
 native identities, coordinate fidelity and all-frame geometry. Visual and playback evidence are
 separate.
 
-The 1OEL input already contains the complete fourteen-chain assembly; do not expand it twice.
-Keep original structural inputs unchanged and retain their hashes. Per-frame native JSON scenes
-are editable replay sources, distinct from Mol* `.molj` plugin state.
+The GroEL scene uses `assembly: null` for the already-expanded fourteen-chain input.
+Keep the original structural files and their hashes. Both GroEL turns and the gallery save
+editable per-frame JSON scenes and use the same native framing and crop helpers.
+[native.py](../../protein_animator/native.py)
 
 Historical commands and measured render/replay evidence are recorded in
 [oxillustrate_render.md](../active_plans/reports/oxillustrate_render.md). The observed version was
@@ -142,16 +145,17 @@ for this integration. Fresh specification, quality and integration review remain
 
 The [ATP example](../../examples/atp_synthase_motor/README.md) retains full and display-cutaway
 mmCIF handoffs, native protein pixels and labels/membrane context on one 480 x 720 RGBA canvas.
-Its camera determinant is +1, preserving molecular handedness. A reflected camera can preserve
-distances while mirroring molecules. See
+The staging basis is fitted from the deposited c-ring, F1 head and subunit a. The camera determinant
+is +1, preserving molecular handedness. A reflected camera can preserve distances while mirroring
+molecules. See
 [atp_synthase_render.md](../active_plans/reports/atp_synthase_render.md) and
 [atp_synthase_science_verification.md](../active_plans/reports/atp_synthase_science_verification.md).
 
-Current [atp_synthase_replay.md](../active_plans/reports/atp_synthase_replay.md) separately records
-local fresh-process reproduction of the ATP delivery and both native-alpha source sequences from
-preserved inputs. Scientific handoffs, frames, ATP media and gallery reproduce exactly; elapsed
-metadata, appended logs, generated Mol* state and independent diagnostics have explicit limits.
-This is not clean-install or cross-platform pixel-identity evidence.
+[atp_synthase_replay.md](../active_plans/reports/atp_synthase_replay.md) separately records a local
+fresh-process replay of the ATP delivery and both native-alpha source sequences from preserved
+inputs. Scientific handoffs, frames, ATP media and the gallery reproduced exactly in that run.
+The report describes the limits for elapsed metadata, appended logs, generated Mol* state and
+independent diagnostics.
 
 ## Licenses and attribution
 

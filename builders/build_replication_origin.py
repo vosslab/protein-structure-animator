@@ -2,14 +2,12 @@
 """Show how E. coli opens oriC and loads two helicases."""
 
 import math
-import pathlib
 
 import protein_animator.cli
 import protein_animator.native as native
 import protein_animator.replication as rep
 
 OUT = native.ROOT / 'output/replication_origin'
-SECONDS = 18
 MID = 640
 INK = '#183651'
 GOLD = '#904500'
@@ -140,27 +138,22 @@ def scene(t: float, protein: rep.Protein) -> str:
 		(10.95, 'DnaC releases a helicase on each strand.'),
 		(12.3, 'Two helicases move apart, enlarging the bubble.'),
 		(15, 'What happens to the DNA ahead of this fork?')]
-	caption = next(line for start, line in reversed(captions) if t >= start)
-	return art + rep.label(caption, MID, 606, 42, '#152d45')
+	return art + rep.caption(t, captions, size=42)
 
 
-def frame(t: float, protein: rep.Protein) -> str:
-	return rep.replay(t, SECONDS, scene, protein)
-
-
-def document(body: str) -> str:
-	art = rep.document(body, 'Opening the E. coli replication origin',
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=18,
+	title='Opening the E. coli replication origin',
+	description=(
 		'DnaA initiators open a bubble. A deposited 6QEL-to-6QEM endpoint interpolation '
 		'illustrates DnaC-assisted DnaB closure; it is not a measured pathway or timing. '
-		'The adjacent strand-entry gate and its timing are authored schematic staging.')
-	return art
-
-
-def build(binary: pathlib.Path) -> None:
-	still = 10 * rep.FPS
-	stills = {7 * rep.FPS: 'loading_open.svg', still: 'loading.svg'}
-	rep.build(binary, OUT, SECONDS, frame, document, stills, 'loading.svg')
+		'The adjacent strand-entry gate and its timing are authored schematic staging.'
+	),
+	stills=((7, 'loading_open.svg'), (10, 'loading.svg')),
+	poster='loading.svg',
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

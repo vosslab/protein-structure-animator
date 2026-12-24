@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Render a 40-second close-up reel from the replication structural motions."""
 
-import json
+# Standard Library
 import pathlib
 
-import examples.replication.render as chapter_render
+# Local repo modules
 import protein_animator.cli
 import protein_animator.motion as motion
 import protein_animator.native as native
+import protein_animator.delivery as delivery
 import protein_animator.replication as replication
 import protein_animator.replication_proteins as replication_proteins
 import protein_animator.svg as svg
@@ -212,36 +213,33 @@ def render(binary: pathlib.Path) -> None:
 	"""Build the optional local close-up movie and its editable structural evidence."""
 	OUT.mkdir(parents=True, exist_ok=True)
 	renderer = native.sha256(binary)
+	delivery.invalidate_render(OUT)
 	protein = replication.Protein(binary, OUT)
 	places, prepared = prepare(protein)
 	render_frames(places, prepared)
-	frame_count = len(prepared)
 	if native.sha256(binary) != renderer:
 		raise ValueError('The renderer changed during frame rendering.')
 	protein.verify()
-	schedule = [
-		(scene['role'], scene['chapter'], index * FRAMES_PER_SCENE, FRAMES_PER_SCENE)
-		for index, scene in enumerate(SCENES)
-	]
-	frame_files = [OUT / 'frames' / f'frame_{index:04d}.png' for index in range(frame_count)]
-	if not all(path.is_file() for path in frame_files):
+	schedule = delivery.chapter_schedule([(scene['chapter'], FRAMES_PER_SCENE) for scene in SCENES])
+	frame_count = schedule[-1].end
+	frames = OUT / 'frames'
+	frame_files = [frames / f'frame_{index:04d}.png' for index in range(frame_count)]
+	if len(prepared) != frame_count or not all(path.is_file() for path in frame_files):
 		raise ValueError('Close-up frame rendering did not produce the complete sequence.')
-	metadata = OUT / 'chapters.ffmeta'
-	metadata.write_text(chapter_render.chapter_metadata(schedule, FPS))
-	MOVIE.parent.mkdir(parents=True, exist_ok=True)
-	chapter_render.encode_continuous(OUT / 'frames', frame_count, FPS,
-		chapter_render.chapter_starts(schedule, FPS), metadata, MOVIE)
+	delivery.prune_numbered_files(frames, frame_count, digits=4)
+	size = replication.WIDTH, replication.HEIGHT
+	starts = delivery.encode_chaptered(frames, schedule, FPS, size, OUT / 'chapters.ffmeta', MOVIE)
 	record = protein.record() | {
 		'renderer': renderer,
 		'frames': frame_count,
 		'fps': FPS,
 		'preview_frame': FRAMES_PER_SCENE // 2,
-		'size': [replication.WIDTH, replication.HEIGHT],
+		'size': list(size),
 		'scenes': SCENES,
-		'chapter_starts': chapter_render.chapter_starts(schedule, FPS),
+		'chapter_starts': starts,
 		'union_placements': places,
 	}
-	(OUT / 'render.json').write_text(json.dumps(record, indent=2) + '\n')
+	delivery.publish_render(OUT, record)
 
 
 if __name__ == '__main__':

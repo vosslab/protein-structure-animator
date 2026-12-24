@@ -85,25 +85,3 @@ def symmetry_views(rotations: numpy.ndarray) -> dict[int, numpy.ndarray]:
 	views = {fold: (correction * pose).as_matrix()
 		for fold, correction, pose in zip((5, 2, 3), corrections, transported[:-1], strict=True)}
 	return views
-
-
-#============================================
-def tour(rotations: numpy.ndarray, hold: int, turns: tuple[int, int, int]
-		) -> list[tuple[list[float], int | None]]:
-	"""Sample held views and eased turns as native XYZ angles in degrees."""
-	if hold < 0 or any(count < 0 for count in turns):
-		raise ValueError('Frame counts must be nonnegative')
-	views = symmetry_views(rotations)
-	frames = []
-	for start, stop, count in zip((5, 2, 3), (2, 3, 5), turns, strict=True):
-		endpoints = scipy.spatial.transform.Rotation.from_matrix([views[start], views[stop]])
-		# Intrinsic XYZ equals the native order of fixed-axis Z, Y, X rotations.
-		orientation = endpoints[0].as_euler('XYZ', degrees=True).tolist()
-		frames.extend((orientation.copy(), start) for _ in range(hold))
-		if count:
-			time = numpy.arange(1, count + 1) / (count + 1)
-			eased = time * time * (3 - 2 * time)
-			interpolate = scipy.spatial.transform.Slerp([0, 1], endpoints)
-			interior = interpolate(eased).as_euler('XYZ', degrees=True)
-			frames.extend((pose, None) for pose in interior.tolist())
-	return frames

@@ -98,10 +98,10 @@ admit a ring, replay the loading step and ask which structure opens.
 
 ## Structural and teaching record
 
-- **Source selection.** The [input manifest](../showcase/inputs.sha256) identifies
-  the original coordinates. 3R8F, 6QEL and 6QEM contribute 1,276, 4,092 and 4,104
-  alpha carbons. The entries list 20, 204 and 202 unobserved or zero-occupancy
-  residues respectively. Missing regions remain absent.
+- **Source selection.** The [input list](../showcase/inputs.txt) includes 3R8F, 6QEL
+  and 6QEM. The inspected files contribute 1,276, 4,092 and 4,104 alpha carbons.
+  They list 20, 204 and 202 unobserved or zero-occupancy residues respectively.
+  Missing regions remain absent.
 - **Motion provenance.** The 6QEL-to-6QEM pair is an experimental-endpoint
   interpolation, not an open-ring measurement or a molecular trajectory. Its selected
   sites, omissions, anchors, group split, proper-registration determinant and RMSD are

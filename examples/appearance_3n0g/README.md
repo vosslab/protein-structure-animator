@@ -44,8 +44,8 @@ The deposit reports N59D, K308R and C533W mutations. This illustrates the deposi
 Keep chain A, DST A:601 and magnesium A:621-623. Omit chain B and solvent. Use blank or A alternate
 locations, giving 4,244 protein atoms, fourteen DST atoms and three Mg atoms. Chain A's missing
 residues are 41-62, 73-80, 569-571 and 595; do not reconstruct them. Protein atoms lacking resolved
-side chains remain as deposited. Original mmCIF is retained in `output/inputs/3n0g.cif`, with its
-hash in [input_hashes.sha256](../input_hashes.sha256).
+side chains remain as deposited. The downloader validates and retains the original mmCIF in
+`output/inputs/3n0g.cif`.
 
 [prepare.py](prepare.py) rotates resolved coordinates to face the ligand toward +z. It transforms
 every alternate-location child before selecting a conformer; transforming only a Biopython

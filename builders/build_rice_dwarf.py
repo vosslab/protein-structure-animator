@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Rice dwarf virus P8 outer layer, T = 13 laevo (1UF2)."""
 
-import pathlib
-
 import protein_animator.cli
 import protein_animator.capsids as capsids
 
-CAPSID = capsids.Capsid('1UF2', 'Rice dwarf virus (outer P8)', file_label='Rice_dwarf',
-	h=3, k=1, hand='left')
-
-
-def build(binary: pathlib.Path) -> None:
+CAPSID = capsids.Capsid(
+	code='1UF2',
+	name='Rice dwarf virus (outer P8)',
+	file_label='Rice_dwarf',
+	h=3,
+	k=1,
+	hand='left',
 	# Color the 13 P8 positions in the outer layer. Omit the P3 core and modeled P7 fragment.
-	colors = {
+	colors={
 		'C': '7141A2',
 		'D': 'A26CC3',
 		'E': 'D1A6E4',
@@ -26,9 +26,13 @@ def build(binary: pathlib.Path) -> None:
 		'M': 'A6D6BF',
 		'N': 'C79B63',
 		'O': 'E4C99C',
-	}
-	capsids.build(binary, CAPSID, colors, 3.7)
+	},
+	prompt=(
+		'The outer shell consists of P8 trimers. '
+		'How do their colors repeat around a face center?'
+	),
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	capsids.build(protein_animator.cli.renderer(__doc__), CAPSID)

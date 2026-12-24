@@ -5,9 +5,10 @@
 Follow [INSTALL.md](../../INSTALL.md#native-rust-renderer) for the native Rust renderer,
 `rsvg-convert` and Atkinson Hyperlegible Next. Place the original mmCIF files
 `1CWP.cif`, `1OHG.cif`, `1SVA.cif`, `3J26.cif` and `3J31.cif` in `output/inputs/`.
-The capture script checks that each file identifies the requested PDB entry and contains usable
-structural data. The gallery downloader, `bash examples/showcase/download_inputs.sh`, fetches
-missing entries from [inputs.txt](../../../examples/showcase/inputs.txt) and preserves existing files.
+The capture script checks each file's PDB identity before rendering. The gallery downloader,
+`bash examples/showcase/download_inputs.sh`, fetches missing entries from
+[inputs.txt](../../../examples/showcase/inputs.txt), validates coordinates and preserves existing
+files.
 [1CWP mmCIF](https://files.rcsb.org/download/1CWP.cif),
 [1OHG mmCIF](https://files.rcsb.org/download/1OHG.cif),
 [1SVA mmCIF](https://files.rcsb.org/download/1SVA.cif),

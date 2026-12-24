@@ -26,10 +26,11 @@ source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py
 source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillustrate/frames
 ```
 
-Original inputs were already downloaded; their complete hashes were rechecked against
-[input_hashes.sha256](../../../examples/input_hashes.sha256). Existing `prepare.py` was executed
-again for the fresh-process replay. No structural source was rewritten. The new example script
-accepts only `-i`/`--illustrate` to override the default sibling release-binary path.
+Original inputs were already downloaded. Their complete hashes were rechecked against the
+[historical input checksums](structural_verification.md#historical-input-checksums).
+Existing `prepare.py` was executed again for the fresh-process replay. No structural source was
+rewritten. The new example script accepts only `-i`/`--illustrate` to override the default sibling
+release-binary path.
 
 ## Renderer identity
 

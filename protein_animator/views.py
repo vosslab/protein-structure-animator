@@ -1,20 +1,17 @@
 """Native rendering, camera geometry and scene colors for the teaching collection."""
 
-import re
-import dataclasses
-import json
 import math
-import pathlib
 import shutil
-import subprocess
+import pathlib
+import dataclasses
 
 import numpy
 import PIL.Image
 
 import protein_animator.delivery as delivery
 import protein_animator.native as native
+import protein_animator.structures as structures
 
-ROOT = native.ROOT
 BLUE = [.20, .55, .79]
 TEAL = [.10, .67, .62]
 GOLD = [1, .68, .16]
@@ -47,14 +44,12 @@ def chains(colors: list[list[float]]) -> list[dict]:
 		for chain, color in zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', colors)]
 
 
-def face_site(xyz: numpy.ndarray, data: dict, names: tuple[str, ...],
-	numbers: tuple[str, ...] = ()) -> list[float]:
-	"""Rotate the vector from the centroid to the selected site toward positive Z."""
-	site = [i for i, name in enumerate(data['_atom_site.label_comp_id'])
-		if name in names and (not numbers or data['_atom_site.auth_seq_id'][i] in numbers)]
-	if not site:
-		raise ValueError(f'No atoms for {names} {numbers}')
-	x, y, z = xyz[site].mean(0) - xyz.mean(0)
+#============================================
+def face_site(xyz: numpy.ndarray, site_xyz: numpy.ndarray,
+	*other_sites: numpy.ndarray) -> list[float]:
+	"""Face the combined atom centroid of one or more sites toward positive Z."""
+	site = numpy.concatenate((site_xyz, *other_sites))
+	x, y, z = site.mean(0) - xyz.mean(0)
 	return [float(numpy.degrees(numpy.arctan2(y, numpy.hypot(x, z)))),
 		float(numpy.degrees(numpy.arctan2(-x, z))), 0]
 
@@ -84,11 +79,33 @@ def orbit(angles: list[float], rules: list[dict], count: int, swing: float = 0) 
 	return views
 
 
+#============================================
+def return_views(start: list[float], peak: list[float], rules: list[dict],
+	count: int) -> list[View]:
+	"""Ease to the authored native Euler angles and back without wrapping them."""
+	views = []
+	for i in range(count):
+		amount = pulse(i, count)
+		angles = [a + amount * (b - a) for a, b in zip(start, peak, strict=True)]
+		views.append(View(angles, rules))
+	return views
+
+
+#============================================
+def reveal(views: list[View], focus: list[dict], amount: float, *,
+	pulsed: bool = False) -> list[View]:
+	"""Keep the same focus across views at fixed strength or ease it in and out."""
+	focused = []
+	for i, view in enumerate(views):
+		strength = amount * pulse(i, len(views)) if pulsed else amount
+		focused.append(dataclasses.replace(view, reveal=(focus, strength)))
+	return focused
+
+
+#============================================
 def render_layer(binary: pathlib.Path, source: pathlib.Path, scene: dict,
 	settings: pathlib.Path, bounds: pathlib.Path, png: pathlib.Path) -> PIL.Image.Image:
-	settings.write_text(json.dumps(scene, indent=2) + '\n')
-	subprocess.run([binary, source, '--scene', settings, '--output', png,
-		'--metadata', bounds], check=True)
+	native.render_frame(binary, source, scene, settings, bounds, png)
 	return native.canvas_image(png, bounds, alpha=True)
 
 
@@ -99,7 +116,7 @@ def crop_frames(frames: pathlib.Path, boxes: dict[int, tuple], count: int) -> li
 	right, bottom = numpy.max(bounds, axis=0)[2:]
 	crop = [int(v) for v in (left - 12, top - 12,
 		right + 12 + (right - left) % 2, bottom + 12 + (bottom - top) % 2)]
-	if min(crop[:2]) < 0 or max(crop[2:]) > 640:
+	if min(crop[:2]) < 0 or max(crop[2:]) > native.CANVAS_SIZE:
 		raise ValueError(f'Insufficient framing margin {crop}')
 	for i in range(count):
 		frame = frames / f'frame_{i:03d}.png'
@@ -112,11 +129,42 @@ def crop_frames(frames: pathlib.Path, boxes: dict[int, tuple], count: int) -> li
 	return crop
 
 
-def render_views(binary: pathlib.Path, source: pathlib.Path, xyz: numpy.ndarray,
-	views: list[View], out: pathlib.Path, fps: int) -> None:
+#============================================
+def render_views(binary: pathlib.Path, structure: structures.Structure, views: list[View],
+	fps: int) -> None:
 	"""Frame the deposited coordinates and render with one fixed camera origin."""
-	render_framed_views(binary, source, views, out, fps, native.fixed_framing(xyz),
-		selection={'selected_atoms': len(xyz)})
+	if (structure.source == structure.deposit
+		and native.sha256(structure.source) != structure.deposit_sha256):
+		raise ValueError(f'Deposit changed after selection: {structure.deposit}. Reload the structure.')
+	if structure.omissions:
+		omissions = [{'selector': {'residue_name': name}, 'omit': True}
+			for name in structure.omissions]
+		# Native rules use the first match, so broad colors follow the exclusions.
+		prepared = []
+		for view in views:
+			exposure = view.reveal
+			if exposure is not None:
+				focus, amount = exposure
+				exposure = (omissions + focus, amount)
+			prepared.append(View(view.angles, omissions + view.rules, exposure))
+		views = prepared
+	selection = {'selected_atoms': len(structure.xyz), 'deposit_id': structure.deposit.stem,
+		'deposit_sha256': structure.deposit_sha256}
+	render_framed_views(binary, structure.source, views, structure.out, fps,
+		native.fixed_framing(structure.xyz), selection=selection)
+
+
+#============================================
+def _gallery_scene(assembly: str | None) -> dict:
+	"""Set the teaching gallery's fixed defaults for native raster scenes."""
+	return {
+		'width': native.CANVAS_SIZE, 'height': native.CANVAS_SIZE, 'dpi': 300,
+		'model': 1, 'assembly': assembly, 'translation': [0, 0, 0],
+		'background': None,
+		'fog': {'color': [1, 1, 1], 'front': 1, 'back': 1},
+		'shadows': {'enabled': True, 'decrement': 0.0023, 'slope': 2,
+			'threshold': 1, 'brightness_floor': 0.2},
+	}
 
 
 #============================================
@@ -125,20 +173,12 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 	selection: dict, assembly: str | None = None, image_max_side: int | None = None,
 	output_stem: pathlib.Path | None = None) -> None:
 	"""Keep one origin, framing and union crop across all views and exposures."""
-	template = ROOT / 'examples/groel_rotation/oxillustrate.json'
-	scene = json.loads(template.read_text())
-	scene['background'] = None
-	scene['assembly'] = assembly
-	# Use the renderer's own outlines instead of the GroEL scene's settings.
-	del scene['outlines']
-	origin, scale, depth = framing
+	scene = _gallery_scene(assembly)
 	frames, scenes = out / 'frames', out / 'scenes'
 	frames.mkdir(parents=True, exist_ok=True)
 	scenes.mkdir(exist_ok=True)
 	source_hash, renderer_hash = native.sha256(source), native.sha256(binary)
-	# The comparison uses this record as proof that its source frames are complete.
-	record = out / 'render.json'
-	record.unlink(missing_ok=True)
+	delivery.invalidate_render(out)
 	boxes = {}
 	count = len(views)
 	for i, view in enumerate(views):
@@ -147,12 +187,8 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 			for name in names:
 				shutil.copyfile(scenes / f'{name}_{i - 1:03d}.json', scenes / f'{name}_{i:03d}.json')
 			continue
-		matrix = numpy.array([native.rotated(e, view.angles) for e in numpy.eye(3)])
-		if not numpy.isclose(numpy.linalg.det(matrix), 1):
-			raise ValueError('Invalid rotation')
-		center = native.rotated(origin, view.angles) + [0, 0, depth]
 		scene['orientation'] = view.angles
-		scene['framing'] = {'center': center.tolist(), 'scale': scale, 'margin': 30}
+		scene['framing'] = native.fixed_pose(view.angles, framing)
 		scene['atom_rules'] = view.rules
 		frame = frames / f'frame_{i:03d}.png'
 		image = render_layer(binary, source, scene, scenes / f'frame_{i:03d}.json',
@@ -173,14 +209,9 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 	if native.sha256(source) != source_hash or native.sha256(binary) != renderer_hash:
 		raise ValueError('Input or renderer changed during rendering. Repeat with stable files.')
 	crop = crop_frames(frames, boxes, count)
-	# Find surplus numbered outputs even when an interrupted rebuild left no record.
-	index = r'([0-9]{3}|[1-9][0-9]{3,})'
-	for directory, pattern in ((frames, rf'frame_{index}\.png'),
-		(scenes, rf'(?:frame|bounds|focus|focus_bounds)_{index}\.json')):
-		for path in directory.iterdir():
-			match = re.fullmatch(pattern, path.name)
-			if match is not None and int(match[1]) >= count and path.is_file():
-				path.unlink()
+	delivery.prune_numbered_files(frames, count)
+	delivery.prune_numbered_files(scenes, count,
+		stems=('frame', 'bounds', 'focus', 'focus_bounds'), suffix='.json')
 	delivery.encode(frames, count, fps, image_max_side=image_max_side, output_stem=output_stem)
 	size = [crop[2] - crop[0], crop[3] - crop[1]]
 	manifest = {
@@ -189,6 +220,4 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 	}
 	if assembly is not None:
 		manifest.update(assembly=assembly, model=scene['model'])
-	temporary_record = record.with_suffix('.json.tmp')
-	temporary_record.write_text(json.dumps(manifest, indent=2) + '\n')
-	temporary_record.replace(record)
+	delivery.publish_render(out, manifest)

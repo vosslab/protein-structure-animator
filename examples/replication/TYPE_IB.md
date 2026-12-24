@@ -28,7 +28,9 @@ The editable stills are `nick.svg` at 5 s, `swivel.svg` at 9 s, and `resealed.sv
 
 - The input is `output/inputs/1A31.cif`, downloaded unchanged from the
   [RCSB 1A31 coordinate record](https://files.rcsb.org/download/1A31.cif).
-- Its SHA-256 is `66139f53a302457d64fc604584e330677e6344f415b8b9b72c26a2b3edb4d192`.
+- The retained preview used a file with SHA-256
+  `66139f53a302457d64fc604584e330677e6344f415b8b9b72c26a2b3edb4d192`.
+  The builder records the hash of the file it uses in `render.json`.
 - The deposit is a 2.10-Angstrom X-ray structure of [human reconstituted DNA topoisomerase I in a
   covalent complex with a 22-bp duplex](https://www.rcsb.org/structure/1A31). See Redinbo et al.,
   *Science* 279, 1504-1513 (1998),

@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """Replace one RNA primer with DNA, then seal the last nick."""
 
-import pathlib
-
 import protein_animator.cli
 import protein_animator.native as native
 import protein_animator.replication as rep
 import protein_animator.synthesis as syn
 
 OUT = native.ROOT / 'output/replication_maturation'
-SECONDS = 14
 TEMPLATE_Y = 364
 DAUGHTER_Y = 300
 LEFT, RNA_LEFT, RNA_RIGHT, RIGHT = 90, 438, 750, 1170
@@ -265,30 +262,21 @@ def scene(t: float, protein: rep.Protein) -> str:
 	return art + rep.caption(t, cues)
 
 
-#============================================
-def frame(t: float, protein: rep.Protein) -> str:
-	"""Use a transparent fade before replaying the same chemical sequence."""
-	return rep.replay(t, SECONDS, scene, protein)
-
-
-#============================================
-def document(body: str) -> str:
-	"""Name the deposited proteins and the staged DNA chemistry in this SVG."""
-	return rep.document(body, 'Replacing an RNA primer and sealing a DNA nick',
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=14,
+	title='Replacing an RNA primer and sealing a DNA nick',
+	description=(
 		'DNA polymerase I replaces an RNA primer on a lagging-strand fragment. '
 		'DNA ligase seals the remaining nick between a three-prime hydroxyl and a '
 		'five-prime phosphate. Pol I uses the registered closed 8OO6 and open 8OOY '
 		'pair once, with schematic timing that does not claim one motion per nucleotide. '
-		'Ligase remains rigid during its staged arrival and departure.')
-
-
-#============================================
-def build(binary: pathlib.Path) -> None:
-	"""Render editable stills and delivery media from the one scene definition."""
-	rep.build(binary, OUT, SECONDS, frame, document,
-		{6 * rep.FPS: 'replacement.svg', 10 * rep.FPS: 'nick.svg',
-			12 * rep.FPS: 'sealed.svg'}, 'nick.svg')
+		'Ligase remains rigid during its staged arrival and departure.'
+	),
+	stills=((6, 'replacement.svg'), (10, 'nick.svg'), (12, 'sealed.svg')),
+	poster='nick.svg',
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

@@ -2,7 +2,6 @@
 """Load a beta clamp and extend the leading strand with E. coli Pol III."""
 
 import math
-import pathlib
 
 import protein_animator.cli
 import protein_animator.native as native
@@ -10,7 +9,6 @@ import protein_animator.replication as rep
 import protein_animator.synthesis as syn
 
 OUT = native.ROOT / 'output/replication_leading'
-SECONDS = 14
 TEMPLATE_Y = 258
 DAUGHTER_Y = 322
 LEFT, RIGHT = 94, 1180
@@ -155,32 +153,20 @@ def scene(t: float, protein: rep.Protein) -> str:
 	return art + rep.caption(t, cues)
 
 
-#============================================
-def frame(t: float, protein: rep.Protein) -> str:
-	"""Supply one loop frame with a transparent replay seam."""
-	art = rep.replay(t, SECONDS, scene, protein)
-	return art
-
-
-#============================================
-def document(body: str) -> str:
-	"""Build the accessible fixed-size SVG document for this clip."""
-	art = rep.document(body, 'Loading a beta clamp on the leading strand',
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=14,
+	title='Loading a beta clamp on the leading strand',
+	description=(
 		'An 8VAL-to-8VAQ deposited endpoint interpolation illustrates clamp-loader closure. '
 		'It is not a measured pathway or timing. The adjacent two-arc gate, threaded primer, '
 		'and timing are authored schematic staging. DNA polymerase III then docks and extends '
-		'the new strand toward the fork.')
-	return art
-
-
-#============================================
-def build(binary: pathlib.Path) -> None:
-	"""Render the leading-strand teaching loop and two editable moments."""
-	still = int(5.4 * rep.FPS)
-	stills = {int(2.7 * rep.FPS): 'clamp_open.svg', still: 'clamp_loaded.svg',
-		11 * rep.FPS: 'polymerase_extending.svg'}
-	rep.build(binary, OUT, SECONDS, frame, document, stills, 'clamp_loaded.svg')
+		'the new strand toward the fork.'
+	),
+	stills=((2.7, 'clamp_open.svg'), (5.4, 'clamp_loaded.svg'), (11, 'polymerase_extending.svg')),
+	poster='clamp_loaded.svg',
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

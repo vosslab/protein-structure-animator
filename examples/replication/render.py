@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Render seven bacterial DNA replication chapters and a human Top1 companion."""
 
+# Standard Library
+import sys
 import json
 import pathlib
-import subprocess
-import sys
 import tempfile
+import subprocess
 
+# Local repo modules
 import protein_animator.cli
 import protein_animator.native as native
+import protein_animator.delivery as delivery
 import protein_animator.replication as replication
 
 CLIPS = (
@@ -55,48 +58,14 @@ def record(name: str) -> dict:
 
 
 #============================================
-def chapter_schedule(records: list[dict]) -> list[tuple[str, str, int, int]]:
-	"""Return each named chapter's start frame and length from its render record."""
-	position = 0
-	schedule = []
-	for (name, title), clip_record in zip(CLIPS, records, strict=True):
-		count = clip_record['frames']
-		schedule.append((name, title, position, count))
-		position += count
-	return schedule
-
-
-#============================================
-def chapter_metadata(schedule: list[tuple[str, str, int, int]], fps: int) -> str:
-	"""Describe the exact chapter schedule for the movie container."""
-	lines = [';FFMETADATA1']
-	for _, title, start, count in schedule:
-		start_ms = start * 1000 // fps
-		end_ms = (start + count) * 1000 // fps
-		if start_ms * fps != start * 1000 or end_ms * fps != (start + count) * 1000:
-			raise ValueError('Replication chapters require whole-millisecond frame timing.')
-		lines += ['[CHAPTER]', 'TIMEBASE=1/1000', f'START={start_ms}',
-			f'END={end_ms}', 'title=' + title]
-	metadata = '\n'.join(lines) + '\n'
-	return metadata
-
-
-#============================================
-def chapter_starts(schedule: list[tuple[str, str, int, int]], fps: int) -> list[float]:
-	"""Return the chapter schedule as exact seek points in seconds."""
-	starts = [start / fps for _, _, start, _ in schedule]
-	return starts
-
-
-#============================================
-def continuous_frames(schedule: list[tuple[str, str, int, int]], fps: int,
-	target: pathlib.Path) -> int:
+def continuous_frames(schedule: list[delivery.Chapter], fps: int, target: pathlib.Path) -> None:
 	"""Link all source frames into one uninterrupted numbered PNG sequence."""
 	replay_frames = replication.REPLAY_SECONDS * fps
 	if replay_frames != int(replay_frames):
 		raise ValueError('Replay duration must contain a whole number of frames.')
 	replay_frames = int(replay_frames)
-	for name, _, start, count in schedule:
+	for (name, _), chapter in zip(CLIPS, schedule, strict=True):
+		count = chapter.end - chapter.start
 		if count <= replay_frames:
 			raise ValueError(f'Replication chapter is shorter than its replay seam: {name}')
 		frames = output_directory(name) / 'frames'
@@ -104,49 +73,29 @@ def continuous_frames(schedule: list[tuple[str, str, int, int]], fps: int,
 			# Standalone loops fade and restart. The linear film holds the completed scene.
 			source_index = min(index, count - replay_frames)
 			source = frames / f'frame_{source_index:03d}.png'
-			link = target / f'frame_{start + index:04d}.png'
+			link = target / f'frame_{chapter.start + index:04d}.png'
 			link.symlink_to(source.resolve())
-	_, _, start, count = schedule[-1]
-	total = start + count
-	return total
-
-
-#============================================
-def encode_continuous(frames: pathlib.Path, count: int, fps: int, starts: list[float],
-	metadata: pathlib.Path, target: pathlib.Path) -> None:
-	"""Encode transparent source frames over white as a chaptered classroom MP4."""
-	width, height = replication.WIDTH, replication.HEIGHT
-	force_keyframes = ','.join(f'{start:.3f}' for start in starts)
-	command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-framerate', str(fps),
-		'-i', str(frames / 'frame_%04d.png'), '-f', 'lavfi', '-i',
-		f'color=c=white:s={width}x{height}:r={fps}', '-i', str(metadata),
-		'-filter_complex', '[1:v][0:v]overlay=shortest=1:format=auto[movie]', '-map', '[movie]',
-		'-map_metadata', '2', '-map_chapters', '2', '-frames:v', str(count),
-		'-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p',
-		'-force_key_frames', force_keyframes, '-movflags', '+faststart', str(target)]
-	subprocess.run(command, check=True)
 
 
 #============================================
 def combine() -> pathlib.Path:
 	"""Encode one chaptered movie that preserves each completed process state."""
-	records = [record(name) for name, _ in CLIPS]
-	fps = {clip_record['fps'] for clip_record in records}
-	if fps != {replication.FPS}:
-		raise ValueError(f'Replication chapters must share {replication.FPS} fps: {sorted(fps)}')
-	schedule = chapter_schedule(records)
+	records = {name: record(name) for name, _ in CLIPS}
+	formats = {(item['fps'], *item['size']) for item in records.values()}
+	if len(formats) != 1:
+		raise ValueError(f'Replication chapters must share a frame rate and canvas: {sorted(formats)}')
+	fps, width, height = formats.pop()
+	schedule = delivery.chapter_schedule([(title, records[name]['frames']) for name, title in CLIPS])
 	output = native.ROOT / 'output' / 'replication'
 	output.mkdir(parents=True, exist_ok=True)
 	target = output / 'replication.mp4'
 	with tempfile.TemporaryDirectory(prefix='replication_', dir=output) as temporary:
 		work = pathlib.Path(temporary)
-		metadata = work / 'chapters.ffmeta'
-		metadata.write_text(chapter_metadata(schedule, replication.FPS))
 		frames = work / 'frames'
 		frames.mkdir()
-		count = continuous_frames(schedule, replication.FPS, frames)
-		encode_continuous(frames, count, replication.FPS,
-			chapter_starts(schedule, replication.FPS), metadata, target)
+		continuous_frames(schedule, fps, frames)
+		delivery.encode_chaptered(frames, schedule, fps, (width, height), work / 'chapters.ffmeta',
+			target)
 	return target
 
 

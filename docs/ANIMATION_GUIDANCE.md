@@ -6,10 +6,10 @@ to find the closest example for the requested representation, science and delive
 For a changing view of a fixed structure, start with the
 [README showcase](../README.md#twelve-structures-in-motion) and its
 [classroom notes](../examples/showcase/README.md). Keep the selection, colors, motion
-and timing in one script in [builders/](../builders/). Shared functions live in
-[protein_animator/](../protein_animator/). The classroom downloader reads
-[inputs.sha256](../examples/showcase/inputs.sha256). The original examples use
-[input_hashes.sha256](../examples/input_hashes.sha256). See
+and timing in one script in [builders/](../builders/). See the
+[animation builder recipes](tools/ANIMATION_BUILDERS.md) for reusable helpers and examples.
+The classroom downloader reads [inputs.txt](../examples/showcase/inputs.txt). The original examples use the separate download set
+in [inputs.py](../protein_animator/inputs.py). See
 [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) for how builders call the library.
 
 For an illustrated process, see the [replication fork](../examples/replication_fork/README.md).
@@ -38,9 +38,11 @@ Keep the original alpha. See [MEDIA.md](tools/MEDIA.md) for the encoder settings
 1. Identify the protein, experimental states or trajectory, biological assembly, intended teaching
    point and requested media. Verify primary structural records rather than trusting a familiar PDB
    identifier or an external LLM's recommendation.
-2. Preserve original inputs and hashes. Inspect sequences, chain identity, missing residues and
-   atoms, alternate conformers, occupancies, ligands and mutations. Record every selected omission.
-   Keep an entire requested assembly; change renderer when legacy formats cannot preserve it.
+2. Preserve original inputs and record the hashes used for each render. Inspect sequences, chain
+   identity, missing residues and atoms, alternate conformers, occupancies, ligands and mutations.
+   Check that the builder's selection and assembly assumptions hold for the revision in use.
+   Record every selected omission. Keep an entire requested assembly. Use a renderer that can
+   preserve it when legacy formats cannot.
 3. Choose a scientific motion class: changing viewpoint, experimental endpoint interpolation,
    simulation, predicted mode or authored staging. State the classification beside the delivery.
    Interpolation and selected playback speed establish neither a pathway nor kinetics. Disclose
@@ -54,10 +56,11 @@ Keep the original alpha. See [MEDIA.md](tools/MEDIA.md) for the encoder settings
    disclose transparency or cutaways. Compare real images at teaching size.
 6. Render in a fresh process, inspect intermediate frames and playback, encode requested media,
    and test the seam. Check browser and Impress slideshow behavior separately.
-7. Replay from the documented inputs and commands. Verify original structural inputs and hashes.
-   Assess a fresh-process rebuild against the intended teaching, visual and playback outcome.
-   Render bytes and pixels may change. Deliver media, a poster, native scripts/settings, structural
-   references, a short method note and the actual verification record.
+7. Replay from the documented inputs and commands. Compare input hashes with the render record
+   when reproducing a specific run. With a newer deposit revision, review the structure and repeat
+   the checks affected by the change. Assess a fresh-process rebuild against the intended teaching,
+   visual and playback outcome. Render bytes and pixels may change. Deliver media, a poster, native
+   scripts/settings, structural references, a short method note and the actual verification record.
 
 Keep observations separate: correct scientific preparation, file fidelity, visual acceptance,
 decodability, application playback and reproduction are different evidence. Repair a failed check,

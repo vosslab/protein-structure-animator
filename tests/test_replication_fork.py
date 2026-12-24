@@ -13,7 +13,7 @@ def test_helicase_arrives_before_unwinding_and_relief_follows_resealing() -> Non
 	fps = builder['rep'].FPS
 	fork_view_seconds = builder['FORK_VIEW_SECONDS']
 	resume = builder['RESUME']
-	end = builder['CHAPTER_SECONDS'] - builder['rep'].REPLAY_SECONDS
+	end = builder['CHAPTER'].seconds - builder['rep'].REPLAY_SECONDS
 
 	# Check all 51 delivered 20 fps samples through the 2.5-second contact frame.
 	for frame in range(round(contact * fps) + 1):

@@ -58,14 +58,15 @@ URLs are not a link-navigation acceptance result.
 
 Pillow decoded every stored frame, and an independent RIFF parser read animation durations and
 loop metadata. Every decoded frame retained its clip's one fixed canvas. Each poster is static
-and has exactly its associated clip's intrinsic dimensions.
+and has exactly its associated clip's intrinsic dimensions. The assets were in `docs/screenshots`
+when checked.
 
-| Asset in docs/screenshots | Pixels | Frames | Duration | Loop | Bytes |
+| Asset | Pixels | Frames | Duration | Loop | Bytes |
 | --- | --- | --- | --- | --- | --- |
-| [groel_rotation_demo.webp](../../screenshots/groel_rotation_demo.webp) | 640 x 360 | 60 | 5,000 ms | 0, infinite | 1,997,696 |
-| [groel_rotation_poster.webp](../../screenshots/groel_rotation_poster.webp) | 640 x 360 | 1 | Static | None | 28,934 |
-| [hexokinase_closure_loop.webp](../../screenshots/hexokinase_closure_loop.webp) | 360 x 780 | 60 | 5,000 ms | 0, infinite | 1,093,058 |
-| [hexokinase_closure_poster.webp](../../screenshots/hexokinase_closure_poster.webp) | 360 x 780 | 1 | Static | None | 14,216 |
+| [groel_rotation_demo.webp](../../animations/groel_rotation_demo.webp) | 640 x 360 | 60 | 5,000 ms | 0, infinite | 1,997,696 |
+| [groel_rotation_poster.webp](../../animations/groel_rotation_poster.webp) | 640 x 360 | 1 | Static | None | 28,934 |
+| [hexokinase_closure_loop.webp](../../animations/hexokinase_closure_loop.webp) | 360 x 780 | 60 | 5,000 ms | 0, infinite | 1,093,058 |
+| [hexokinase_closure_poster.webp](../../animations/hexokinase_closure_poster.webp) | 360 x 780 | 1 | Static | None | 14,216 |
 
 SHA-256, in the same order:
 

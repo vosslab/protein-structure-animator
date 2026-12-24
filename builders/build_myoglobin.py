@@ -8,19 +8,20 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
+CODE = '1MBN'
+
+
 def build(binary: pathlib.Path) -> None:
-	source, out, xyz, data = structures.load('1MBN')
+	structure = structures.load(CODE)
+	structure.require_component('HEM', element='FE')
 	heme = [v.paint(v.GOLD, element='FE'), v.paint([.74, .09, .23], residue_name='HEM')]
 	rules = heme + [v.paint(v.TEAL, residue_name='OH'), v.paint([.4, .72, .88])]
-	pocket = v.face_site(xyz, data, ('HEM',))
+	pocket = v.face_site(structure.xyz, structure.require_component('HEM'))
 	# The plane of the four porphyrin nitrogens in 1MBN faces us at this angle.
 	face = [21.8, -251.3, 0]
-	views = []
-	for i in range(160):
-		amount = v.pulse(i, 160)
-		angles = [a + amount * (b - a) for a, b in zip(pocket, face)]
-		views.append(v.View(angles, rules, (heme, .86 * amount)))
-	v.render_views(binary, source, xyz, views, out, 16)
+	views = v.return_views(pocket, face, rules, 160)
+	views = v.reveal(views, heme, .86, pulsed=True)
+	v.render_views(binary, structure, views, 16)
 
 
 if __name__ == '__main__':

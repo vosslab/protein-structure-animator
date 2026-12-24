@@ -3,8 +3,9 @@
 import numpy
 import scipy.spatial.transform
 
-import protein_animator.icosahedral
+import protein_animator.tour
 import protein_animator.native
+import protein_animator.icosahedral
 
 
 def test_symmetry_views_find_incident_axes_in_file_coordinates() -> None:
@@ -35,14 +36,15 @@ def test_tour_holds_views_and_eases_through_the_loop_seam() -> None:
 	group = rotations.create_group('I').as_matrix()
 	views = protein_animator.icosahedral.symmetry_views(group)
 	hold, turns = 3, (5, 9, 7)
-	frames = protein_animator.icosahedral.tour(group, hold, turns)
-	assert len(frames) == 3 * hold + sum(turns)
+	stops = tuple(zip((5, 2, 3), turns, strict=True))
+	tour = protein_animator.tour.Tour(stops, hold_frames=hold, fps=20)
+	frames = tour.poses(views)
+	assert len(frames) == tour.frame_count
 	matrices = [numpy.column_stack([protein_animator.native.rotated(axis, orientation)
-		for axis in numpy.eye(3)]) for orientation, _ in frames]
-	start = 0
-	for fold, count in zip((5, 2, 3), turns, strict=True):
+		for axis in numpy.eye(3)]) for orientation in frames]
+	for fold, count in stops:
+		start = tour.starts[fold]
 		stop = start + hold + count
-		assert [label for _, label in frames[start:stop]] == [fold] * hold + [None] * count
 		for view in matrices[start:start + hold]:
 			numpy.testing.assert_allclose(view, views[fold], atol=1e-12)
 		leg = numpy.array(matrices[start + hold - 1:stop] + [matrices[stop % len(matrices)]])
@@ -50,4 +52,19 @@ def test_tour_holds_views_and_eases_through_the_loop_seam() -> None:
 		steps = rotations.from_matrix(relative).magnitude()
 		assert 0 < steps[0] < steps[count // 2]
 		assert 0 < steps[-1] < steps[count // 2]
-		start = stop
+
+
+#============================================
+def test_tour_cues_follow_held_and_incoming_stops() -> None:
+	tour = protein_animator.tour.Tour(((11, 2), (8, 3)), hold_frames=2, fps=10)
+	rotation = scipy.spatial.transform.Rotation.from_euler('Z', 45, degrees=True)
+	poses = tour.poses({11: numpy.eye(3), 8: rotation.as_matrix()})
+	assert tour.starts == {11: 0, 8: 4}
+	assert len(poses) == tour.frame_count == 9
+	assert [tour.cue(index) for index in range(tour.frame_count)] == [
+		(11, False), (11, False), (8, True), (8, True), (8, False), (8, False),
+		(11, True), (11, True), (11, True)]
+	angles = numpy.array(poses)[:, 2]
+	numpy.testing.assert_allclose(angles[[0, 1, 4, 5]], [0, 0, 45, 45])
+	assert angles[1] < angles[2] < angles[3] < angles[4]
+	assert angles[5] > angles[6] > angles[7] > angles[8] > angles[0]

@@ -2,6 +2,7 @@
 """Stage the 8DBU rotor against a fixed, explicitly cut away stationary housing."""
 
 # Standard Library
+import io
 import os
 import json
 import time
@@ -21,14 +22,11 @@ import Bio.PDB.MMCIF2Dict
 
 
 FRAME_COUNT = 125
-ROTOR_CHAINS = set('GHIJKLMNOPQR')
-ORIGIN = numpy.array([226.7205553485988, 238.32514475393032, 210.932603417635])
-BASIS = numpy.array([
-	[-0.5155561935798797, 0.6846836845224478, -0.5151796418825093],
-	[0.5376905864405176, -0.20961773225451916, -0.8166696024572757],
-	[-0.6671511406830374, -0.6980463154212888, -0.26007825170914306],
-])
-INPUT_HASH = 'f9eff1ab7ae60a201fd23fa8f265bca48b76926ee457b8dde8a5f6cad4ea2f40'
+COORDINATE_DECIMALS = 6
+HEAD_CHAINS = 'ABCDEF'
+RING_CHAINS = 'IJKLMNOPQR'
+ROTOR_CHAINS = set('GH' + RING_CHAINS)
+INPUT_PATH = pathlib.Path('output/inputs/8dbu_assembly1.cif')
 
 
 #============================================
@@ -68,6 +66,58 @@ def cutaway_mask(local: numpy.ndarray, rotor: numpy.ndarray) -> numpy.ndarray:
 
 
 #============================================
+def motor_basis(data: dict, coordinates: numpy.ndarray, labels: numpy.ndarray) -> tuple:
+	"""Fit a right-handed basis to the c-ring, F1 head and subunit a."""
+	polymer_entities = set(data['_entity_poly.entity_id'])
+	entities = numpy.array(data['_atom_site.label_entity_id'])
+	polymer_groups = {frozenset(labels[entities == entity]) for entity in polymer_entities}
+	expected_groups = {frozenset(chains) for chains in
+		('ABC', 'DEF', 'G', 'H', RING_CHAINS, 'S', 'TU', 'V')}
+	protein = numpy.isin(entities, list(polymer_entities))
+	if polymer_groups != expected_groups or set(labels[protein]) & set(labels[~protein]):
+		raise ValueError('8DBU requires the expected 22 labeled ATP synthase polymer chains')
+	alpha_carbon = protein & (numpy.array(data['_atom_site.label_atom_id']) == 'CA')
+	if set(labels[alpha_carbon]) != set('ABCDEFGHIJKLMNOPQRSTUV'):
+		raise ValueError('8DBU requires C-alpha coordinates for every protein subunit')
+
+	centroids = numpy.array([coordinates[alpha_carbon & (labels == chain)].mean(axis=0)
+		for chain in RING_CHAINS])
+	origin = centroids.mean(axis=0)
+	ring = centroids - origin
+	_, singular_values, axes = numpy.linalg.svd(ring, full_matrices=False)
+	precision = numpy.finfo(ring.dtype).eps * max(ring.shape) * singular_values[0]
+	# Rounding can change each component of a centroid difference by one output unit.
+	coordinate_resolution = numpy.sqrt(3) * 10.0 ** -COORDINATE_DECIMALS
+	direction_resolution = max(coordinate_resolution, precision)
+	pair_rows, pair_columns = numpy.triu_indices(len(centroids), k=1)
+	separations = centroids[pair_rows] - centroids[pair_columns]
+	if numpy.any(numpy.linalg.norm(separations, axis=1) <= direction_resolution):
+		raise ValueError('8DBU requires ten distinct c-subunit positions around the c-ring')
+	# A unique least-squares plane needs a separation between the two smallest singular values.
+	# The rounding bound for their difference grows with the square root of the centroid count.
+	gap_resolution = max(numpy.sqrt(len(ring)) * coordinate_resolution, precision)
+	if singular_values[-2] - singular_values[-1] <= gap_resolution:
+		raise ValueError('8DBU c-subunit centroids must define a unique fitted plane')
+	z_axis = axes[-1]
+
+	head = coordinates[alpha_carbon & numpy.isin(labels, list(HEAD_CHAINS))].mean(axis=0)
+	head_height = (head - origin) @ z_axis
+	if abs(head_height) <= direction_resolution:
+		raise ValueError('8DBU F1 head centroid must define which side of the c-ring plane is up')
+	if head_height < 0:
+		z_axis = -z_axis
+	anchor = coordinates[alpha_carbon & (labels == 'V')].mean(axis=0) - origin
+	anchor_height = anchor @ z_axis
+	x_axis = anchor - anchor_height * z_axis
+	x_length = numpy.linalg.norm(x_axis)
+	if x_length <= direction_resolution:
+		raise ValueError('8DBU subunit a centroid must define an in-plane direction')
+	x_axis /= x_length
+	basis = numpy.column_stack((x_axis, numpy.cross(z_axis, x_axis), z_axis))
+	return origin, basis
+
+
+#============================================
 def write_coordinates(data: dict, coordinates: numpy.ndarray, keep: numpy.ndarray,
 	path: pathlib.Path) -> None:
 	"""Preserve every deposited atom-site identity field in a prepared mmCIF table."""
@@ -75,7 +125,8 @@ def write_coordinates(data: dict, coordinates: numpy.ndarray, keep: numpy.ndarra
 	fields = {key: [values[i] for i in selected] for key, values in data.items()
 		if key.startswith('_atom_site.')}
 	for column, axis in enumerate('xyz'):
-		fields[f'_atom_site.Cartn_{axis}'] = [f'{coordinates[i, column]:.6f}' for i in selected]
+		fields[f'_atom_site.Cartn_{axis}'] = [
+			f'{coordinates[i, column]:.{COORDINATE_DECIMALS}f}' for i in selected]
 	fields['data_'] = '8dbu_rigid_staging'
 	writer = Bio.PDB.MMCIFIO()
 	writer.set_dict(fields)
@@ -85,20 +136,25 @@ def write_coordinates(data: dict, coordinates: numpy.ndarray, keep: numpy.ndarra
 #============================================
 def prepare(root: pathlib.Path, output: pathlib.Path, template: dict) -> dict:
 	"""Retain complete moving coordinates, an explicit identity cutaway, and one camera."""
-	source = root / 'output/inputs/8dbu_assembly1.cif'
-	# ASVS 2.2.1: exact inspected input identity bounds this structure-specific staging.
-	if sha256(source) != INPUT_HASH:
-		raise ValueError('8DBU assembly input differs from the inspected source hash')
-	data = Bio.PDB.MMCIF2Dict.MMCIF2Dict(str(source))
+	content = (root / INPUT_PATH).read_bytes()
+	input_digest = hashlib.sha256(content).hexdigest()
+	data = Bio.PDB.MMCIF2Dict.MMCIF2Dict(io.StringIO(content.decode('utf-8')))
+	# The RCSB expanded assembly uses XXXX in its entry and data block identifiers.
+	if data.get('_entry.id', [data['data_']])[0].upper() not in {'8DBU', 'XXXX'}:
+		raise ValueError('Expected an 8DBU assembly input')
+	if set(data['_atom_site.pdbx_PDB_model_num']) != {'1'}:
+		raise ValueError('8DBU staging requires a single coordinate model numbered 1')
+	atom_ids = data['_atom_site.id']
+	if len(set(atom_ids)) != len(atom_ids):
+		raise ValueError('8DBU atom-site IDs must be unique')
 	coordinates = numpy.array([[float(value) for value in data[f'_atom_site.Cartn_{axis}']]
 		for axis in 'xyz']).T
-	labels = data['_atom_site.label_asym_id']
-	rotor = numpy.array([chain in ROTOR_CHAINS for chain in labels])
-	if len(coordinates) != 36917 or rotor.sum() != 8772:
-		raise ValueError('Expected 36,917 total atoms, including 8,772 complete rotor atoms')
 	if not numpy.isfinite(coordinates).all():
 		raise ValueError('Non-finite structural input')
-	local = (coordinates - ORIGIN) @ BASIS
+	labels = numpy.array(data['_atom_site.label_asym_id'])
+	rotor = numpy.isin(labels, sorted(ROTOR_CHAINS))
+	origin, basis = motor_basis(data, coordinates, labels)
+	local = (coordinates - origin) @ basis
 	visible = cutaway_mask(local, rotor)
 	minimum, maximum = numpy.full(3, numpy.inf), numpy.full(3, -numpy.inf)
 	for index in range(FRAME_COUNT):
@@ -117,14 +173,16 @@ def prepare(root: pathlib.Path, output: pathlib.Path, template: dict) -> dict:
 			('id', 'label_asym_id', 'auth_asym_id', 'label_seq_id', 'auth_seq_id',
 			'label_comp_id', 'label_atom_id', 'label_alt_id', 'pdbx_PDB_model_num')})
 	mask = {'definition': 'stationary atoms omitted where local_y > 0.6 * abs(local_x)',
-		'visible_atom_ids': [data['_atom_site.id'][i] for i in numpy.flatnonzero(visible)],
-		'omitted_atom_ids': [data['_atom_site.id'][i] for i in numpy.flatnonzero(~visible)],
-		'rotor_atom_ids': [data['_atom_site.id'][i] for i in numpy.flatnonzero(rotor)],
+		'visible_atom_ids': [atom_ids[i] for i in numpy.flatnonzero(visible)],
+		'omitted_atom_ids': [atom_ids[i] for i in numpy.flatnonzero(~visible)],
+		'rotor_atom_ids': [atom_ids[i] for i in numpy.flatnonzero(rotor)],
 		'atom_identities': identities}
+	preparation = output / 'preparation.json'
+	preparation.unlink(missing_ok=True)
 	(output / 'identity_mask.json').write_text(json.dumps(mask, indent=2) + '\n')
 	for index in range(FRAME_COUNT):
 		moved = rotor_frame(local, rotor, index)
-		world = moved @ BASIS.T + ORIGIN
+		world = moved @ basis.T + origin
 		# Keep stationary positions bit-identical before the six-decimal text handoff.
 		world[~rotor] = coordinates[~rotor]
 		write_coordinates(data, world, numpy.ones(len(rotor), dtype=bool),
@@ -133,18 +191,18 @@ def prepare(root: pathlib.Path, output: pathlib.Path, template: dict) -> dict:
 			output / 'coordinates' / f'cutaway_{index:03d}.cif')
 		(output / 'scenes' / f'frame_{index:03d}.json').write_text(
 			json.dumps(template, indent=2) + '\n')
-	metadata = {'input': str(source.relative_to(root)), 'input_sha256': INPUT_HASH,
+	metadata = {'input': str(INPUT_PATH), 'input_sha256': input_digest,
 		'original_atoms': len(coordinates), 'rotor_atoms': int(rotor.sum()),
 		'stationary_atoms': int((~rotor).sum()), 'visible_atoms': int(visible.sum()),
 		'cutaway_omitted_atoms': int((~visible).sum()), 'rotor_label_chains': sorted(ROTOR_CHAINS),
-		'axis_origin_angstrom': ORIGIN.tolist(), 'basis_columns_x_y_z': BASIS.tolist(),
+		'axis_origin_angstrom': origin.tolist(), 'basis_columns_x_y_z': basis.tolist(),
 		'view_elevation_degrees': 8, 'camera_center': center.tolist(),
 		'scale_pixels_per_angstrom': float(scale), 'all_frame_sphere_minimum': minimum.tolist(),
 		'all_frame_sphere_maximum': maximum.tolist(), 'dimensions': [480, 720],
 		'frames': FRAME_COUNT, 'fps': 25, 'seconds': 5,
 		'motion': 'rigid mechanical staging from one experimental structure; frozen housing; '
 		'not a sterically validated trajectory, catalytic cycle, pathway or measured kinetics'}
-	(output / 'preparation.json').write_text(json.dumps(metadata, indent=2) + '\n')
+	preparation.write_text(json.dumps(metadata, indent=2) + '\n')
 	return metadata
 
 
@@ -179,9 +237,8 @@ def overlay(protein: PIL.Image.Image, metadata: dict) -> PIL.Image.Image:
 
 
 #============================================
-def render(output: pathlib.Path, binary: pathlib.Path, indices: list[int]) -> None:
+def render(output: pathlib.Path, binary: pathlib.Path, indices: list[int], metadata: dict) -> None:
 	"""Restore the native trimmed PNG at its exact sidecar origin, without resampling."""
-	metadata = json.loads((output / 'preparation.json').read_text())
 	with (output / 'illustrate.log').open('a') as log:
 		for index in indices:
 			native = output / 'native' / f'frame_{index:03d}.png'
@@ -272,15 +329,19 @@ def main() -> None:
 	indices = list(range(FRAME_COUNT)) if args.frames is None else args.frames
 	if not indices or any(index < 0 or index >= FRAME_COUNT for index in indices):
 		raise ValueError('Frame indices must be in 0..124')
-	if not (output / 'preparation.json').is_file():
+	preparation = output / 'preparation.json'
+	if not preparation.is_file():
 		raise ValueError('Run with --prepare before rendering')
-	if sha256(root / 'output/inputs/8dbu_assembly1.cif') != INPUT_HASH:
-		raise ValueError('Original structural input changed after preparation')
+	metadata = json.loads(preparation.read_text())
+	if sha256(root / INPUT_PATH) != metadata['input_sha256']:
+		raise ValueError('Original structural input changed; run with --prepare before rendering')
 	started = time.monotonic()
 	record = provenance(root, output, binary)
-	render(output, binary, indices)
+	render(output, binary, indices, metadata)
 	if sha256(binary) != record['executable_sha256']:
 		raise ValueError('Native executable changed during rendering')
+	record['input'] = metadata['input']
+	record['input_sha256'] = metadata['input_sha256']
 	record['rendered_indices'] = indices
 	record['wall_seconds'] = time.monotonic() - started
 	(output / 'render.json').write_text(json.dumps(record, indent=2) + '\n')

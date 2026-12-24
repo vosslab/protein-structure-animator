@@ -103,24 +103,15 @@ dialog button{float:right}
  <video muted loop playsinline controls></video><p></p>
 </dialog>
 <script>
-const {capsidsOnly,holdDuration,symmetryViews,capsidCards}=__SHOWCASE_CONFIG__
+const {capsidsOnly,holdDuration,symmetryViews,capsidCards,moleculeCards}=__SHOWCASE_CONFIG__
 const capsidGroup='Virus capsids'
-const moleculeRows=[
- ['2HHB','Hemoglobin','Assembly','Follow the two blue alpha chains and two gold beta chains. Where can you see the burgundy hemes?'],
- ['1BKV','Collagen-like peptide','Assembly','Trace one chain through the triple helix. Where do the pink hydroxyprolines cluster?'],
- ['1TIM','Triose phosphate isomerase','Assembly','The identical subunits fade in turn. Where does one fit into the other?'],
- ['3PTB','Trypsin','Binding sites','How deeply does pink benzamidine sit in the pocket? A gold calcium ion is mostly hidden.'],
- ['1LYZ','Lysozyme','Binding sites','Find pink Glu35 and gold Asp52. What shape does the surrounding surface make?'],
- ['1MBN','Myoglobin','Binding sites','Watch the outer protein fade. Where is the gold iron atom in the burgundy heme?'],
- ['1BNA','B-DNA','DNA & RNA','The pink band follows base pairs. Which two strands contribute to each pair?'],
- ['1AOI','Nucleosome','DNA & RNA','Watch the orange and gold DNA tip into profile. How many wraps can you see?'],
- ['1EHZ','Phenylalanine tRNA','DNA & RNA','Find the pink anticodon and the gold CCA end. How far apart are they in the folded RNA?'],
- ['1UBQ','Ubiquitin','Single chains','Teal follows the sequence. Where does the gold tail, residues 71 to 76, leave the fold?'],
- ['1GFL','Green fluorescent protein','Single chains','As the green barrel fades, where are the pink residues 65 to 67?'],
- ['1CRN','Crambin','Single chains','Each disulfide pair has its own color. Which pairs look like one sphere from some angles?']
-]
-const capsidRows=capsidCards.map(entry=>[entry.code,entry.name,capsidGroup,entry.prompt,entry])
-const rows=capsidsOnly?capsidRows:[...moleculeRows,...capsidRows]
+const capsidRows=capsidCards.map(entry=>({
+ code:entry.code,title:entry.name,group:capsidGroup,question:entry.prompt,
+ mediaPath:entry.mediaPath,lattice:entry
+}))
+const rows=capsidsOnly?capsidRows:[...moleculeCards,...capsidRows]
+const htmlEntities={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}
+const escapeHtml=value=>value.replace(/[&<>"']/g,character=>htmlEntities[character])
 const nav=document.querySelector('nav')
 const main=document.querySelector('main')
 const dialog=document.querySelector('dialog')
@@ -143,24 +134,23 @@ if(capsidsOnly){
  document.querySelector('#overview').textContent='The coats stay fixed as the camera turns. Each view has its own scale.'
  nav.hidden=true
 }
-for(const [id,title,group,question,lattice] of rows){
- const mediaPath=lattice?lattice.mediaPath:(['1BKV','2HHB'].includes(id)?'../quaternary/':'')+id
+for(const {code:id,title,group,question,mediaPath,lattice} of rows){
  const movieBase=lattice?mediaPath:mediaPath+'/animation'
  const poster=mediaPath+(lattice?'_poster.webp':'/poster.webp')
  const downloadBase=lattice?mediaPath.split('/').pop():id
  const movies={mp4:movieBase+'.mp4',webp:movieBase+'.webp',gif:movieBase+'.gif'}
  const downloads=Object.entries(movies).map(([ext,href])=>
-  `<a download="${downloadBase}.${ext}" href="${href}">${ext.toUpperCase()}</a>`).join('')
+  `<a download="${escapeHtml(downloadBase)}.${ext}" href="${escapeHtml(href)}">${ext.toUpperCase()}</a>`).join('')
  const meta=lattice
-  ?`${lattice.label} &middot; ${lattice.classLabel} &middot; (<i>h</i>, <i>k</i>) = (${lattice.h}, ${lattice.k})`
-  :group
+  ?`${escapeHtml(lattice.label)} &middot; ${escapeHtml(lattice.classLabel)} &middot; (<i>h</i>, <i>k</i>) = (${lattice.h}, ${lattice.k})`
+  :escapeHtml(group)
  const card=document.createElement('article')
  card.dataset.group=group
  if(lattice) card.dataset.latticeClass=lattice.latticeClass
  card.innerHTML=`<div class="meta${lattice?' lattice-meta':''}"><span>${meta}</span>
- <a href="https://www.rcsb.org/structure/${id}">${id}</a></div>
- <video muted loop playsinline aria-label="${title}" poster="${poster}" src="${movies.mp4}"></video>
- <h2>${title}</h2><p>${question}</p><footer><button type="button" aria-label="Enlarge ${title}">Enlarge</button>
+ <a href="https://www.rcsb.org/structure/${escapeHtml(id)}">${escapeHtml(id)}</a></div>
+ <video muted loop playsinline aria-label="${escapeHtml(title)}" poster="${escapeHtml(poster)}" src="${escapeHtml(movies.mp4)}"></video>
+ <h2>${escapeHtml(title)}</h2><p>${escapeHtml(question)}</p><footer><button type="button" aria-label="Enlarge ${escapeHtml(title)}">Enlarge</button>
  ${downloads}</footer>`
  const video=card.querySelector('video')
  if(lattice){
@@ -192,7 +182,7 @@ for(const view of symmetryViews){
  }
  axisButtons.append(button)
 }
-const groups=capsidsOnly?[]:['',...new Set(rows.map(row=>row[2]))]
+const groups=capsidsOnly?[]:['',...new Set(rows.map(row=>row.group))]
 for(const group of groups){
  const button=document.createElement('button')
  button.type='button'

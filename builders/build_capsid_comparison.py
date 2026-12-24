@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Compose nine synchronized capsid tours for a single lecture-slide video."""
 
-import json
 import pathlib
 import subprocess
 import tempfile
@@ -9,27 +8,12 @@ import xml.sax.saxutils
 
 import PIL.Image
 
-import builders.build_ccmv as build_ccmv
-import builders.build_douge as build_douge
-import builders.build_hk97 as build_hk97
-import builders.build_nomega as build_nomega
-import builders.build_pm2 as build_pm2
-import builders.build_rice_dwarf as build_rice_dwarf
-import builders.build_sputnik as build_sputnik
-import builders.build_stiv as build_stiv
-import builders.build_stmv as build_stmv
+import builders.capsid_catalog as capsid_catalog
 import protein_animator.capsids as capsids
 import protein_animator.native as native
 import protein_animator.svg as svg
 
-OUT = native.ROOT / 'output/showcase'
 WIDTH, HEIGHT = 1920, 1080
-TOURS = (
-	build_stmv, build_ccmv, build_nomega,
-	build_hk97, build_douge, build_rice_dwarf,
-	build_pm2, build_sputnik, build_stiv,
-)
-AXES = (('5', 'Vertex'), ('2', 'Edge midpoint'), ('3', 'Face center'))
 CLASS_DESCRIPTIONS = {'I': 'straight', 'II': 'equal steps'}
 INK = '#152f3a'
 MUTED = '#405d67'
@@ -42,7 +26,6 @@ CELL_WIDTH, CELL_HEIGHT = 608, 308
 CUE_WIDTH, CUE_GAP = 288, 12
 WALK_STEP = 22
 WALK_DIAGONAL_Y = WALK_STEP * 3 ** 0.5 / 2
-NATIVE_SIZE = 640
 TILE_SIZE = 306
 
 
@@ -55,14 +38,15 @@ def tile_center(index: int) -> tuple[int, int]:
 
 
 #============================================
-def axis_cue(fold: str, turning: bool) -> str:
+def axis_cue(fold: int, turning: bool) -> str:
 	"""Draw the held axis or the destination of the current turn."""
 	art = ''
-	row_left = WIDTH - LEFT - len(AXES) * CUE_WIDTH - (len(AXES) - 1) * CUE_GAP
-	for index, (axis, feature) in enumerate(AXES):
+	axes = capsids.TOUR.starts
+	row_left = WIDTH - LEFT - len(axes) * CUE_WIDTH - (len(axes) - 1) * CUE_GAP
+	for index, axis in enumerate(axes):
 		left = row_left + index * (CUE_WIDTH + CUE_GAP)
 		center = left + CUE_WIDTH // 2
-		label = f'{axis}-fold {feature.lower()}'
+		label = f'{axis}-fold {capsids.AXIS_FEATURES[axis].lower()}'
 		active = axis == fold
 		in_transit = active and turning
 		fill, stroke, color = 'white', RULE, MUTED
@@ -138,7 +122,7 @@ def tile_labels(capsid: capsids.Capsid, x: int, y: int) -> str:
 
 
 #============================================
-def backdrop(fold: str, turning: bool, path: pathlib.Path) -> PIL.Image.Image:
+def backdrop(fold: int, turning: bool, path: pathlib.Path) -> PIL.Image.Image:
 	"""Rasterize the fixed slide labels and one state of the live axis cue."""
 	right = WIDTH - LEFT
 	bottom = TOP + 3 * CELL_HEIGHT
@@ -151,9 +135,9 @@ def backdrop(fold: str, turning: bool, path: pathlib.Path) -> PIL.Image.Image:
 		art += f'<path d="M{LEFT} {y}H{right}" stroke="{RULE}"/>'
 	for x in range(LEFT + CELL_WIDTH, right, CELL_WIDTH):
 		art += f'<path d="M{x} {TOP}V{bottom}" stroke="{RULE}"/>'
-	for index, tour in enumerate(TOURS):
+	for index, capsid in enumerate(capsid_catalog.COMPARISON):
 		x, y = tile_center(index)
-		art += tile_labels(tour.CAPSID, x + TILE_SIZE // 2 + 13, y)
+		art += tile_labels(capsid, x + TILE_SIZE // 2 + 13, y)
 	art += f'<text x="{LEFT}" y="1061" fill="{MUTED}" font-size="24">'
 	art += 'Schematic lattice walks between neighboring fivefold vertices, viewed from outside</text>'
 	art += f'<text x="{right}" y="1061" fill="{MUTED}" font-size="24" text-anchor="end">'
@@ -171,7 +155,7 @@ def composite(background: PIL.Image.Image, sources: list[tuple[pathlib.Path, tup
 	canvas = background.copy()
 	for index, (path, crop_origin) in enumerate(sources):
 		x, y = tile_center(index)
-		native_canvas = PIL.Image.new('RGBA', (NATIVE_SIZE, NATIVE_SIZE))
+		native_canvas = PIL.Image.new('RGBA', (native.CANVAS_SIZE, native.CANVAS_SIZE))
 		# Restore the whole-motion crop to its original position before scaling.
 		with PIL.Image.open(path) as image:
 			native_canvas.paste(image, crop_origin)
@@ -183,70 +167,28 @@ def composite(background: PIL.Image.Image, sources: list[tuple[pathlib.Path, tup
 
 
 #============================================
-def cue(index: int, axis_frames: dict[str, int]) -> tuple[str, bool]:
-	"""Show a destination cue during a turn and mark an axis only during its hold."""
-	for fold, _ in AXES:
-		start = axis_frames[fold]
-		if index < start:
-			return fold, True
-		if index < start + capsids.HOLD:
-			return fold, False
-	return '5', True
-
-
-#============================================
-def tour_schedule() -> tuple[int, dict[str, int]]:
-	"""Return the frame count and first held frame of each axis in tour order."""
-	count, axis_frames = 0, {}
-	for (fold, _), turn in zip(AXES, capsids.TURNS, strict=True):
-		axis_frames[fold] = count
-		count += capsids.HOLD + turn
-	return count, axis_frames
-
-
-#============================================
-def read_completed_tour(capsid: capsids.Capsid) -> dict:
-	"""Read the completion record and check its schedule and native canvas crop."""
-	code = capsid.code
-	path = OUT / code / 'render.json'
-	if not path.is_file():
-		raise FileNotFoundError(f'{code} needs a completed tour with {path}')
-	record = json.loads(path.read_text())
-	count, axis_frames = tour_schedule()
-	if (record['T'], record.get('pseudo', False), record['frames'], record['fps'],
-		record['axis_frames']) != (capsid.t, capsid.pseudo, count, capsids.FPS, axis_frames):
-		raise ValueError(
-			f'{code} has incompatible triangulation, timing or symmetry stops. Rebuild its tour.')
-	left, top, right, bottom = record['crop']
-	if not (0 <= left < right <= NATIVE_SIZE and 0 <= top < bottom <= NATIVE_SIZE):
-		raise ValueError(f'{code} tour crop extends beyond its native canvas')
-	return record
-
-
-#============================================
 def build() -> None:
 	"""Use the nine completed native frame sequences to write the comparison."""
-	count, axis_frames = tour_schedule()
-	fps = capsids.FPS
+	tour = capsids.TOUR
 	sources = []
-	for tour in TOURS:
-		record = read_completed_tour(tour.CAPSID)
+	for capsid in capsid_catalog.COMPARISON:
+		record = capsids.read_completed_tour(capsid)
 		left, top, _, _ = record['crop']
-		sources.append((OUT / tour.CAPSID.code / 'frames', (left, top)))
-	with tempfile.TemporaryDirectory(dir=OUT) as scratch:
+		sources.append((capsids.OUT / capsid.code / 'frames', (left, top)))
+	with tempfile.TemporaryDirectory(dir=capsids.OUT) as scratch:
 		directory = pathlib.Path(scratch)
 		backgrounds = {(fold, turning): backdrop(fold, turning, directory / 'labels.png')
-			for fold, _ in AXES for turning in (False, True)}
+			for fold in tour.starts for turning in (False, True)}
 		movie = directory / 'capsids.mp4'
 		poster = directory / 'capsids_poster.webp'
 		command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-f', 'rawvideo',
-			'-pixel_format', 'rgb24', '-video_size', f'{WIDTH}x{HEIGHT}', '-framerate', str(fps),
+			'-pixel_format', 'rgb24', '-video_size', f'{WIDTH}x{HEIGHT}', '-framerate', str(tour.fps),
 			'-i', 'pipe:0', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p',
 			'-movflags', '+faststart', movie]
 		with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
 			previous = None
-			for index in range(count):
-				state = cue(index, axis_frames)
+			for index in range(tour.frame_count):
+				state = tour.cue(index)
 				if state[1] or state != previous:
 					frame_sources = [(frames / f'frame_{index:03d}.png', origin)
 						for frames, origin in sources]
@@ -259,8 +201,8 @@ def build() -> None:
 			encoder.stdin.close()
 			if encoder.wait():
 				raise subprocess.CalledProcessError(encoder.returncode, command)
-		movie.replace(OUT / movie.name)
-		poster.replace(OUT / poster.name)
+		movie.replace(capsids.OUT / movie.name)
+		poster.replace(capsids.OUT / poster.name)
 
 
 if __name__ == '__main__':

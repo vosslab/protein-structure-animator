@@ -12,6 +12,7 @@ import numpy
 import PIL.Image
 
 # Local repo modules
+import builders.capsid_catalog as capsid_catalog
 import builders.build_capsid_comparison as comparison
 import protein_animator.capsid_shell as capsid_shell
 import protein_animator.capsids as capsids
@@ -55,8 +56,8 @@ def native_projection(centers: numpy.ndarray, scene: dict) -> numpy.ndarray:
 #============================================
 def tile_projection(points: numpy.ndarray, origin: tuple[int, int]) -> numpy.ndarray:
 	"""Rotate the continuous full-canvas coordinates by the same quarter turn as the PNG."""
-	turn = numpy.column_stack((points[:, 1], comparison.NATIVE_SIZE - points[:, 0]))
-	placed = turn * (comparison.TILE_SIZE / comparison.NATIVE_SIZE) + origin
+	turn = numpy.column_stack((points[:, 1], native.CANVAS_SIZE - points[:, 0]))
+	placed = turn * (comparison.TILE_SIZE / native.CANVAS_SIZE) + origin
 	return placed
 
 
@@ -64,13 +65,13 @@ def tile_projection(points: numpy.ndarray, origin: tuple[int, int]) -> numpy.nda
 def tour_panel(capsid: capsids.Capsid, walk: list) -> tuple[PIL.Image.Image, numpy.ndarray]:
 	"""Read a completed tour and restore the matched image and geometry for its held view."""
 	code = capsid.code
-	directory = comparison.OUT / code
-	record = comparison.read_completed_tour(capsid)
+	directory = capsids.OUT / code
+	record = capsids.read_completed_tour(capsid)
 	if len(walk) != capsid.h + capsid.k + 1:
 		raise ValueError(f'{code} walk does not match the labeled step count')
-	frame = f"frame_{record['axis_frames']['2']:03d}"
+	frame = f'frame_{capsids.TOUR.starts[2]:03d}'
 	scene = json.loads((directory / 'scenes' / f'{frame}.json').read_text())
-	size = comparison.NATIVE_SIZE
+	size = native.CANVAS_SIZE
 	if (scene['width'], scene['height'], scene['model'], scene['assembly']) != (size, size, 1, '1'):
 		raise ValueError(f'{code} needs its model 1, assembly 1 native canvas')
 	chains = ''.join(rule['selector']['chain']['id'] for rule in scene['atom_rules']
@@ -148,10 +149,10 @@ def annotation(paths: list[numpy.ndarray]) -> str:
 		art += f'<path d="M{left} {y}H{right}" stroke="{comparison.RULE}"/>'
 	for x in range(left + comparison.CELL_WIDTH, right, comparison.CELL_WIDTH):
 		art += f'<path d="M{x} {top}V{bottom}" stroke="{comparison.RULE}"/>'
-	for index, (tour, points) in enumerate(zip(comparison.TOURS, paths, strict=True)):
+	for index, (capsid, points) in enumerate(zip(capsid_catalog.COMPARISON, paths, strict=True)):
 		x, y = comparison.tile_center(index)
-		art += comparison.tile_labels(tour.CAPSID, x + comparison.TILE_SIZE // 2 + 13, y)
-		art += walk_overlay(points, tour.CAPSID.h)
+		art += comparison.tile_labels(capsid, x + comparison.TILE_SIZE // 2 + 13, y)
+		art += walk_overlay(points, capsid.h)
 	art += f'<text x="{left}" y="1061" fill="{comparison.MUTED}" font-size="24">'
 	art += 'Rice dwarf markers show P8 trimer junctions. STIV ends mark the turret bases.</text>'
 	art += f'<text x="{right}" y="1061" fill="{comparison.MUTED}" font-size="24" text-anchor="end">'
@@ -165,14 +166,14 @@ def main() -> None:
 	walks = json.loads(SOURCES.read_text())
 	figure = PIL.Image.new('RGBA', (comparison.WIDTH, comparison.HEIGHT), 'white')
 	paths = []
-	for index, tour in enumerate(comparison.TOURS):
+	for index, capsid in enumerate(capsid_catalog.COMPARISON):
 		x, y = comparison.tile_center(index)
 		half = comparison.TILE_SIZE // 2
 		origin = x - half, y - half
-		panel, points = tour_panel(tour.CAPSID, walks[tour.CAPSID.code])
+		panel, points = tour_panel(capsid, walks[capsid.code])
 		figure.alpha_composite(panel, origin)
 		paths.append(tile_projection(points, origin))
-	with tempfile.TemporaryDirectory(prefix='capsid_walks_', dir=comparison.OUT) as folder:
+	with tempfile.TemporaryDirectory(prefix='capsid_walks_', dir=capsids.OUT) as folder:
 		work = pathlib.Path(folder)
 		labels = work / 'labels.png'
 		svg.render(annotation(paths), labels)

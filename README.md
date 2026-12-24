@@ -610,12 +610,15 @@ surface. Compare the ligand and magnesium in the
 ## Quick start
 
 Render one ten-second clip with [builders/build_trypsin.py](builders/build_trypsin.py).
-You need a Git checkout of this project, Bash, Python 3 with pip, curl, shasum, FFmpeg and
+You need a Git checkout of this project, Bash, Python 3 with pip, curl, FFmpeg and
 a separate checkout of `goodsell-oxillustrate-rs`. Building the renderer requires Rust and Cargo.
 See [docs/INSTALL.md](docs/INSTALL.md) for setup or to use an existing executable.
 
 Run from the repository root in Bash. Set `renderer_dir` to the location of the Rust checkout.
-The download script fetches missing structures for the gallery and fork, then checks their hashes.
+The download script fetches missing entries from the
+[gallery and replication input list](examples/showcase/inputs.txt). It preserves existing
+mmCIF files and validates their entry IDs and coordinates. Render records include hashes of
+the inputs passed to the renderer.
 
 ```bash
 renderer_dir=../RUST/goodsell-oxillustrate-rs
@@ -660,8 +663,9 @@ the inputs.
 source source_me.sh && python3 -m examples.showcase.render_capsids --illustrate "$illustrate"
 ```
 
-Open `output/showcase/capsids.html` to compare the nine tours. Both builds also write
-the synchronized 1080p movie to `output/showcase/capsids.mp4`.
+Open `output/showcase/capsids.html` to compare the nine tours. Both builds write
+the synchronized 1080p movie to `output/showcase/capsids.mp4`. Find individual movies
+in `output/showcase/capsids/`, for example `T07_HK97_1OHG.mp4`.
 
 **Showing these in class?** Use one MP4 per slide in LibreOffice Impress. Put `capsids.mp4`
 on a slide to show all nine capsids together in one movie. The original twelve clips played

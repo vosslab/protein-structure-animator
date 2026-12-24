@@ -15,9 +15,8 @@ helpers require `scipy>=1.11`; SciPy 1.18.1 is the tested observation, not a pin
 source source_me.sh && python3 -m pip install -r pip_requirements.txt
 ```
 
-The download scripts use `curl` and `shasum`. Install FFmpeg with the `libx264`,
-`libwebp_anim` and GIF encoders for the classroom media. You can check the installed
-encoders with `ffmpeg -hide_banner -encoders`.
+The download scripts use `curl`. Install FFmpeg with the `libx264`, `libwebp_anim` and GIF
+encoders for the classroom media. You can check them with `ffmpeg -hide_banner -encoders`.
 
 ## Native Rust renderer
 
@@ -57,27 +56,32 @@ also render the replication drawings and labels for slides.
 
 ## Choose the input set
 
-Both downloaders keep original structures in `output/inputs/` and check SHA-256 hashes.
-The commands serve different examples.
+Both downloaders fetch missing structures from RCSB and preserve local originals in
+`output/inputs/`. The commands serve different examples.
 
 - For the 21 gallery builders, seven bacterial replication chapters, type IB companion and
   optional capsid geometry illustration, run `bash examples/showcase/download_inputs.sh`.
-  It fetches missing files and checks every entry in
-  [inputs.sha256](../examples/showcase/inputs.sha256). Continue to [USAGE.md](USAGE.md).
-- For GroEL, ATP synthase, hexokinase or 3N0G, run `bash examples/download_inputs.sh`
-  on first setup. It downloads all seven files again on every run. To verify an existing
-  set without replacing it, run `shasum -a 256 -c examples/input_hashes.sha256`.
+  Continue to [USAGE.md](USAGE.md).
+- For GroEL, ATP synthase, hexokinase or 3N0G, run `bash examples/download_inputs.sh`.
+  The seven-file set includes assembly downloads used by the original examples. Its source URLs
+  are in [inputs.py](../protein_animator/inputs.py).
 
-If a hash differs, preserve the file and review the deposit and selected atoms before
-changing the recorded hash.
+The downloaders check the mmCIF entry identity and require finite atom coordinates. For a 1OEL or
+8DBU assembly with RCSB's `XXXX` entry ID, the examples downloader checks the original polymer
+chain mappings against the accession-bearing companion entry. Builders check the selections
+and assemblies they use.
 
-The classroom [inputs.sha256](../examples/showcase/inputs.sha256) manifest lists 40 mmCIF
-files. The gallery uses 12 original classroom structures and nine capsid deposits. Replication
+To try a revised deposit, keep the previous file outside the input path and rerun the
+appropriate downloader. Review the new input against the builder's teaching selection and
+assembly assumptions, then repeat the affected checks. Use the input SHA-256 recorded in the
+render receipt to identify the revision used for a specific render.
+
+The classroom [inputs.txt](../examples/showcase/inputs.txt) lists 40 PDB IDs. The gallery uses
+12 original classroom structures and nine capsid deposits. Replication
 uses 18 files, including paired endpoints and the Top1 comparison. The optional handedness
 illustration in [VIRUS_CAPSIDS.md](VIRUS_CAPSIDS.md) uses the SV40 deposit (1SVA) alongside the
 HK97 deposit from the gallery. The capsid tours need only the deposited coordinate files.
 Builders write generated structures and motion samples under `output/`.
-[input_hashes.sha256](../examples/input_hashes.sha256) separately lists seven original inputs.
 
 ## Optional Mol* and ChimeraX setup
 

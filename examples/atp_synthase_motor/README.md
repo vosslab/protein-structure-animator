@@ -42,14 +42,15 @@ defaults give a five-second `animation.webp`, compatibility GIF/MP4, and `poster
 ## Structural source
 
 Use [8DBU](https://www.rcsb.org/structure/8DBU), the epsilon-down *E. coli* ATP synthase structure,
-and its expanded biological assembly 1. The native deposition and assembly contain the same
-36,917 atom identities and coordinates: 36,734 polymer atoms in 22 chains and 183 heteroatoms.
+and render its expanded biological assembly 1. The inspected deposition and assembly contained
+the same 36,917 atom identities and coordinates, including 36,734 polymer atoms in 22 chains
+and 183 heteroatoms.
 The source is [Sobti et al., 2023](https://doi.org/10.1038/s42003-023-04414-z). The construct is
 cysteine-free with Cys-to-Ala substitutions and a beta-subunit His tag; the mmCIF records 20
 sequence conflicts despite the RCSB summary's mutation field. This example depicts the deposited
 construct and resolved residues. Missing residues and atoms remain missing; no hydrogen atoms,
-membrane lipids, missing loops or new ligands are fabricated. Original input hashes are in
-[input_hashes.sha256](../input_hashes.sha256).
+membrane lipids, missing loops or new ligands are fabricated. Preparation records the assembly
+hash and rendering checks that the source still matches the prepared coordinates.
 
 Label chains G/H are gamma/epsilon; I-R form the c10 ring. These 12 complete rotor chains contain
 8,772 atoms. Stationary polymer chains A-F/S-V plus every deposited heteroatom total 28,145 atoms.
@@ -59,17 +60,19 @@ coordinate file. Model 1 has no alternate conformers and all deposited occupanci
 
 ## Motion and cutaway
 
-The axis is normal to the plane of the ten c-subunit centroids, passes through their common
-centroid, and points toward F1. Its original-coordinate origin is
-`[226.72055535, 238.32514475, 210.93260342]` Angstrom and unit direction is
-`[-0.51517964, -0.81666960, -0.26007825]`. A positive right-handed turn corresponds to the
-synthesis direction: counterclockwise viewed from F1 toward Fo. Only the complete G-R rotor moves.
+Preparation fits a plane to the ten c-subunit C-alpha centroids. The axis passes through their
+common centroid and follows the plane normal toward the F1 head. The projection of the
+subunit-a centroid into that plane sets the local x direction. For the inspected assembly,
+the original-coordinate origin was `[226.72055535, 238.32514475, 210.93260342]` Angstrom
+and the unit direction was `[-0.51517964, -0.81666960, -0.26007825]`. A positive
+right-handed turn is counterclockwise viewed from F1 toward Fo, corresponding to
+the synthesis direction. Only the complete G-R rotor moves.
 The housing and retained nucleotides stay fixed; the illustration makes no binding-change claim.
 
 The fixed coordinate cutaway removes stationary atoms satisfying
-`local_y > 0.6 * abs(local_x)`, a viewer-facing wedge of approximately 118 degrees. It omits
-7,643 atoms and displays 29,274, including every rotor atom. The cutaway selects deposited atom
-spheres; it does not invent protein surfaces. All atom-site identity fields, the exact visible,
+`local_y > 0.6 * abs(local_x)`, a viewer-facing wedge of approximately 118 degrees. It omitted
+7,643 atoms and displayed 29,274 in the inspected assembly, including every rotor atom.
+The cutaway selects deposited atom spheres. All atom-site identity fields, the exact visible,
 omitted and rotor IDs, and all full coordinates are retained for independent inspection.
 
 Of the 183 stationary heteroatoms, retain complete ATP label chains W/Y/DA (31 atoms each),

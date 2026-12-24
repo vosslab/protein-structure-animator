@@ -161,10 +161,25 @@ and a matching reduced-motion poster per example. The classroom collection keeps
 **Why.** Readers can compare the structures without rendering local files. One crop per
 molecule fits both long helices and compact assemblies while preserving proportions.
 
-**Consequence.** The README owns its captions and links. The capture helper only updates images
-in [screenshots/](screenshots/), preserving the gallery when new examples are added.
-Keep local frames, scenes and full encodings under `output/`. Retain the original gallery
-assets and their capture records.
+**Consequence.** The README owns its captions and links. The capture helper updates published
+loops and their reduced-motion posters under `docs/animations/`. Keep local frames, scenes and
+full encodings under `output/`. Retain capture records for existing gallery assets.
+
+**Owner.** [MEDIA.md](tools/MEDIA.md) and
+[capture_readme_visuals.py](../devel/capture_readme_visuals.py).
+
+### Published media by purpose
+
+**Decision.** Keep published loops with their posters under `docs/animations/`. Group the numbered
+capsid previews and the comparison under `docs/animations/capsids/`. Use `docs/figures/` for
+standalone figures and plates, and `docs/screenshots/` for captures of application interfaces.
+
+**Why.** Preview pairs serve the same embed, including its reduced-motion view. Figures, plates
+and application captures serve different reading tasks.
+
+**Consequence.** Update embeds, download references and capture destinations together when an
+asset moves. The current migration moves tracked media directly and keeps generated frames,
+scenes and full deliveries under `output/`.
 
 **Owner.** [MEDIA.md](tools/MEDIA.md) and
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py).
@@ -219,6 +234,9 @@ rotation. Corrected native frames and teaching-size inspection support the chose
 
 **Consequence.** Check camera orientation as well as distances. Preserve the fixed cutaway, source
 axis and signed rotor motion. Keep the complete native canvas and one aspect at every display size.
+Fit the c-ring centroid plane to find the axis, orient it toward the F1 head and use the position
+of subunit a to set the side view in a right-handed basis. Validate the polymer chain groups, ring
+geometry and relative head and subunit-a positions for the deposit in use.
 
 **Owner.** [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py),
 [test_atp_synthase_geometry.py](../tests/test_atp_synthase_geometry.py) and
@@ -264,6 +282,24 @@ registration. Do not generalize this format failure to other releases or structu
 
 **Owner.** [CHIMERAX.md](tools/CHIMERAX.md) and the
 [hexokinase example](../examples/hexokinase_closure/README.md).
+
+### Accept compatible deposit revisions
+
+**Decision.** List required accessions and retrieve missing mmCIF files from RCSB. Preserve the
+original local files. Validate deposit identity and finite coordinates at download and apply the
+entry, model, chain, selection and assembly checks the individual builders need.
+
+**Why.** A revised deposit can support the same lesson. Compatibility depends on the structure
+used by the recipe. A published coordinate file's hash identifies one revision's bytes.
+
+**Consequence.** Review source revisions and repeat the affected structural and presentation checks.
+Use hashes to identify the inputs of a particular run, detect a source change during rendering and
+reject stale ATP preparation. When that preparation is stale, run it again from the revised input.
+Review the rebuilt lesson for its scientific, visual and playback outcomes.
+
+**Owner.** [inputs.py](../protein_animator/inputs.py),
+[structures.py](../protein_animator/structures.py),
+[inputs.txt](../examples/showcase/inputs.txt) and [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md).
 
 ### Separate playback and replay evidence
 
@@ -445,3 +481,21 @@ retain detail for projection and still inspection.
 while preserving their aspect ratio.
 
 **Owner.** [capsids.py](../protein_animator/capsids.py) and [encode_loop.py](../tools/encode_loop.py).
+
+### Numbered capsid delivery names
+
+**Decision.** Derive the filename prefix from the `(h, k)` triangulation number, zero-padded to at
+least two digits, with `T` for conventional tours and `pT` for pseudo-T tours. Append the short
+name and PDB ID, as in `T07_HK97_1OHG` and `pT31_STIV_3J31`.
+
+**Why.** The leading number groups the tours by lattice size and the rest of the stem identifies
+the structure when a downloaded file is used on its own.
+
+**Consequence.** Pass `output/showcase/capsids/<stem>` to the encoder's `--output-stem` to write
+`<stem>.mp4`, `<stem>.gif`, `<stem>.webp` and `<stem>_poster.webp`. Use the same download basenames
+in the local galleries and the same stems with `_demo.webp` and `_poster.webp` in the published
+previews. Keep frames, native scenes and `render.json` under `output/showcase/<PDB>/` so the
+comparison builder can find the per-structure sources.
+
+**Owner.** [capsids.py](../protein_animator/capsids.py), [encode_loop.py](../tools/encode_loop.py)
+and [index.html](../examples/showcase/index.html).

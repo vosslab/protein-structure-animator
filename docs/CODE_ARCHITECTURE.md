@@ -1,190 +1,168 @@
 # Code architecture
 
-## Overview
-
-Each classroom animation has a runnable script in [builders/](../builders/). The script
-chooses the structures, colors and motion. The Python library in
-[protein_animator/](../protein_animator/) handles work the builders share. The library
-does not import builders. A single clip and the full gallery use the same `build(binary)`
-function for each molecule.
+Each runnable script in [builders/](../builders/) chooses its structures, colors and motion.
+Shared rendering and delivery live in [protein_animator/](../protein_animator/). The
+[animation builder recipes](tools/ANIMATION_BUILDERS.md) show how to adapt these paths.
 
 ## Major components
 
-- [source_me.sh](../source_me.sh) puts the checkout root on `PYTHONPATH` so a directly
-  invoked script can import the library. [cli.py](../protein_animator/cli.py) resolves
-  `--illustrate` for every builder.
-- [examples/showcase/render.py](../examples/showcase/render.py) builds the original twelve
-  animations, calls [render_capsids.py](../examples/showcase/render_capsids.py) for nine
-  tours, their comparison and `capsids.html`. It then generates the full gallery and copies
-  the quaternary comparison page. The pages play local MP4s.
-- [structures.py](../protein_animator/structures.py) checks the original file hash and
-  selects atom rows with Biopython. [views.py](../protein_animator/views.py) creates the
-  native JSON scenes and invokes the external Rust renderer for each view.
-- [native.py](../protein_animator/native.py) supplies NumPy rotation and framing math,
-  SHA-256 hashing and Pillow canvas restoration. Both GroEL scripts also use it.
-- [svg.py](../protein_animator/svg.py) places native SVG proteins by a molecular pivot,
-  builds a vector loop and passes complete illustrations to `rsvg-convert`.
-- [delivery.py](../protein_animator/delivery.py) runs [tools/encode_loop.py](../tools/encode_loop.py)
-  as a command. The encoder checks the PNG sequence, calls FFmpeg and saves the poster.
-  This keeps the encoder usable on its own, as described in
-  [tools/TOOLS_README.md](../tools/TOOLS_README.md).
+- [source_me.sh](../source_me.sh) puts the checkout root on `PYTHONPATH`.
+  [cli.py](../protein_animator/cli.py) resolves `--illustrate`.
+- [molecule_catalog.py](../builders/molecule_catalog.py) orders the twelve classroom builds and
+  supplies gallery card text and README preview settings. The individual scripts and the
+  [showcase driver](../examples/showcase/render.py) call the same `build(binary)` functions.
+  The driver also builds the capsids and their comparison, publishes the galleries and copies
+  the quaternary page.
+- [inputs.py](../protein_animator/inputs.py) handles both download commands and checks deposits.
+  [structures.py](../protein_animator/structures.py) uses Biopython to prepare a `Structure`
+  with the native input path, output directory, coordinates, atom rows and any scene omissions.
+- [native.py](../protein_animator/native.py) shares `fixed_pose` and `render_frame` across
+  the classroom views and both GroEL rotations. The module owns the 640 x 640 canvas,
+  30-pixel framing margin and bounding-sphere math. Its helpers place a fixed molecular origin,
+  save the native scene and restore cropped PNGs at their recorded positions.
+- [svg.py](../protein_animator/svg.py) places native SVG proteins by a molecular pivot, builds
+  vector loops and rasterizes complete illustrations using `rsvg-convert`.
+- [delivery.py](../protein_animator/delivery.py) calls the standalone
+  [loop encoder](../tools/encode_loop.py) for PNG sequence checks, media and posters.
+  Its helpers withdraw the previous completion record before replacing outputs, remove surplus
+  numbered files after rendering and publish a new record after validation and encoding.
+  The bacterial film and the protein-only reel use `chapter_schedule` and `encode_chaptered`
+  to place chapter markers and keyframes at the chapter starts.
 
 ## Data flow through trypsin
 
-1. [download_inputs.sh](../examples/showcase/download_inputs.sh) fetches missing mmCIF
-   files and checks [inputs.sha256](../examples/showcase/inputs.sha256).
+1. [download_inputs.sh](../examples/showcase/download_inputs.sh) fetches missing mmCIF files for
+   the IDs in [inputs.txt](../examples/showcase/inputs.txt).
    [build_trypsin.py](../builders/build_trypsin.py) requests `output/inputs/3PTB.cif`.
-2. The library drops waters and zero-occupancy rows. It writes `selected.cif` under
+2. `structures.load` drops waters and zero-occupancy rows. It writes `selected.cif` under
    `output/showcase/3PTB/` and compares every selected atom field after reading it back.
-   Hemoglobin and collagen use a different handoff. Their native scenes omit unwanted
-   residues while the renderer reads the original files directly.
-3. The builder points the camera at benzamidine and offsets the viewing angle by 26 degrees.
-   `orbit` produces 160 views. A 22-degree swing to either side keeps the pocket visible.
-   The atoms stay fixed.
-4. The library starts from [oxillustrate.json](../examples/groel_rotation/oxillustrate.json).
-   It sets a transparent background, atom rules, orientation and framing. Each rotation
-   has determinant +1, preserving handedness. One origin, scale and depth cover the motion.
-5. Rust draws each pose with its vector renderer and exports a trimmed PNG.
-   The library pastes it at the recorded crop origin on a
-   640 x 640 transparent canvas. One padded rectangle enclosing all frames then sets the
-   final size. Centering each trimmed frame separately would make the molecule drift.
-6. The library compares the coordinate and renderer hashes before and after rendering.
-   If either changed, it stops before encoding. Otherwise the encoder receives 160 frames
-   at 16 fps. The library writes the saved hashes, selected atom count, crop, size and timing
-   to `render.json`. Here the coordinate hash identifies `selected.cif`. The manifest
-   identifies the deposit.
+   For hemoglobin and collagen, `direct=True` keeps the original input path and supplies
+   residue omissions for the scene rules.
+3. The builder aims at benzamidine and offsets the initial angle by 26 degrees. `orbit` produces
+   160 poses with a 22-degree swing to either side. The atoms stay fixed.
+4. [views.py](../protein_animator/views.py) supplies the gallery scene defaults, including
+   a transparent background. `render_views` applies the atom rules and camera angles.
+   All poses share one origin, scale and depth. Each rotation has determinant +1,
+   preserving handedness.
+5. Rust exports a trimmed PNG for each pose. The library pastes it at the recorded crop origin
+   on a 640 x 640 transparent canvas. One padded crop across all frames sets the final size
+   and keeps the pivot in place.
+6. The library checks that the native input and renderer hashes stay stable during rendering,
+   then encodes 160 frames at 16 fps. `render.json` records the hashes, selection, crop,
+   dimensions and timing. `deposit_id` and `deposit_sha256` identify the original mmCIF.
+   For trypsin, `source` is the hash of the `selected.cif` handed to the renderer.
 
 ## Revealing a buried feature
 
-A `View` holds camera angles and atom rules. For example, [build_dna.py](../builders/build_dna.py)
-changes the rules to move a pink highlight along the helix. Only the colors change along
-the sequence. The camera turns around fixed coordinates.
+A `View` holds camera angles and atom rules. [build_dna.py](../builders/build_dna.py) moves
+a pink highlight along the fixed helix while the camera turns. `return_views` eases between
+authored camera angles and back. Myoglobin uses it to show the heme pocket, and the
+nucleosome uses it to tip into profile.
 
-[build_gfp.py](../builders/build_gfp.py) uses two renders per frame. The first shows the whole
-barrel. The second shows just residues 57-74. Both use the same origin, angle and scale.
-[views.py](../protein_animator/views.py) restores each layer to the native canvas before
-blending with premultiplied alpha. This keeps the segment in place while the barrel fades.
-Myoglobin, crambin and triose phosphate isomerase use the same method.
+[build_gfp.py](../builders/build_gfp.py) uses `reveal` to pulse in a second exposure of
+residues 57-74. Both exposures use the same origin, angle and scale.
+[views.py](../protein_animator/views.py) restores the layers to the native canvas before
+blending with premultiplied alpha. Myoglobin and crambin also use `reveal`. Triose phosphate
+isomerase varies each frame's focus to fade between its two subunits.
 
 ## Building the capsid comparison
 
-Each capsid builder chooses the deposited label chains, colors and sphere radius. Its
-`Capsid` records the reviewed `h` and `k` steps independently of the coat palette.
-Those steps determine the triangulation number and lattice class.
-[capsid_shell.py](../protein_animator/capsid_shell.py) checks the original mmCIF
-and uses the deposited assembly operations to find the common center and framing radius.
-`Shell.copy_centers` stores the assembly-space C-alpha centroid for each label chain
-and operation ID.
-[icosahedral.py](../protein_animator/icosahedral.py) derives adjacent fivefold, twofold and
-threefold views from the deposited rotations and closes the camera loop.
-[capsids.py](../protein_animator/capsids.py) sets the shared 240-frame timing at 20 fps, applies the polymer
-C-alpha selection through scene rules and passes the original mmCIF to
-[views.py](../protein_animator/views.py) for native assembly 1 expansion in model 1.
-The source hash in each `render.json` identifies the original file.
+Each capsid builder declares a `CAPSID` with deposited label chains, colors, sphere radius,
+teaching prompt and lattice steps. The reviewed `h` and `k` steps determine the triangulation
+number and lattice class. `COMPARISON` in [capsid_catalog.py](../builders/capsid_catalog.py)
+orders the nine capsids used by the lecture slide and the lattice-walk plate. The plate
+reads the corresponding records in [walks.json](figures/capsid_plates/walks.json).
+`CAPSIDS` starts with the same nine and supplies the individual tour builds, gallery cards
+and README preview captures.
 
-[build_capsid_comparison.py](../builders/build_capsid_comparison.py) provides
-`read_completed_tour`, which checks a tour's triangulation, timing, symmetry stops and
-crop bounds. The comparison uses each saved crop origin to center the camera pivot
-in a 3 x 3 grid and adds axis cues, lattice labels and step diagrams.
-[render_capsids.py](../examples/showcase/render_capsids.py) sends the
-same axis stop times and lattice data to both gallery pages built from
-[index.html](../examples/showcase/index.html). The pages use the class data to filter capsids.
-See [CAPSIDS.md](../examples/showcase/CAPSIDS.md#build-the-comparison) for the build commands.
+[capsid_shell.py](../protein_animator/capsid_shell.py) uses the deposited assembly operations
+to find the center and framing radius. `Shell.copy_centers` stores the assembly-space C-alpha
+centroid by label chain and operation ID. [icosahedral.py](../protein_animator/icosahedral.py)
+derives adjacent fivefold, twofold and threefold views from the rotations.
+The shared [Tour](../protein_animator/tour.py) samples holds and turns across 240 frames at 20 fps.
+[capsids.py](../protein_animator/capsids.py) calls `render_framed_views` with polymer C-alpha rules
+for native assembly 1 expansion in model 1. The source hash identifies the original mmCIF.
+`Capsid.media_path` supplies the file stem for encoding, galleries and README previews.
 
-The optional figure scripts run independently.
-[capture_capsid_plates.py](../devel/capture_capsid_plates.py) renders the symmetry,
-handedness and trimer plates. [capture_capsid_walks.py](../devel/capture_capsid_walks.py) reuses
-`read_completed_tour` and `Shell.copy_centers` to mark lattice walks on the saved twofold views. See
-[figures/capsid_plates/README.md](figures/capsid_plates/README.md) for the figure methods.
+The [comparison builder](../builders/build_capsid_comparison.py) calls
+`capsids.read_completed_tour` to check triangulation, timing, symmetry stops and crop bounds.
+It uses each saved crop origin to center the camera pivot in a 3 x 3 grid and takes its axis cues
+from the shared tour. [render_capsids.py](../examples/showcase/render_capsids.py) supplies the same
+stop times and lattice data to the gallery template.
+[CAPSIDS.md](../examples/showcase/CAPSIDS.md#build-the-comparison) gives the build commands.
+
+The [capsid figure methods](figures/capsid_plates/README.md) cover the optional plate and walk
+scripts. The lattice walks reuse `capsids.read_completed_tour` and `Shell.copy_centers`
+to mark the saved twofold views.
 
 ## Composing the replication animations
 
-The seven bacterial builders in [builders/](../builders/) stage origin, fork, priming, leading,
-lagging, maturation and termination. [type_ii_gate.py](../protein_animator/type_ii_gate.py)
-draws staggered cuts in both DNA backbones, keeps bases on their moving fragments, passes a
-duplex through the cuts and reseals them for both *E. coli* gyrase and Topo IV.
-[gyrase.py](../protein_animator/gyrase.py) supplies the fork's eight-second cutaway before its
-overview shows strain relaxation. The termination builder maps that shared gate motion onto its
-shorter local time. The separate
-[build_replication_top1.py](../builders/build_replication_top1.py) companion stages a human
-type IB nick, controlled swivel and resealing from 1A31. Each builder owns its lesson sequence
-and selects editable stills.
-[replication_proteins.py](../protein_animator/replication_proteins.py) maps a short role name to
-reviewed author chains, an optional asymmetric-unit choice, colors, pivot and camera. This keeps a
-reused protein registered consistently without merging the lessons into one builder.
+The seven bacterial builders stage origin opening, fork opening, priming, leading-strand
+extension, lagging-strand synthesis, maturation and termination. The eighth stages human
+Top1 nicking, controlled swivel and resealing from 1A31. Each builder declares a
+`replication.Chapter` with a timed scene function, duration, SVG metadata, named stills in
+seconds and a poster choice.
 
-The optional [build_replication_closeups.py](../builders/build_replication_closeups.py) builder
-renders a separate 40-second, 20 fps protein-only reel. Its eight five-second close-ups reuse the
-motion registry and the chapter encoder. Each role receives one whole-motion union box from its
-native samples, retaining the registered pivot while its view remains stable. The reel writes
-`output/replication/protein_motion.mp4` and keeps its native handoffs in
-`output/replication/closeups/`.
+[type_ii_gate.py](../protein_animator/type_ii_gate.py) draws staggered backbone cuts, duplex
+passage and resealing for both *E. coli* gyrase and Topo IV. [gyrase.py](../protein_animator/gyrase.py)
+supplies the fork's eight-second cutaway. The termination builder maps the gate motion onto its own
+timeline. [synthesis.py](../protein_animator/synthesis.py) draws directional DNA and RNA rails,
+termini, growth marks and the moving fork.
 
+[replication_proteins.py](../protein_animator/replication_proteins.py) maps each protein role
+to reviewed author chains, an optional asymmetric-unit choice, colors, pivot and camera.
 [motion_sites.py](../protein_animator/motion_sites.py) selects first-model polymer C-alpha sites,
-resolves alternate conformers and matches paired deposits by author chain, label sequence ID and
-component ID. [motion.py](../protein_animator/motion.py) uses declared anchors for proper Kabsch
-registration and prepares either paired endpoints or an authored hinge. For a pair,
-[morph.py](../protein_animator/morph.py) interpolates per-chain or declared domain rotations, then
-relaxes adjacent distances and new short contacts. The catalog contains five pairs: 4MZ9 to 1EYG,
-8VAL to 8VAQ, 6QEL to 6QEM, 5FKU to 5FKV and 8OO6 to 8OOY. Its three authored hinges are human
-Top1 1A31, gyrase 6RKS and Topo IV 4I3H. Intermediate pair coordinates and hinge timing remain
-illustrative rather than measured trajectories.
+resolves alternate conformers and matches paired sites by author chain, label sequence ID and
+component ID. [motion.py](../protein_animator/motion.py) uses declared anchors for proper
+Kabsch registration and prepares paired endpoints or an authored hinge.
+[morph.py](../protein_animator/morph.py) interpolates per-chain or domain rotations for paired
+endpoints, then relaxes adjacent distances and new short contacts. See the
+[structural record](../examples/replication/STRUCTURES.md) for the five pairs and three hinges.
 
-[synthesis.py](../protein_animator/synthesis.py) draws directional DNA and RNA rails, termini,
-growth marks and the moving fork. [replication.py](../protein_animator/replication.py) places the
-native SVG poses, uses shared WIDTH and HEIGHT for a 1280 by 640 canvas and shared FPS of 20 for
-PNG frames and the bacterial film, writes the 10 fps vector loop and records source, renderer,
-role and concrete-pose provenance in `render.json`. It also writes immutable-input-derived,
-CA-only `.cif` samples for coordinate motion and records each sample's hash and frame use there.
-It blocks editable still names that would overwrite a native pose and gives the selected still to
-the SVG fallback and README preview.
+In [replication.py](../protein_animator/replication.py), `Chapter.build` applies the replay
+fade and SVG wrapper and writes 20 fps PNGs on a 1280 x 640 canvas. It samples a 10 fps vector
+loop and uses the selected still for the SVG fallback, WebP poster and README preview.
+`Protein` retains native poses and derived C-alpha `.cif` samples, with hashes and
+sample frame use in `render.json`.
 
-[examples/replication/render.py](../examples/replication/render.py) launches the seven bacterial
-`CLIPS` and the type IB `COMPANIONS` serially in fresh Python processes. It creates the
-112-second, 2,240-frame chaptered MP4 from the bacterial PNG sequences, holding each completed
-scene through the loop replay second before the cut to the following chapter. The 18-second,
-360-frame type IB companion remains outside that film. The optional close-up builder remains
-independent of this seven-clip and companion driver.
+The [series driver](../examples/replication/render.py) launches the seven bacterial chapters
+and type IB companion serially in fresh Python processes. It encodes the 112-second bacterial
+film from the first seven chapters, holding each completed scene through the loop's replay
+second. The 18-second human Top1 clip has its own delivery. The optional
+[close-up builder](../builders/build_replication_closeups.py) uses the same motion registry and
+chapter encoder. It frames each of its eight roles with a whole-motion union box and writes
+`output/replication/protein_motion.mp4`.
 
 ## Other animation paths
 
-- [examples/groel_rotation/README.md](../examples/groel_rotation/README.md) covers two
-  rotation scripts. Both validate the expanded assembly with
-  [groel.py](../protein_animator/groel.py). The course version checks its frames through
-  the encoder CLI and uses its own FFmpeg command for a 20-second WebP.
-- [examples/atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md)
-  describes how the rotor changes coordinates while the camera stays fixed. The example
-  keeps the full structures separate from the cutaway used for display.
-- [examples/hexokinase_closure/README.md](../examples/hexokinase_closure/README.md)
-  uses ChimeraX to prepare a multi-model PDB trajectory. Glucose remains a separate
-  structure. [render_molstar.mjs](../examples/render_molstar.mjs) runs Mol* in Chromium
-  through Playwright and saves frames and editable viewer state.
+- The two [GroEL rotations](../examples/groel_rotation/README.md) call `groel.render_rotation`
+  to check and render model 1 of the expanded assembly. They share the GroEL
+  [scene settings](../examples/groel_rotation/oxillustrate.json). The course version checks
+  the PNG sequence and encodes a 20-second WebP.
+- The [ATP synthase example](../examples/atp_synthase_motor/README.md) changes rotor coordinates
+  under a fixed camera. It checks the expected 8DBU chain groups and ring geometry and fits
+  a right-handed basis from the c-ring, F1 head and subunit a.
+- The [hexokinase example](../examples/hexokinase_closure/README.md) uses ChimeraX to prepare a
+  multi-model PDB trajectory and keeps glucose in a separate structure.
+  [render_molstar.mjs](../examples/render_molstar.mjs) uses Mol* in Chromium through Playwright
+  to save frames and editable viewer state.
 
 ## Testing and verification
 
-[test_oxillustrate_rotation.py](../tests/test_oxillustrate_rotation.py) checks rotation
-and framing. [test_encode_loop.py](../tests/test_encode_loop.py) checks frame numbering.
-[e2e_encode_alpha.py](../tests/e2e/e2e_encode_alpha.py) exercises real codecs on synthetic
-frames. These checks address different questions from a visual inspection or slideshow test.
+[test_oxillustrate_rotation.py](../tests/test_oxillustrate_rotation.py) checks rotation and
+framing. [test_encode_loop.py](../tests/test_encode_loop.py) checks frame numbering.
+[e2e_encode_alpha.py](../tests/e2e/e2e_encode_alpha.py) exercises codecs on synthetic frames.
 
-The [original showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
-records structural selections, visual corrections, decoding and playback for the original twelve
-clips. It also records the rebuild with vector defaults and the fresh-render samples.
-The [replication series verification](../examples/replication/VERIFICATION.md)
-records the series evidence. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
-for the evidence to collect when adapting a builder.
+The [showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
+records structural selections, visual corrections, decoding, playback and fresh-render samples
+for the classroom clips. The [replication series verification](../examples/replication/VERIFICATION.md)
+records the chapter evidence. Follow [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
+when adapting a builder.
 
 ## Extension points
 
-Start with the closest builder. Keep the molecule's omissions, colors, teaching view and
-timing there. Add its reviewed input to [inputs.sha256](../examples/showcase/inputs.sha256).
-For a classroom molecule, register the builder in [render.py](../examples/showcase/render.py) and
-add its PDB ID, title, topic and question to [index.html](../examples/showcase/index.html).
-For a capsid, register the builder in [build_capsid_comparison.py](../builders/build_capsid_comparison.py)
-and add its teaching prompt to [render_capsids.py](../examples/showcase/render_capsids.py).
-See [FILE_STRUCTURE.md](FILE_STRUCTURE.md) for file placement.
-
-## Known gaps
-
-Only the first video played when the original twelve MP4s shared one slide in Impress.
-Use one movie per slide. The nine capsids are available together in `capsids.mp4`.
+Keep the new example's omissions, colors, camera and timing in its builder. Add the reviewed
+PDB ID to [inputs.txt](../examples/showcase/inputs.txt). For a classroom molecule, add the builder
+and card to [molecule_catalog.py](../builders/molecule_catalog.py). For a capsid, keep the prompt
+in the builder's `CAPSID`. Import a gallery-only declaration in
+[capsid_catalog.py](../builders/capsid_catalog.py) and append it with `CAPSIDS = COMPARISON + (NEW,)`.

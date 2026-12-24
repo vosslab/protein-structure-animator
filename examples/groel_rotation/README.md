@@ -1,10 +1,8 @@
 # GroEL rotation
 
-A full-turn view of the complete fourteen-subunit GroEL assembly. Only the viewpoint changes;
-this does not show a conformational cycle, ATP hydrolysis, folding dynamics or measured kinetics.
-
-Canonical Goodsell preview: [oxillustrate_preview.webp](oxillustrate_preview.webp).
-The earlier Mol* comparison remains in [preview.webp](preview.webp).
+A full turn shows the complete fourteen-subunit GroEL assembly with the deposited coordinates
+fixed. See the [Goodsell preview](oxillustrate_preview.webp) and the
+[earlier Mol* preview](preview.webp).
 
 ## Reproduce
 
@@ -12,10 +10,9 @@ Follow [INSTALL.md](../../docs/INSTALL.md) to set `illustrate` to the Rust execu
 Use `bash examples/download_inputs.sh` for the original inputs on first setup.
 Run the commands below from the repository root.
 
-Both Rust scripts validate the expanded assembly with
-[groel.py](../../protein_animator/groel.py) and use
-[native.py](../../protein_animator/native.py) for framing and crop restoration.
-They share [oxillustrate.json](oxillustrate.json) and keep separate outputs.
+Both scripts call `groel.render_rotation` to check the expanded assembly, render the turn
+and restore the native canvas using the recorded crop offsets. They share the GroEL scene
+settings in [oxillustrate.json](oxillustrate.json).
 
 ### Five-second turn
 
@@ -24,8 +21,7 @@ source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py --
 source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillustrate/frames
 ```
 
-[render_oxillustrate.py](render_oxillustrate.py) invokes the native CLI once per frame.
-The encoder uses 125 frames at 25 fps. The folder `output/groel_rotation_oxillustrate/`
+The renderer writes 125 frames and the encoder plays them at 25 fps. The folder `output/groel_rotation_oxillustrate/`
 contains `animation.webp`, `animation.gif`, `animation.mp4`, `poster.webp`, the PNG frames
 and native JSON scenes, `illustrate.log` and `render.json`.
 
@@ -47,55 +43,53 @@ source source_me.sh && python3 examples/groel_rotation/render_oxillustrate.py \
   --illustrate "$illustrate" --alpha
 ```
 
-This writes 125 true-alpha PNG frames to `output/groel_rotation_alpha/frames/`, with native
-`background: null`. Current native rendering always trims; the helper requests `--metadata`, then
-copies each native crop at its exact `crop_origin` into the original 640 by 640 canvas without
-resampling. Each `scenes/frame_*_bounds.json` retains that native offset. The gallery derives one
-fixed union crop from all 125 frames and presents them in one 4:3 canvas. Historical opaque media
-remain under `output/groel_rotation_oxillustrate/`.
+This writes 125 true-alpha PNGs to `output/groel_rotation_alpha/frames/`. The native CLI
+trims each PNG and saves its offsets in `scenes/frame_*_bounds.json`. The render helper
+puts the pixels back at those offsets on a 640 x 640 canvas. The README preview uses one
+union crop across all frames on a 4:3 canvas.
 
 The earlier Mol* version remains available with `node examples/render_molstar.mjs groel_rotation`
 and writes to `output/groel_rotation/`.
 
 ## Structure and assembly
 
-Retrieve [1OEL](https://www.rcsb.org/structure/1OEL) **biological assembly 1**, using RCSB's expanded
-`1OEL-assembly1.cif`, rather than rendering the asymmetric unit as a complete complex.
-Original asymmetric-unit and assembly files were retrieved 2026-11-11; hashes are in
-[input_hashes.sha256](../input_hashes.sha256). Both original files remain in `output/inputs/`.
-Primary structural paper: [Braig et al., 1995](https://pubmed.ncbi.nlm.nih.gov/8846220/).
+The downloader saves expanded biological assembly 1 as `output/inputs/1oel_assembly1.cif`.
+The asymmetric unit has seven protein chains. The expanded assembly has two heptamer rings
+with author chain IDs A-G and A-2 through G-2. The animation retains the deposited R13G and
+A126V construct with unresolved C-terminal residues 526-548 left absent.
+[1OEL](https://www.rcsb.org/structure/1OEL), [Braig et al., 1995](https://pubmed.ncbi.nlm.nih.gov/8846220/)
 
-The asymmetric unit has seven protein chains; the expanded biological assembly has A-G and
-A-2 through G-2. Fourteen chains each contain 3,847 resolved protein atoms: 53,858 total.
-The deposited construct reports R13G and A126V mutations. Its unobserved C-terminal residues
-526-548 are absent in every subunit and remain absent. The example shows the deposited construct,
-not an asserted wild-type model. Omit the 298 assembly waters. There is no GroES, nucleotide or
-invented ligand. 1AON is a different GroEL/GroES complex and is not substituted.
+For an assembly file with placeholder accession `XXXX`, the downloader checks that
+its polymer chain remapping agrees with the accession-bearing asymmetric unit.
+[inputs.py](../../protein_animator/inputs.py)
+
+The shared validator checks model 1 and the fourteen author chain IDs. It checks for
+unexpected non-water components and alternate conformers before rendering. Waters and
+hydrogen or deuterium atoms are omitted from the coordinates used for framing, matching
+the native selection. `render.json` records the actual protein and omission counts and
+the assembly file hash. The November 2026 input had 3,847 protein atoms per chain,
+53,858 total, and 298 waters. [groel.py](../../protein_animator/groel.py)
 
 ## Five-second rotation settings
 
-[render_oxillustrate.py](render_oxillustrate.py) checks fourteen chain identities and 53,858 protein
-atoms in the expanded mmCIF. Native default selection omits its 298 waters; `assembly: null`
-prevents a second expansion. Native parsing and prepared sphere identity are checked separately
-in [oxillustrate_science.md](../../docs/active_plans/reports/oxillustrate_science.md).
+The scene uses `model: 1` and `assembly: null` to render the pre-expanded assembly.
+See the native parsing and sphere identity checks in the
+[structural verification report](../../docs/active_plans/reports/oxillustrate_science.md).
 
 Use opaque illustrated atom spheres with native warm chain colors, black contours and screen-space
 shadows on white. Chain colors and an oblique structural view make the assembly easier to read.
 Native Euler rotation is Z then Y then X, with x angles `15 + 360*i/125`, for `i = 0..124`,
 and fixed y/z angles 25/0 degrees. Native x is the vertical raster axis.
-The final sample precedes the first by one ordinary angular step; there is no duplicated 360-degree
-frame. Original molecular coordinates stay fixed. One bounding-sphere radius fixes orthographic
-scale and safe negative depth for the entire turn. Each scene's subtracted rotated center maps
-the same molecular origin to the same image point. Native crop metadata restores 640 by 640
-pixels. Equal fog endpoints disable frame-dependent fog normalization; shadows and outlines stay
-fixed.
+The final sample precedes the first by one angular step. A bounding sphere fixes the
+orthographic scale and depth for the entire turn. The camera maps the same molecular origin
+to the same image point at every angle. Equal fog endpoints disable frame-dependent fog
+normalization. Shadows and outlines stay fixed.
 
 ## Verification and licensing
 
 See [oxillustrate_render.md](../../docs/active_plans/reports/oxillustrate_render.md) for native
 rendering, framing, timing and replay evidence. The historical Mol* checks remain in
 [toolbox_verification.md](../../docs/active_plans/reports/toolbox_verification.md).
-Tested oxillustrate 26.11.0 from a dirty working tree: the report records executable and source
-hashes, rather than treating HEAD as the complete source identity. The renderer is AGPL-3.0-only;
-RCSB inputs follow its data policies. Our scripts are LGPL-3.0 and documentation and generated
-previews CC-BY-4.0. No external application is redistributed.
+The historical run used oxillustrate 26.11.0 from a modified checkout. The report records
+the executable and source hashes. The renderer is AGPL-3.0-only. RCSB inputs follow its
+data policies. Our scripts are LGPL-3.0. Documentation and generated previews are CC-BY-4.0.

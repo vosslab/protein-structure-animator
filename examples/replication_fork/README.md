@@ -116,7 +116,8 @@ Find the following in `output/replication_fork/`.
 ## Where the shapes come from
 
 The Rust `illustrate` command draws one enlarged sphere per modeled alpha carbon.
-The [input manifest](../showcase/inputs.sha256) identifies the unmodified mmCIF files.
+The [input list](../showcase/inputs.txt) includes both deposited entries. The builder
+records the hashes of the original mmCIF files it used in `render.json`.
 The two proteins come from different organisms and experiments. Their scales and
 paths are independent illustration choices. No measured trajectory connects them.
 

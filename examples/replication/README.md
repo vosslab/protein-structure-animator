@@ -244,9 +244,10 @@ reviews that division of work.
 ## Rebuild the sequence
 
 Follow [INSTALL.md](../../docs/INSTALL.md), then work from the repository root.
-The source download verifies the original coordinate hashes. The complete command builds the
-seven bacterial chapters and the separate human Top1 companion. Only the seven bacterial
-chapters enter `output/replication/replication.mp4`.
+The downloader validates the entry IDs and coordinates in the original mmCIF files.
+Each chapter records the hashes of its source files. The complete command builds the seven
+bacterial chapters and the separate human Top1 companion. Only the seven bacterial chapters
+enter `output/replication/replication.mp4`.
 
 ```bash
 bash examples/showcase/download_inputs.sh

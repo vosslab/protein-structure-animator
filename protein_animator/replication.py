@@ -1,9 +1,9 @@
-"""Shared classroom drawing primitives for bacterial DNA replication."""
+"""Compose illustrated replication chapters and their shared drawing primitives."""
 
-import collections.abc
-import json
 import math
 import pathlib
+import dataclasses
+import collections.abc
 
 import protein_animator.delivery as delivery
 import protein_animator.motion as motion
@@ -15,6 +15,7 @@ import protein_animator.svg as svg
 FPS = 20
 WIDTH, HEIGHT = 1280, 640
 REPLAY_SECONDS = 1
+_VECTOR_FRAME_STEP = 2
 
 
 PITCH = 182
@@ -238,10 +239,10 @@ def document(body: str, title: str, description: str, definitions: str = '') -> 
 	return art
 
 
-def caption(t: float, cues: list[tuple[float, str]]) -> str:
+def caption(t: float, cues: list[tuple[float, str]], *, size: int = 38) -> str:
 	"""Render the latest teaching cue in the fixed bottom-caption position."""
 	text = next(text for start, text in reversed(cues) if t >= start)
-	art = label(text, 640, 606, 38, '#152d45')
+	art = label(text, 640, 606, size, '#152d45')
 	return art
 
 
@@ -253,75 +254,96 @@ def place(art: str, x: float, y: float, scale: float = 1, angle: float = 0,
 	return placed
 
 
-def replay(t: float, seconds: int, scene: Frame, protein: Protein) -> str:
-	"""Fade to transparent during the final second before restarting the scene."""
-	if t <= seconds - REPLAY_SECONDS:
-		art = scene(t, protein)
-	else:
-		center = seconds - REPLAY_SECONDS / 2
+@dataclasses.dataclass(frozen=True, kw_only=True)
+class Chapter:
+	"""Define a timed scene, its SVG metadata, and named stills in seconds."""
+
+	scene: Frame
+	seconds: int
+	title: str
+	description: str
+	stills: tuple[tuple[float, str], ...]
+	poster: str
+	definitions: str = ''
+
+	def frame(self, t: float, protein: Protein) -> str:
+		"""Fade to transparent during the final second before restarting the scene."""
+		end = self.seconds - REPLAY_SECONDS
+		if t <= end:
+			return self.scene(t, protein)
+		center = end + REPLAY_SECONDS / 2
 		opacity = ease(abs(t - center), 0, REPLAY_SECONDS / 2)
-		moment = seconds - REPLAY_SECONDS if t < center else 0
-		art = f'<g opacity="{opacity:.3f}">' + scene(moment, protein) + '</g>'
-	return art
+		moment = end if t < center else 0
+		return f'<g opacity="{opacity:.3f}">' + self.scene(moment, protein) + '</g>'
 
+	def _document(self, body: str) -> str:
+		"""Apply the same SVG metadata and definitions to every format."""
+		return document(body, self.title, self.description, self.definitions)
 
-def validate_stills(stills: dict[int, str], fallback: str, count: int) -> int:
-	"""Reject ambiguous still delivery names before native pose files are rendered."""
-	items = list(stills.items())
-	if not items:
-		raise ValueError('A replication animation needs at least one editable still.')
-	names = [name for _, name in items]
-	if len(names) != len(set(names)):
-		raise ValueError('Editable still names must be unique.')
-	if names.count(fallback) != 1:
-		raise ValueError('The SVG fallback must name exactly one editable still.')
-	for index, name in items:
-		if not isinstance(index, int) or not 0 <= index < count:
-			raise ValueError('Editable still frames must be inside the animation.')
-		if pathlib.PurePath(name).name != name or pathlib.Path(name).suffix != '.svg':
-			raise ValueError(f'Invalid editable still name: {name}')
-		if name == 'animation.svg' or name in {pose + '.svg' for pose in replication_proteins.POSES}:
-			raise ValueError(f'Editable still would overwrite a native pose: {name}')
-	still = next(index for index, name in items if name == fallback)
-	if still % 2:
-		raise ValueError('The SVG fallback must be a sampled animation frame.')
-	return still
+	def _still_frames(self, count: int) -> tuple[dict[int, str], int]:
+		"""Resolve named times to frames before writing any render artifacts."""
+		stills = {}
+		names = set()
+		pose_files = {pose + '.svg' for pose in replication_proteins.POSES}
+		for time, name in self.stills:
+			if not 0 <= time < self.seconds:
+				raise ValueError('Editable still times must be inside the animation.')
+			index = round(time * FPS)
+			if index >= count:
+				raise ValueError('Editable still times must resolve to an animation frame.')
+			if index in stills:
+				raise ValueError('Editable stills must select distinct frames.')
+			if name in names:
+				raise ValueError('Editable still names must be unique.')
+			if pathlib.PurePath(name).name != name or pathlib.Path(name).suffix != '.svg':
+				raise ValueError(f'Invalid editable still name: {name}')
+			if name == 'animation.svg' or name in pose_files:
+				raise ValueError(f'Editable still name is already reserved: {name}')
+			stills[index] = name
+			names.add(name)
+		if self.poster not in names:
+			raise ValueError('The poster must name an editable still.')
+		poster = next(index for index, name in stills.items() if name == self.poster)
+		if poster % _VECTOR_FRAME_STEP:
+			raise ValueError('The poster must be a sampled vector frame.')
+		return stills, poster
 
+	def build(self, binary: pathlib.Path, output: pathlib.Path) -> None:
+		"""Compose each frame once and reuse its poses for raster and vector delivery."""
+		count = self.seconds * FPS
+		stills, poster = self._still_frames(count)
+		frames = output / 'frames'
+		frames.mkdir(parents=True, exist_ok=True)
+		renderer = native.sha256(binary)
+		delivery.invalidate_render(output)
+		samples = []
+		vector = {}
+		still_scenes = {}
+		protein = Protein(binary, output)
 
-def build(binary: pathlib.Path, output: pathlib.Path, seconds: int, frame: Frame,
-	document: collections.abc.Callable[[str], str], stills: dict[int, str], fallback: str) -> None:
-	"""Compose each frame once. Reuse its referenced poses for raster and vector delivery."""
-	count = seconds * FPS
-	still = validate_stills(stills, fallback, count)
-	frames = output / 'frames'
-	frames.mkdir(parents=True, exist_ok=True)
-	renderer = native.sha256(binary)
-	samples = []
-	vector = {}
-	still_scenes = {}
-	protein = Protein(binary, output)
-
-	for i in range(count):
-		protein.begin_frame(i)
-		body = frame(i / FPS, protein)
-		if i % 2 == 0:
-			samples.append(body)
-			vector.update(protein.current)
-		scene = document('<defs>' + protein.definitions() + '</defs>' + body)
-		if i in stills:
-			still_scenes[stills[i]] = scene
-		svg.render(scene, frames / f'frame_{i:03d}.png')
-	if native.sha256(binary) != renderer:
-		raise ValueError('The renderer changed during frame rendering.')
-	protein.verify()
-	collisions = set(still_scenes).intersection(f'{name}.svg' for name in protein.native_names)
-	if collisions:
-		raise ValueError(f'Editable still would overwrite a native pose: {sorted(collisions)[0]}')
-	for name, scene in still_scenes.items():
-		(output / name).write_text(scene)
-	animation = svg.loop(list(vector.values()), samples, seconds, still // 2)
-	(output / 'animation.svg').write_text(document(animation))
-	delivery.encode(frames, count, FPS, poster_frame=still)
-	record = protein.record() | {'renderer': renderer, 'frames': count, 'fps': FPS, 'size': [WIDTH, HEIGHT],
-		'preview_frame': still, 'editable_stills': {name: index for index, name in stills.items()}}
-	(output / 'render.json').write_text(json.dumps(record, indent=2) + '\n')
+		for index in range(count):
+			protein.begin_frame(index)
+			body = self.frame(index / FPS, protein)
+			if index % _VECTOR_FRAME_STEP == 0:
+				samples.append(body)
+				vector.update(protein.current)
+			scene = self._document('<defs>' + protein.definitions() + '</defs>' + body)
+			if index in stills:
+				still_scenes[stills[index]] = scene
+			svg.render(scene, frames / f'frame_{index:03d}.png')
+		if native.sha256(binary) != renderer:
+			raise ValueError('The renderer changed during frame rendering.')
+		protein.verify()
+		collisions = set(still_scenes).intersection(f'{name}.svg' for name in protein.native_names)
+		if collisions:
+			raise ValueError(f'Editable still would overwrite a native pose: {sorted(collisions)[0]}')
+		for name, scene in still_scenes.items():
+			(output / name).write_text(scene)
+		animation = svg.loop(list(vector.values()), samples, self.seconds, poster // _VECTOR_FRAME_STEP)
+		(output / 'animation.svg').write_text(self._document(animation))
+		delivery.prune_numbered_files(frames, count)
+		delivery.encode(frames, count, FPS, poster_frame=poster)
+		record = protein.record() | {'renderer': renderer, 'frames': count, 'fps': FPS,
+			'size': [WIDTH, HEIGHT], 'preview_frame': poster,
+			'editable_stills': {name: index for index, name in stills.items()}}
+		delivery.publish_render(output, record)

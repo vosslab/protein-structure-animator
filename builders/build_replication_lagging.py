@@ -2,7 +2,6 @@
 """Show two linked Okazaki-fragment cycles at a moving bacterial fork."""
 
 import dataclasses
-import pathlib
 
 import protein_animator.cli
 import protein_animator.native as native
@@ -10,7 +9,6 @@ import protein_animator.replication as rep
 import protein_animator.synthesis as syn
 
 OUT = native.ROOT / 'output/replication_lagging'
-SECONDS = 14
 UPPER, LOWER = 145, 455
 LEADING, LAGGING = 209, 391
 # The two completed fragment ends use successive 24-unit base centers.  Their
@@ -201,34 +199,22 @@ def scene(t: float, protein: rep.Protein) -> str:
 	return art
 
 
-#============================================
-def frame(t: float, protein: rep.Protein) -> str:
-	"""Fade through transparency at the seam without reversing synthesis."""
-	art = rep.replay(t, SECONDS, scene, protein)
-	return art
-
-
-#============================================
-def document(body: str) -> str:
-	"""Provide a concise accessible description for the standalone animation."""
-	art = rep.document(body, 'Lagging-strand synthesis at a bacterial replication fork',
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=14,
+	title='Lagging-strand synthesis at a bacterial replication fork',
+	description=(
 		'Loaded helicase opens a moving fork. Primase and one DNA polymerase III make two '
 		'RNA-primed Okazaki fragments away from the fork. The lagging polymerase uses an '
 		'illustrative registered interpolation from DNA-free 5FKU to DNA-bound 5FKV, then '
 		'reverses for release; it does not show a measured pathway, rates, or attached DNA '
-		'in the apo structure.')
-	return art
-
-
-#============================================
-def build(binary: pathlib.Path) -> None:
-	"""Render one scene definition as editable SVG and classroom delivery media."""
-	still = 9 * rep.FPS
-	stills = {int(2.7 * rep.FPS): 'engaging_first.svg',
-		int(5.5 * rep.FPS): 'releasing_first.svg', still: 'second_cycle.svg',
-		round(SECOND.exit_finish * rep.FPS): 'fragments.svg'}
-	rep.build(binary, OUT, SECONDS, frame, document, stills, 'second_cycle.svg')
+		'in the apo structure.'
+	),
+	stills=((2.7, 'engaging_first.svg'), (5.5, 'releasing_first.svg'),
+		(9, 'second_cycle.svg'), (SECOND.exit_finish, 'fragments.svg')),
+	poster='second_cycle.svg',
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

@@ -2,7 +2,6 @@
 """Protect a lagging-strand template and make one RNA primer."""
 
 import math
-import pathlib
 
 import protein_animator.cli
 import protein_animator.native as native
@@ -10,7 +9,6 @@ import protein_animator.replication as rep
 import protein_animator.synthesis as syn
 
 OUT = native.ROOT / 'output/replication_priming'
-SECONDS = 14
 TEMPLATE_Y = 366
 PRIMER_Y = 302
 LEFT = 170
@@ -181,32 +179,24 @@ def scene(t: float, protein: rep.Protein) -> str:
 	return art
 
 
-#============================================
-def frame(t: float, protein: rep.Protein) -> str:
-	"""Render the scene then provide a transparent replay seam."""
-	art = rep.replay(t, SECONDS, scene, protein)
-	return art
-
-
-#============================================
-def document(body: str) -> str:
-	"""Describe the observed proteins and schematic RNA in this standalone SVG."""
-	return rep.document(body, 'Protecting a template and priming DNA replication',
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=14,
+	title='Protecting a template and priming DNA replication',
+	description=(
 		'Interpolated protein SSB endpoints follow staged timing: SSB grips and bends the '
 		'exposed lagging-strand template, then releases it before the DnaG approach. DnaG '
 		'rigidly turns into its bound view and follows the growing RNA three-prime end. '
-		'The RNA and handoff are schematic.',
+		'The RNA and handoff are schematic.'
+	),
+	stills=((4, 'ssb_bound.svg'), (8.6, 'priming.svg'), (10.5, 'primer.svg')),
+	poster='priming.svg',
+	definitions=(
 		'<clipPath id="ssb-template-grip"><rect x="520" y="128" width="330" '
-		'height="300"/></clipPath>')
-
-
-#============================================
-def build(binary: pathlib.Path) -> None:
-	"""Write editable stills, a vector loop, and raster classroom media."""
-	still = 172
-	rep.build(binary, OUT, SECONDS, frame, document,
-		{80: 'ssb_bound.svg', still: 'priming.svg', 210: 'primer.svg'}, 'priming.svg')
+		'height="300"/></clipPath>'
+	),
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

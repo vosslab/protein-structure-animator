@@ -9,8 +9,9 @@ checks pass with the explicit fixed-glucose limitation below.
 
 ## Evidence and replay
 
-Original inputs pass `shasum -a 256 -c examples/input_hashes.sha256`. The checks read original
-mmCIF metadata and atom tables directly using Biopython, rather than relying on the example prose.
+The original inputs passed `shasum -a 256 -c examples/input_hashes.sha256` at the time of
+verification. The checks read original mmCIF metadata and atom tables directly using Biopython,
+rather than relying on the example prose.
 Commands run from the repository root:
 
 ```bash
@@ -45,8 +46,30 @@ absence of `ERROR` in `chimerax_restore.log`; an exit code alone is insufficient
 
 The one-time verification script, full numeric results, original-coordinate backup and native
 replay log remain in ignored `output/scientific_verification/`. They are diagnostic artifacts,
-not a new toolbox interface. The input hashes are retained in
-[examples/input_hashes.sha256](../../../examples/input_hashes.sha256).
+not a new toolbox interface. See the [historical input checksums](#historical-input-checksums)
+for the recorded digests.
+
+## Historical input checksums
+
+These SHA-256 digests come from the former `examples/input_hashes.sha256` manifest. The download
+scripts now accept revised deposits that pass mmCIF identity and coordinate validation.
+
+The original five entries are the GroEL, 3N0G and hexokinase inputs.
+
+| Input path | Recorded SHA-256 |
+| --- | --- |
+| `output/inputs/1oel.cif` | `c6e262ab34ecf289212d26caf6fd32aa7544467eae936eea34de90a9054211fc` |
+| `output/inputs/1oel_assembly1.cif` | `fb61ff7da5bafbd92f95a85876616cf5b7d43f8219af4260c81db295aa4ca49d` |
+| `output/inputs/3n0g.cif` | `9fa0ce05f9a62d55e10ba1427d156517bef1e941e3da984d7c985329f329fbba` |
+| `output/inputs/3o80.cif` | `058669dd45aece377cd235b0b65199a06c3c55d87d817c0ddf82d33a7453b430` |
+| `output/inputs/3o8m.cif` | `c77ca57559a471426d54cf71abd2eb64d790cc784f6bd2fcadf7923eabf378e7` |
+
+The ATP synthase example added two entries later.
+
+| Input path | Recorded SHA-256 |
+| --- | --- |
+| `output/inputs/8dbu.cif` | `059f777a8eec8f207f45aa034b786ca2c3299eefef8470760937747471c6c971` |
+| `output/inputs/8dbu_assembly1.cif` | `f9eff1ab7ae60a201fd23fa8f265bca48b76926ee457b8dde8a5f6cad4ea2f40` |
 
 ## Hexokinase source selections
 

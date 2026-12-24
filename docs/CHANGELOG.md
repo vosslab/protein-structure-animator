@@ -23,7 +23,7 @@
   from the deposited assemblies. Place rice dwarf virus stops at junctions of P8 trimers.
   [walks.json](figures/capsid_plates/walks.json)
 - Add SV40 (1SVA) as a plate-only structure in the 40-input showcase manifest.
-  [inputs.sha256](../examples/showcase/inputs.sha256)
+  [inputs.txt](../examples/showcase/inputs.txt)
 - Limit individual capsid animated WebP and GIF downloads to 420 pixels on the longer side.
   Keep MP4s and posters at rendered size.
 - Add five paired C-alpha endpoint motions for SSB (4MZ9 to 1EYG), clamp loader
@@ -42,6 +42,20 @@
   residue numbering issue and a guide to the GroEL coordinate archive.
 - Rank ten proposed protein animations for BIOL 301 and biochemistry in [ROADMAP.md](ROADMAP.md).
 
+### Behavior or Interface Changes
+
+- Move published animation loops and their posters to `docs/animations/`, with the capsid gallery
+  pairs under `docs/animations/capsids/`. File standalone figures under `docs/figures/` and keep
+  application captures under `docs/screenshots/`. Update the embeds and preview capture paths.
+- Name each capsid delivery and gallery download by its derived triangulation number, short name
+  and PDB ID, such as `T07_HK97_1OHG` or `pT31_STIV_3J31`. Use the encoder's named output stem to
+  deliver the MP4, WebP, GIF and poster in `output/showcase/capsids/`. Keep raw frames, native
+  scenes and render records in the original PDB ID directories.
+- Use a PDB accession inventory for the showcase. Both download commands preserve local mmCIF
+  originals, retrieve missing deposits and validate identity and coordinates. Builders accept
+  revisions that satisfy their structural checks. Keep input hashes for the run that used them.
+  [inputs.py](../protein_animator/inputs.py)
+
 ### Fixes and Maintenance
 
 - Reuse `Shell.copy_centers` and the comparison builder's completed-tour checks when adding
@@ -57,6 +71,9 @@
   after polymerase departure.
 - Guard the larger, fixed Top1 native viewport so its cap motion remains within its intended
   projection while other replication poses keep their existing framing.
+- Derive the ATP motor's right-handed basis from the c-ring, F1 head and subunit a. Check the
+  assembly's chain groups and geometry and require preparation again when the input changes.
+  [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py)
 
 ### Developer Tests and Notes
 
@@ -65,6 +82,10 @@
 - Check that scaled WebP and GIF loops retain motion and their respective transparency and white
   matte. Verify scaled loop dimensions and native poster and MP4 dimensions with real codecs.
   [e2e_encode_alpha.py](../tests/e2e/e2e_encode_alpha.py)
+- Exercise the encoder's default and named destinations with the codec check. Cover recovery of
+  the right-handed ATP basis from a translated and rotated motor geometry.
+  [e2e_encode_alpha.py](../tests/e2e/e2e_encode_alpha.py)
+  [test_atp_synthase_geometry.py](../tests/test_atp_synthase_geometry.py)
 - Add regression coverage for C-alpha identity matching, handed registration, constrained
   intermediate geometry, rigid hinge ranges, replication motion order, Top1 semantics, and
   fixed native viewport bounds.

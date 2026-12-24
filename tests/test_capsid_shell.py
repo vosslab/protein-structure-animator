@@ -60,8 +60,10 @@ def test_load_frames_shell_about_displaced_assembly_center() -> None:
 #============================================
 def test_equal_triangulation_numbers_allow_different_lattice_classes() -> None:
 	"""Ordered lattice steps determine class when T alone is ambiguous."""
-	straight = capsids.Capsid('test', 'Straight', file_label='Straight', h=7, k=0)
-	skew = capsids.Capsid('test', 'Skew', file_label='Skew', h=5, k=3, hand='left')
+	straight = capsids.Capsid('test', 'Straight', file_label='Straight', h=7, k=0,
+		colors={'A': 'ABCDEF'}, prompt='Find a vertex.')
+	skew = capsids.Capsid('test', 'Skew', file_label='Skew', h=5, k=3, hand='left',
+		colors={'A': 'ABCDEF'}, prompt='Find a vertex.')
 
 	assert straight.t == skew.t == 49
 	assert (straight.lattice_class, skew.lattice_class) == ('I', 'III')
@@ -75,6 +77,6 @@ def test_equal_triangulation_numbers_allow_different_lattice_classes() -> None:
 def test_media_path_uses_number_and_file_label(pseudo: bool, expected: str) -> None:
 	"""Use the lattice number and short file label for ordinary and pseudo coats."""
 	capsid = capsids.Capsid('TEST', 'The coat display name', file_label='Coat', h=1, k=1,
-		pseudo=pseudo)
+		colors={'A': 'ABCDEF'}, prompt='Find a vertex.', pseudo=pseudo)
 
 	assert capsid.media_path == pathlib.Path(expected)

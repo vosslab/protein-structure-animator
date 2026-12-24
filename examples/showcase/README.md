@@ -32,22 +32,28 @@ For a tour of the gallery controls, see [USAGE.md](../../docs/USAGE.md).
 Follow [INSTALL.md](../../docs/INSTALL.md) for Python, FFmpeg, the native Rust
 renderer and `rsvg-convert` for the capsid labels. From the checkout root in Bash, set
 `illustrate` to the renderer's executable path.
-The downloader checks [inputs.sha256](inputs.sha256) and fetches missing files.
+The downloader fetches missing entries from [inputs.txt](inputs.txt), preserves
+existing mmCIF files and validates their entry IDs and coordinates. Render records
+identify the files used in a particular build by their hashes.
 
 ```bash
 bash examples/showcase/download_inputs.sh
 source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
 ```
 
-Open `output/showcase/index.html` in a browser. The gallery reads nineteen clips from
-`output/showcase/<ID>/` and two from `output/quaternary/<ID>/`. Keep these directories
-side by side. The [quaternary comparison](../quaternary/README.md) has its own page at
-`output/quaternary/index.html`.
+Open `output/showcase/index.html` in a browser. The gallery reads ten clips from
+`output/showcase/<ID>/`, nine capsid tours from `output/showcase/capsids/`, and two
+clips from `output/quaternary/<ID>/`. Keep `output/showcase/` and `output/quaternary/`
+side by side. The [quaternary comparison](../quaternary/README.md) has its own
+page at `output/quaternary/index.html`.
 
 Each builder writes a transparent WebP loop and poster at quality 95, an MP4 and GIF
 on white, PNG frames, native scenes, crop metadata and a render record.
 Capsid WebP and GIF loops fit within 420 pixels per side to reduce file size while retaining
-the tour's 20 fps. Their MP4s and posters use the full frame dimensions.
+the tour's 20 fps. Their MP4s and posters use the full frame dimensions. For example, the HK97
+files in `output/showcase/capsids/` are `T07_HK97_1OHG.mp4`, `T07_HK97_1OHG.webp`,
+`T07_HK97_1OHG.gif` and `T07_HK97_1OHG_poster.webp`. The per-structure directories
+retain the scenes, frames and render records.
 [render.py](render.py) calls the individual builders, makes the synchronized capsid comparison,
 generates the full and capsid-only galleries, and copies the quaternary page.
 

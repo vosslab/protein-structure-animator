@@ -1,6 +1,7 @@
 # Molecular animation tools
 
 For the classroom collection, start with [INSTALL.md](INSTALL.md) and [USAGE.md](USAGE.md).
+To write a builder, start with [ANIMATION_BUILDERS.md](tools/ANIMATION_BUILDERS.md).
 Choose other tools according to the representation and the motion you want to teach.
 
 | Goal | Tool guide | Example |

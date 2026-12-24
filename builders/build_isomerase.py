@@ -9,16 +9,19 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
+CODE = '1TIM'
+
+
 def build(binary: pathlib.Path) -> None:
-	source, out, xyz, _ = structures.load('1TIM')
+	structure = structures.load(CODE)
 	rules = v.chains([v.TEAL, v.VIOLET])
-	views = v.orbit(v.upright(xyz, 24), rules, 160, swing=45)
+	views = v.orbit(v.upright(structure.xyz, 24), rules, 160, swing=45)
 	# Alternate which subunit stays opaque to expose the same interface from both sides.
 	for i, view in enumerate(views):
 		phase = math.sin(math.tau * i / len(views))
 		chain = rules[0] if phase > 0 else rules[1]
 		view.reveal = ([chain], .82 * phase ** 2)
-	v.render_views(binary, source, xyz, views, out, 16)
+	v.render_views(binary, structure, views, 16)
 
 
 if __name__ == '__main__':

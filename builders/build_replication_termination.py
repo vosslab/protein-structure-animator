@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Show fork convergence and Topo IV separating two daughter chromosomes."""
 
-import pathlib
-
 import protein_animator.cli
 import protein_animator.native as native
 import protein_animator.replication as rep
@@ -10,7 +8,6 @@ import protein_animator.synthesis as syn
 import protein_animator.type_ii_gate as type_ii_gate
 
 OUT = native.ROOT / 'output/replication_termination'
-SECONDS = 16
 
 GATE_PHASE_CUES = {
 	'sites_lit': 'Topo IV captures one crossing between duplexes.',
@@ -204,32 +201,22 @@ def scene(t: float, protein: rep.Protein) -> str:
 	return art
 
 
-#============================================
-def frame(t: float, protein: rep.Protein) -> str:
-	"""Give the clip a transparent replay seam that cannot imply reverse DNA motion."""
-	art = rep.replay(t, SECONDS, scene, protein)
-	return art
-
-
-#============================================
-def document(body: str) -> str:
-	"""Provide a self-contained accessible SVG document for the termination animation."""
-	definitions = '<clipPath id="top-crossing"><rect x="565" y="128" width="150" height="92"/>'
-	definitions += '</clipPath>'
-	art = rep.document(body, 'Separating bacterial daughter chromosomes with Topo IV',
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=16,
+	title='Separating bacterial daughter chromosomes with Topo IV',
+	description=(
 		'Two forks converge. Deposited Topo IV C-alpha chains use an authored rigid-hinge '
 		'opening synchronized to authored DNA gate timing. One intact daughter duplex passes '
-		'through, the gate reseals, and the two closed chromosomes separate.', definitions)
-	return art
-
-
-#============================================
-def build(binary: pathlib.Path) -> None:
-	"""Render editable teaching moments and all deliverable formats for the final clip."""
-	stills = {74: 'linked.svg', 9 * rep.FPS: 'strand_passage.svg',
-		14 * rep.FPS: 'separated.svg'}
-	rep.build(binary, OUT, SECONDS, frame, document, stills, 'strand_passage.svg')
+		'through, the gate reseals, and the two closed chromosomes separate.'
+	),
+	stills=((3.7, 'linked.svg'), (9, 'strand_passage.svg'), (14, 'separated.svg')),
+	poster='strand_passage.svg',
+	definitions=(
+		'<clipPath id="top-crossing"><rect x="565" y="128" width="150" height="92"/></clipPath>'
+	),
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

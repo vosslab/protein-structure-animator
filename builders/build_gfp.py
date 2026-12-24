@@ -8,17 +8,18 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
+CODE = '1GFL'
+
+
 def build(binary: pathlib.Path) -> None:
-	source, out, xyz, _ = structures.load('1GFL', chain='A')
+	structure = structures.load(CODE, chain='A')
 	core = [v.paint(v.ROSE, residue_range=v.segment(65, 67)),
 		v.paint(v.GOLD, residue_range=v.segment(57, 74))]
 	rules = core + [v.paint([.29, .76, .39])]
-	views = v.orbit(v.upright(xyz, 160), rules, 160)
-	for i, view in enumerate(views):
-		# Open a view through the barrel and keep the central segment in register.
-		amount = .83 * v.pulse(i, len(views))
-		view.reveal = (core, amount)
-	v.render_views(binary, source, xyz, views, out, 16)
+	views = v.orbit(v.upright(structure.xyz, 160), rules, 160)
+	# Open a view through the barrel and keep the central segment in register.
+	views = v.reveal(views, core, .83, pulsed=True)
+	v.render_views(binary, structure, views, 16)
 
 
 if __name__ == '__main__':

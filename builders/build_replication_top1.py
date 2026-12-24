@@ -2,14 +2,12 @@
 """Show human topoisomerase I nick, controlled swivel, and resealing."""
 
 import math
-import pathlib
 
 import protein_animator.cli
 import protein_animator.native as native
 import protein_animator.replication as rep
 
 OUT = native.ROOT / 'output/replication_top1'
-SECONDS = 18
 LEFT, RIGHT = 92, 1188
 DNA_Y = 260
 RADIUS = 48
@@ -334,34 +332,23 @@ def scene(t: float, protein: rep.Protein) -> str:
 	return art
 
 
-#============================================
-def frame(t: float, protein: rep.Protein) -> str:
-	"""Fade through the replay seam without reversing the DNA mechanism."""
-	art = rep.replay(t, SECONDS, scene, protein)
-	return art
-
-
-#============================================
-def document(body: str) -> str:
-	"""Describe the native protein and schematic mechanism without claiming kinetics."""
-	art = rep.document(body, 'Human topoisomerase I (type IB)',
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=18,
+	title='Human topoisomerase I (type IB)',
+	description=(
 		'Human Top1 is shown as a native 1A31 projection behind schematic paired DNA. '
 		'An authored hinge opens its cap (chain A residues 215 through 433) while the '
 		'catalytic lobe stays fixed. '
 		'The illustration stages one teal-strand nick, Tyr723-linked 3-prime phosphate, '
 		'controlled rotation of the free 5-prime OH around a continuous blue backbone, and '
 		'direct resealing. A downstream ruler shows four turns spreading to three. '
-		'The rotation is authored staging, not measured kinetics.')
-	return art
-
-
-#============================================
-def build(binary: pathlib.Path) -> None:
-	"""Render the three requested editable stills for the standalone type IB companion."""
-	stills = {5 * rep.FPS: 'nick.svg', 9 * rep.FPS: 'swivel.svg',
-		15 * rep.FPS: 'resealed.svg'}
-	rep.build(binary, OUT, SECONDS, frame, document, stills, 'nick.svg')
+		'The rotation is authored staging, not measured kinetics.'
+	),
+	stills=((5, 'nick.svg'), (9, 'swivel.svg'), (15, 'resealed.svg')),
+	poster='nick.svg',
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

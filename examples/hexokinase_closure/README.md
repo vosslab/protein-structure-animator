@@ -45,8 +45,8 @@ commands use the same protein opacity; `--alpha` selects the transparent backgro
 Retrieved 2026-11-11 from RCSB: [3O80](https://www.rcsb.org/structure/3O80), open state with an ATP
 analog, and [3O8M](https://www.rcsb.org/structure/3O8M), glucose-bound closed state. Both identify
 KlHxk1, UniProt P33284, with the same 485-residue sequence and no reported mutations. Primary paper:
-[Kuettner et al., 2010](https://pubmed.ncbi.nlm.nih.gov/20943665/). Original mmCIF files remain intact;
-byte hashes are retained in [input_hashes.sha256](../input_hashes.sha256).
+[Kuettner et al., 2010](https://pubmed.ncbi.nlm.nih.gov/20943665/).
+The downloader validates and preserves both original mmCIF files in `output/inputs/`.
 
 - Use chain A in each structure. Open residues 1-16 and closed residues 1-13 are unobserved.
   Keep corresponding resolved atoms in residues 17-485: 469 residues and 3,651 atoms per frame.

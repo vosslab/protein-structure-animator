@@ -1,7 +1,8 @@
 """Geometry, native crop restoration and source checks for illustrated rotations."""
 
-import hashlib
+import io
 import json
+import hashlib
 import pathlib
 import subprocess
 
@@ -10,6 +11,8 @@ import PIL.Image
 
 ROOT = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'],
 	cwd=pathlib.Path(__file__).parent, text=True).strip())
+CANVAS_SIZE = 640
+FRAMING_MARGIN = 30
 
 
 def rotated(point: numpy.ndarray, orientation: list[float]) -> numpy.ndarray:
@@ -32,11 +35,30 @@ def rotated(point: numpy.ndarray, orientation: list[float]) -> numpy.ndarray:
 def fixed_framing(coordinates: numpy.ndarray) -> tuple[numpy.ndarray, float, float]:
 	"""Bound every rotation by one sphere, including the largest native atom radius."""
 	origin = (coordinates.min(axis=0) + coordinates.max(axis=0)) / 2
-	radius = float(numpy.linalg.norm(coordinates - origin, axis=1).max()) + 1.8
-	# Thirty pixels leave room for native outlines; positive z surfaces are clipped.
-	scale = (640 / 2 - 30) / radius
-	depth = radius + 1
+	extent = float(numpy.linalg.norm(coordinates - origin, axis=1).max()) + 1.8
+	return sphere_framing(origin, extent)
+
+
+#============================================
+def sphere_framing(origin: numpy.ndarray, extent: float) -> tuple[numpy.ndarray, float, float]:
+	"""Fit an enclosing sphere in the native canvas and behind the clipping plane."""
+	# The margin leaves room for native outlines. Positive z surfaces are clipped.
+	scale = (CANVAS_SIZE / 2 - FRAMING_MARGIN) / extent
+	depth = extent + 1
 	return origin, scale, depth
+
+
+#============================================
+def fixed_pose(orientation: list[float],
+	framing: tuple[numpy.ndarray, float, float]) -> dict:
+	"""Map the fixed molecular origin to the native camera at this orientation."""
+	origin, scale, depth = framing
+	matrix = numpy.array([rotated(axis, orientation) for axis in numpy.eye(3)])
+	if not numpy.isclose(numpy.linalg.det(matrix), 1):
+		raise ValueError('Invalid rotation')
+	center = rotated(origin, orientation) + [0, 0, depth]
+	pose = {'center': center.tolist(), 'scale': scale, 'margin': FRAMING_MARGIN}
+	return pose
 
 
 #============================================
@@ -47,13 +69,23 @@ def sha256(filename: pathlib.Path) -> str:
 
 
 #============================================
+def render_frame(binary: pathlib.Path, source: pathlib.Path, scene: dict,
+	settings: pathlib.Path, bounds: pathlib.Path, png: pathlib.Path, *,
+	log: io.TextIOBase | None = None) -> None:
+	"""Write a native scene and retain its rendered crop and canvas metadata."""
+	settings.write_text(json.dumps(scene, indent=2) + '\n')
+	subprocess.run([binary, source, '--scene', settings, '--output', png, '--metadata', bounds],
+		check=True, stdout=log, stderr=log)
+
+
+#============================================
 def canvas_image(filename: pathlib.Path, bounds_path: pathlib.Path, alpha: bool) -> PIL.Image.Image:
 	"""Reinsert the native trimmed pixels at their original raster position."""
 	bounds = json.loads(bounds_path.read_text())
 	canvas = tuple(bounds['canvas'])
 	left, top = bounds['crop_origin']
 	with PIL.Image.open(filename) as image:
-		if canvas != (640, 640) or left < 0 or top < 0:
+		if canvas != (CANVAS_SIZE, CANVAS_SIZE) or left < 0 or top < 0:
 			raise ValueError(f'Unexpected native canvas metadata: {bounds}')
 		if left + image.width > canvas[0] or top + image.height > canvas[1]:
 			raise ValueError(f'Native crop exceeds its canvas: {bounds}, {image.size}')

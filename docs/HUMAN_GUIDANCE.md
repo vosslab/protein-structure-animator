@@ -46,6 +46,7 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - I want a dozen or more animations to show off the repository. Give each animation its own
   builder and put shared functions in a dedicated import package.
 - I handle Git and staging myself.
+- I approved direct media file moves for this migration. I will stage the changes myself.
 - Show the animations directly in the README. I do not want a ZIP download or a showcase
   that depends on the ignored output directory. Keep each file under 20 MiB.
 - Give each animation a distinct treatment. Consider the improvements in
@@ -89,3 +90,11 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
   tracked Markdown under `docs/`.
 - Use the [VIPERdb T-number index](https://viperdb.org/TNumber_Index.php) to check what structures
   are available. Skip map-only animations for SIO-2 and N3.
+- Put published animation previews and their posters under `docs/animations/`, with a `capsids/`
+  subfolder. Use `docs/figures/` for standalone figures and `docs/screenshots/` for actual captures.
+- Start each capsid's filename with its triangulation number. Mark pseudo-T examples explicitly
+  and include the virus name and PDB ID so downloads are easy to identify.
+- Preserve local structural inputs. Accept compatible revisions of the deposits and use checks
+  grounded in the structure and the builder's assumptions.
+- I want more reusable tools for animation work. Build shared capabilities around tasks the
+  examples have in common.

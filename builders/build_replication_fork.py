@@ -2,7 +2,6 @@
 """Open a bacterial replication fork with two native Rust protein SVGs."""
 
 import math
-import pathlib
 
 import protein_animator.cli
 import protein_animator.gyrase as gyrase
@@ -17,12 +16,8 @@ BOUND = 7.5
 FORK_VIEW_SECONDS = 8
 CLOSEUP_SECONDS = 8
 RESUME = FORK_VIEW_SECONDS + CLOSEUP_SECONDS
-CHAPTER_SECONDS = 22
 OVERVIEW_END = 12.8
 RELIEF_END = 20.5
-BREAK_STILL_TIME = 2.1
-PASSAGE_STILL_TIME = 4.3
-RESEALED_STILL_TIME = 7.1
 RIGHT_POLARITY_X = 1231
 RIGHT_POLARITY_RIGHT_EXTENT = 24
 RIGHT_POLARITY_SAFE_INSET = 4
@@ -192,15 +187,6 @@ def illustration(t: float, protein: rep.Protein) -> str:
 	return art
 
 
-def document(art: str) -> str:
-	scene = rep.document(art, 'Opening one bacterial DNA replication fork',
-		'Helicase separates paired DNA with wide major and narrow minor grooves. Deposited gyrase '
-		'C-alpha chains use an authored rigid-hinge opening synchronized to authored DNA gate '
-		'timing: duplex DNA passes through, the break reseals, and extra twist then eases.',
-		clamp('bound', 1) + clamp('whole', 0))
-	return scene
-
-
 def scene(t: float, protein: rep.Protein) -> str:
 	"""Cut from the overview to the local gyrase mechanism and back."""
 	if t <= FORK_VIEW_SECONDS or t >= RESUME:
@@ -208,25 +194,26 @@ def scene(t: float, protein: rep.Protein) -> str:
 	return gyrase.closeup(t - FORK_VIEW_SECONDS, protein)
 
 
-def frame(t: float, protein: rep.Protein) -> str:
-	"""Replay the complete chapter without implying reverse molecular motion."""
-	return rep.replay(t, CHAPTER_SECONDS, scene, protein)
-
-
-def closeup_frame(local_time: float) -> int:
-	"""Convert a confirmed close-up moment to its sampled chapter frame."""
-	frame = round((FORK_VIEW_SECONDS + local_time) * rep.FPS)
-	return frame
-
-
-def build(binary: pathlib.Path) -> None:
-	still = FORK_VIEW_SECONDS * rep.FPS
-	stills = {0: 'grooves.svg', still: 'fork.svg',
-		closeup_frame(BREAK_STILL_TIME): 'gyrase_breaks.svg',
-		closeup_frame(PASSAGE_STILL_TIME): 'gyrase_passage.svg',
-		closeup_frame(RESEALED_STILL_TIME): 'gyrase_resealed.svg'}
-	rep.build(binary, OUT, CHAPTER_SECONDS, frame, document, stills, 'fork.svg')
+CHAPTER = rep.Chapter(
+	scene=scene,
+	seconds=22,
+	title='Opening one bacterial DNA replication fork',
+	description=(
+		'Helicase separates paired DNA with wide major and narrow minor grooves. Deposited gyrase '
+		'C-alpha chains use an authored rigid-hinge opening synchronized to authored DNA gate '
+		'timing: duplex DNA passes through, the break reseals, and extra twist then eases.'
+	),
+	stills=(
+		(0, 'grooves.svg'),
+		(FORK_VIEW_SECONDS, 'fork.svg'),
+		(FORK_VIEW_SECONDS + 2.1, 'gyrase_breaks.svg'),
+		(FORK_VIEW_SECONDS + 4.3, 'gyrase_passage.svg'),
+		(FORK_VIEW_SECONDS + 7.1, 'gyrase_resealed.svg'),
+	),
+	poster='fork.svg',
+	definitions=clamp('bound', 1) + clamp('whole', 0),
+)
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__))
+	CHAPTER.build(protein_animator.cli.renderer(__doc__), OUT)

@@ -12,11 +12,12 @@ catalytic cycle, reaction pathway, binding sequence, or measured kinetics.
 
 ## Sources and preparation
 
-Original inputs are preserved in `output/inputs/8dbu.cif` and `8dbu_assembly1.cif`. Download
-commands and exact SHA256 values are appended to
-[download_inputs.sh](../../../examples/download_inputs.sh) and
-[input_hashes.sha256](../../../examples/input_hashes.sha256). The expanded biological assembly
-has the same 36,917 atom identities and coordinates as the deposition, and is not expanded again.
+Original inputs are preserved in `output/inputs/8dbu.cif` and `8dbu_assembly1.cif`. This example
+added download commands for both inputs to [download_inputs.sh](../../../examples/download_inputs.sh).
+Their SHA-256 digests are retained in the
+[historical input checksums](structural_verification.md#historical-input-checksums). The expanded
+biological assembly has the same 36,917 atom identities and coordinates as the deposition, and is
+not expanded again.
 Primary record and construct caveats are documented in the example
 [README.md](../../../examples/atp_synthase_motor/README.md).
 

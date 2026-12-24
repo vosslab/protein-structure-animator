@@ -8,13 +8,16 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
+CODE = '1BKV'
+DIRECT = True
+
+
 def build(binary: pathlib.Path) -> None:
-	omit = ('HOH', 'ACY')
-	source, out, xyz, _ = structures.load('1BKV', omit, direct=True)
+	structure = structures.load(CODE, omit=('HOH', 'ACY'), direct=DIRECT)
+	structure.require_component('HYP')
 	colors = [[.13, .63, .65], [.98, .58, .16], [.56, .40, .80]]
-	rules = [{'selector': {'residue_name': name}, 'omit': True} for name in omit]
-	rules.extend(v.chains(colors))
-	views = v.orbit(v.upright(xyz, 0), rules, 300)
+	rules = v.chains(colors)
+	views = v.orbit(v.upright(structure.xyz, 0), rules, 300)
 	# Mark the hydroxyprolines across all three chains midway through the turn.
 	for i, view in enumerate(views):
 		amount = v.pulse(i, len(views))
@@ -22,7 +25,7 @@ def build(binary: pathlib.Path) -> None:
 		for rule in highlights:
 			rule['selector']['residue_name'] = 'HYP'
 		view.rules = highlights + rules
-	v.render_views(binary, source, xyz, views, out, 20)
+	v.render_views(binary, structure, views, 20)
 
 
 if __name__ == '__main__':
