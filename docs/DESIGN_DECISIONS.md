@@ -63,8 +63,9 @@ Place each trimmed Rust frame on the fixed canvas using the recorded crop origin
 Use one padded crop for the whole motion. Composite MP4 and GIF onto white.
 
 **Why.** The moving fork exceeded 20 MiB with lossless color. Quality 95 keeps the
-resolution and frame rate. Quality 90 cut the thirteen new README loops by 15 percent
-with the labels and highlighted atoms still legible. Native alpha preserves white atoms and outline coverage.
+resolution and frame rate. Quality 90 reduced the combined size of thirteen README
+loops by 15 percent. The labels and highlighted atoms remained clear.
+Native alpha preserves white atoms and outline coverage.
 Centering each trimmed frame separately can make the molecule wobble.
 
 **Consequence.** Require the current sibling metadata interface rather than obsolete `trim:false`

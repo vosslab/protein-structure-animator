@@ -47,8 +47,9 @@ Both settings compress color and preserve alpha. Always start from the transpare
 PNG frames. MP4 and GIF composite onto white.
 
 Run `source source_me.sh && python3 tests/e2e/e2e_encode_alpha.py` to check the
-codecs with 125 synthetic frames. It checks the decoded WebP and poster alpha,
-opaque GIF and white-composited MP4. The [original ATP report](../active_plans/reports/atp_synthase_encoder.md)
+codecs. A square moves between two frames. The check covers the area it leaves
+clear, partial transparency, opaque white foreground and the white background in
+GIF and MP4. The [original ATP report](../active_plans/reports/atp_synthase_encoder.md)
 records measurements from the earlier lossless encoder.
 
 Transparent source examples use `output/groel_rotation_alpha/frames` and

@@ -27,8 +27,11 @@
   outlines. Refresh the README loops, reduced-motion stills and gallery illustrations.
 - Encode full-size WebP loops and posters at quality 95. Use quality 90 in the README
   helper, reducing the thirteen new loops from 20.67 to 17.56 MiB combined.
-  Check decoded alpha independently of compressed color. Save posters directly with
-  Pillow, removing the capture helper's separate `cwebp` dependency.
+  Save posters directly with Pillow, removing the capture helper's separate
+  `cwebp` dependency.
+- Simplify the real-codec check to two frames. Check that motion clears the old
+  position, WebP retains transparency and MP4 and GIF have white backgrounds.
+  Remove full-frame comparisons and codec-specific color tolerances.
 - Refresh the README images without rewriting captions. Sample hemoglobin's 15-second
   turn at 10 fps to stay under 20 MiB. On shorter rebuilds, remove surplus frames and
   scenes from the previous render before encoding.
