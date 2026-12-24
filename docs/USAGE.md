@@ -52,11 +52,19 @@ chapters make the film. `output/replication_top1/` holds the 18-second type IB c
 Each delivery folder contains its animated SVG, MP4, WebP, GIF, poster, editable stills, native
 pose SVGs and `render.json`. Coordinate-motion chapters also contain generated C-alpha `.cif`
 samples. `render.json` records the original source hashes, registration or hinge settings, and the
-sample hashes and frame use; it does not replace the native inputs. The replication poster uses the
-same selected teaching frame as its SVG fallback. Run an individual builder when revising one lesson. The
-[replication teaching guide](../examples/replication/README.md) gives the sequence, teaching
-prompts and structural limits. [STRUCTURES.md](../examples/replication/STRUCTURES.md) records the
-selected deposits and omissions.
+sample hashes and frame use; it does not replace the native inputs. The replication poster uses
+the same selected teaching frame as its SVG fallback. Run an individual builder when revising one
+lesson. The [replication teaching guide](../examples/replication/README.md) gives the sequence,
+teaching prompts and structural limits. [STRUCTURES.md](../examples/replication/STRUCTURES.md)
+records the selected deposits and omissions.
+
+Optionally, build the protein-only reel from the same sources after the chaptered sequence.
+See [examples/replication/README.md](../examples/replication/README.md#watch-the-proteins-move)
+for its teaching focus.
+
+```bash
+source source_me.sh && python3 builders/build_replication_closeups.py --illustrate "$illustrate"
+```
 
 ## Compare several molecules
 

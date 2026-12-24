@@ -159,10 +159,9 @@ gyrase mechanism from eight through sixteen seconds, then returns to the relaxed
   JSON and SVG handoff. These files document a reproducible illustration, not an open
   gyrase conformer or kinetic measurement.
 
-The series [VERIFICATION.md](../replication/VERIFICATION.md) records coordinate, visual,
-encoded-media, playback and sampled-reproduction evidence. Its
-[browser and native-media results](../replication/VERIFICATION.md#applications) supplement that
-record. Uninterrupted windowed Impress playback remains unverified.
+The [VERIFICATION.md](../replication/VERIFICATION.md) record separates coordinate, visual, media,
+and application evidence. See its [application results](../replication/VERIFICATION.md#applications).
+Current browser and windowed Impress playback have not been tested.
 
 The [seven-step teaching guide](../replication/README.md) carries the current series
 context and delivery instructions.

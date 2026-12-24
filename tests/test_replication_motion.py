@@ -2,7 +2,9 @@
 
 import builders.build_replication_lagging as lagging
 import builders.build_replication_leading as leading
+import builders.build_replication_maturation as maturation
 import builders.build_replication_origin as origin
+import builders.build_replication_priming as priming
 import builders.build_replication_termination as termination
 import pytest
 import protein_animator.gyrase as gyrase
@@ -116,6 +118,42 @@ def test_pol_iii_stays_bound_for_each_extension_then_releases() -> None:
 
 		after_release = lagging_calls(cycle.exit_finish, cycle)
 		assert not [name for name, _, _ in after_release if name == 'pol3_cycle']
+
+
+#============================================
+def test_ssb_and_pol_i_finish_each_template_handoff_before_the_next_enzyme() -> None:
+	"""Keep the lagging-template handoffs in their causal molecular order.
+
+	A failure means SSB can leave before protecting the template, primase can
+	arrive before that release, or Pol I can hand its replacement to ligase from
+	an incorrect registered state. Restore the builder's bound-state order.
+	"""
+	ssb_open = motion_progress(sampled_calls(priming.scene, .9), 'ssb')
+	ssb_captured = motion_progress(sampled_calls(priming.scene, 2.7), 'ssb')
+	ssb_handoff_calls = sampled_calls(priming.scene, 4.5)
+	ssb_released_calls = sampled_calls(priming.scene, 4.8)
+	primase_calls = sampled_calls(priming.scene, 5.0)
+
+	assert ssb_open == 0
+	assert ssb_captured == 1
+	assert [name for name, _, _ in ssb_handoff_calls if name == 'ssb']
+	assert not [name for name, _, _ in ssb_handoff_calls if name == 'primase']
+	assert not [name for name, _, _ in ssb_released_calls if name == 'ssb']
+	assert [name for name, _, _ in primase_calls if name == 'primase']
+
+	pol_i_open = motion_progress(sampled_calls(maturation.scene, 2.55), 'pol1_cycle')
+	pol_i_closed = motion_progress(sampled_calls(maturation.scene, 4.5), 'pol1_cycle')
+	pol_i_reopened = motion_progress(sampled_calls(maturation.scene, 7.15), 'pol1_cycle')
+	pol_i_handoff_calls = sampled_calls(maturation.scene, 7.15)
+	ligase_calls = sampled_calls(maturation.scene, 8.5)
+
+	assert pol_i_open == 1
+	assert pol_i_closed == 0
+	assert pol_i_reopened == 1
+	assert [name for name, _, _ in pol_i_handoff_calls if name == 'pol1_cycle']
+	assert not [name for name, _, _ in pol_i_handoff_calls if name == 'ligase']
+	assert not [name for name, _, _ in ligase_calls if name.startswith('pol1')]
+	assert [name for name, _, _ in ligase_calls if name == 'ligase']
 
 
 #============================================

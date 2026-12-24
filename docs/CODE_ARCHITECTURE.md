@@ -81,6 +81,13 @@ and selects editable stills.
 reviewed author chains, an optional asymmetric-unit choice, colors, pivot and camera. This keeps a
 reused protein registered consistently without merging the lessons into one builder.
 
+The optional [build_replication_closeups.py](../builders/build_replication_closeups.py) builder
+renders a separate 40-second, 20 fps protein-only reel. Its eight five-second close-ups reuse the
+motion registry and the chapter encoder. Each role receives one whole-motion union box from its
+native samples, retaining the registered pivot while its view remains stable. The reel writes
+`output/replication/protein_motion.mp4` and keeps its native handoffs in
+`output/replication/closeups/`.
+
 [motion_sites.py](../protein_animator/motion_sites.py) selects first-model polymer C-alpha sites,
 resolves alternate conformers and matches paired deposits by author chain, label sequence ID and
 component ID. [motion.py](../protein_animator/motion.py) uses declared anchors for proper Kabsch
@@ -104,7 +111,8 @@ the SVG fallback and README preview.
 `CLIPS` and the type IB `COMPANIONS` serially in fresh Python processes. It creates the
 112-second, 2,240-frame chaptered MP4 from the bacterial PNG sequences, holding each completed
 scene through the loop replay second before the cut to the following chapter. The 18-second,
-360-frame type IB companion remains outside that film.
+360-frame type IB companion remains outside that film. The optional close-up builder remains
+independent of this seven-clip and companion driver.
 
 ## Other animation paths
 

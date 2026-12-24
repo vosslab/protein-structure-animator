@@ -22,7 +22,8 @@
   command and twelve-card gallery. [examples/quaternary/](../examples/quaternary/) holds
   a second page for comparing hemoglobin with a collagen-like peptide.
 - [examples/replication/README.md](../examples/replication/README.md) gives the seven bacterial
-  chapters, the type IB companion, structural record and series renderer.
+  chapters, the type IB companion, optional eight-scene protein close-up reel, structural record
+  and series renderer.
   [examples/replication/VERIFICATION.md](../examples/replication/VERIFICATION.md) records the
   series verification.
   [examples/replication/TYPE_IB.md](../examples/replication/TYPE_IB.md) records the human Top1
@@ -51,6 +52,8 @@ to their locations. Keep the two output directories side by side when copying th
 | `replication_<chapter>/` | One chapter's SVG, stills, native poses, derived CA `.cif` samples, frames, media and record |
 | `replication_top1/` | Human Top1 type IB companion, including derived CA samples and render record |
 | `replication/replication.mp4` | Seven-chapter bacterial classroom film built from the recorded PNG frames |
+| `replication/protein_motion.mp4` | Optional 40-second, 20 fps reel of eight protein-only close-ups |
+| `replication/closeups/` | Reel frames, per-role union placements and native coordinate, settings and SVG handoffs |
 | `showcase/<ID>/` | Ten individual builds, each with a generated `selected.cif` |
 | `quaternary/index.html` | Two-structure comparison |
 | `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |

@@ -9,6 +9,28 @@ import protein_animator.type_ii_gate as type_ii_gate
 
 
 #============================================
+def sampled_calls(scene: object, time: float) -> list[tuple[str, float, float | None]]:
+	"""Run one builder scene through the public protein-resolver boundary."""
+	calls: list[tuple[str, float, float | None]] = []
+
+	def protein(name: str, tilt: float = 1, *, progress: float | None = None) -> str:
+		calls.append((name, tilt, progress))
+		return ''
+
+	scene(time, protein)
+	return calls
+
+
+#============================================
+def motion_progress(calls: list[tuple[str, float, float | None]], name: str) -> float:
+	"""Return the one explicit motion coordinate requested for a protein."""
+	matches = [progress for called_name, _, progress in calls if called_name == name]
+	assert len(matches) == 1
+	assert matches[0] is not None
+	return matches[0]
+
+
+#============================================
 def test_type_ib_free_end_rotates_without_a_connector_spur() -> None:
 	"""Keep the detached teal 5-prime end at its swivel position."""
 	builder = runpy.run_path('builders/build_replication_top1.py')
@@ -53,21 +75,25 @@ def test_type_ib_relaxation_ends_at_the_fixed_far_helix_coordinate() -> None:
 
 
 #============================================
-def test_top1_cap_closes_before_nicking_and_stays_closed_through_resealing() -> None:
-	"""Keep the authored cap closed while Top1 makes and reseals its one nick.
+def test_top1_scene_holds_the_closed_cap_through_nick_swivel_and_seal() -> None:
+	"""Keep Top1 closed around DNA through its catalytic sequence.
 
-	A failure means the illustrated clasp can open during the catalytic sequence.
-	Restore the close, reseal, then release order before rerunning this test.
+	A failure means the public scene can open Top1 while it holds the nick or
+	reseals it, or can retain the closed pose during release. Restore the
+	close, nick, swivel, seal, then release order in the scene.
 	"""
 	builder = runpy.run_path('builders/build_replication_top1.py')
 
-	assert builder['cap_progress'](1.1) == pytest.approx(1)
-	assert builder['cap_progress'](1.8) == pytest.approx(1)
-	assert builder['cap_progress'](3.25) == pytest.approx(0)
-	assert builder['cap_progress'](3.5) == pytest.approx(0)
-	assert builder['cap_progress'](13.6) == pytest.approx(0)
-	assert builder['cap_progress'](15) == pytest.approx(0)
-	assert builder['cap_progress'](16.2) == pytest.approx(1)
+	nick = motion_progress(sampled_calls(builder['scene'], 4.5), 'top1')
+	swivel = motion_progress(sampled_calls(builder['scene'], 8.9), 'top1')
+	sealed = motion_progress(sampled_calls(builder['scene'], 14.0), 'top1')
+	released = motion_progress(sampled_calls(builder['scene'], 16.5), 'top1')
+
+	assert nick == swivel == sealed == 0
+	assert released > 0
+	assert builder['nick_is_open'](4.5) is True
+	assert builder['nick_is_open'](8.9) is True
+	assert builder['nick_is_open'](14.0) is False
 
 
 #============================================

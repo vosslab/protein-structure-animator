@@ -83,6 +83,7 @@ def classroom_previews(work: pathlib.Path) -> None:
 	for short_name, _ in examples.replication.render.ANIMATIONS:
 		name = 'replication_' + short_name
 		classroom_preview(work, name, name, None)
+	classroom_preview(work, 'replication/closeups', 'replication_closeups', None, frame_digits=4)
 	for folder, name, still in (
 		("quaternary/2HHB", "hemoglobin", 38),
 		("quaternary/1BKV", "collagen", 75),
@@ -101,7 +102,8 @@ def classroom_previews(work: pathlib.Path) -> None:
 
 
 #============================================
-def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | None) -> None:
+def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | None,
+	frame_digits: int = 3) -> None:
 	"""Use a gallery sample index or the replication builder's selected source frame."""
 	directory = ROOT / "output" / folder
 	record = directory / "render.json"
@@ -115,7 +117,7 @@ def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | N
 		size = (896, 448)
 	frames = []
 	for i in range(0, render["frames"], step):
-		with PIL.Image.open(directory / "frames" / f"frame_{i:03d}.png") as image:
+		with PIL.Image.open(directory / "frames" / f"frame_{i:0{frame_digits}d}.png") as image:
 			image.thumbnail(size, PIL.Image.Resampling.BICUBIC)
 			frames.append(image.copy())
 	durations = [1000 * step // render["fps"]] * len(frames)

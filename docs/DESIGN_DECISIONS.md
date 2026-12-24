@@ -123,13 +123,16 @@ registration and constrained groupwise interpolation retain the endpoints while 
 straight-line collapse between domains. The three hinge examples explain their gate or cap
 motions without presenting them as measured trajectories.
 
-**Consequence.** [motion_sites.py](../protein_animator/motion_sites.py) owns first-model polymer
-C-alpha selection, correspondence and derived mmCIF readback. [motion.py](../protein_animator/motion.py)
-owns registration, hinge transforms and motion records. [morph.py](../protein_animator/morph.py)
-owns groupwise interpolation and constraints. [replication_proteins.py](../protein_animator/replication_proteins.py)
-declares reviewed motions; [replication.py](../protein_animator/replication.py) writes the
-derived C-alpha `.cif` samples and records their hashes and frame use in `render.json`.
-Builders retain timing, placement and teaching staging. Original manifest inputs remain immutable.
+**Consequence.** [motion_sites.py](../protein_animator/motion_sites.py) owns first-model
+polymer C-alpha selection, correspondence and derived mmCIF readback.
+[motion.py](../protein_animator/motion.py) owns registration, hinge transforms and motion
+records. [morph.py](../protein_animator/morph.py) owns groupwise interpolation and constraints.
+[replication_proteins.py](../protein_animator/replication_proteins.py) declares reviewed motions;
+[replication.py](../protein_animator/replication.py) writes the derived C-alpha `.cif` samples and
+records their hashes and frame use in `render.json`. Builders retain timing, placement and
+teaching staging. Original manifest inputs remain immutable. Native protein views use a 520-square
+viewport, with a 640-square Top1 viewport preserving the opened cap. Check each native crop before
+compositing and retain the molecular pivot when placing its whole-motion union box.
 
 **Owner.** [motion.py](../protein_animator/motion.py) and
 [replication_proteins.py](../protein_animator/replication_proteins.py).

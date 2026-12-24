@@ -2,6 +2,7 @@
 
 import json
 import pathlib
+import re
 import subprocess
 
 import numpy
@@ -10,7 +11,7 @@ import protein_animator.native as native
 
 
 def protein(binary: pathlib.Path, source: pathlib.Path, settings: pathlib.Path,
-	origin: list[float], scene: dict) -> str:
+	origin: list[float], scene: dict, *, check_viewbox: bool = False) -> str:
 	"""Keep the chosen molecular pivot at (0, 0) even as the SVG viewBox changes."""
 	center = native.rotated(numpy.array(origin), scene['orientation'])
 	center[2] += scene['width'] / scene['framing']['scale']
@@ -19,6 +20,8 @@ def protein(binary: pathlib.Path, source: pathlib.Path, settings: pathlib.Path,
 	drawing_path = settings.with_suffix('.svg')
 	subprocess.run([binary, source, '--scene', settings, '--output', drawing_path], check=True)
 	svg = drawing_path.read_text()
+	if check_viewbox:
+		_validate_viewbox(svg, scene)
 	# Rust trims the viewBox but leaves all geometry in original canvas coordinates.
 	# Prefix the gradient and group IDs so two enzymes can share a document.
 	prefix = 'p' + settings.stem + '-'
@@ -31,6 +34,22 @@ def protein(binary: pathlib.Path, source: pathlib.Path, settings: pathlib.Path,
 	definitions, end, drawing = body.rpartition('</defs>')
 	art = definitions + end + f'<g id="p{settings.stem}" transform="{shift}">{drawing}</g>'
 	return art
+
+
+def _validate_viewbox(svg: str, scene: dict) -> None:
+	"""Reject a native crop that reaches the requested square projection edge."""
+	match = re.search(r'<svg\b[^>]*\bviewBox="([^"]+)"', svg)
+	if match is None:
+		raise ValueError('Native SVG has no viewBox for replication viewport validation.')
+	viewbox = tuple(float(value) for value in match.group(1).split())
+	if len(viewbox) != 4:
+		raise ValueError(f'Native SVG viewBox needs four values: {match.group(1)!r}')
+	x, y, width, height = viewbox
+	scene_width, scene_height = scene['width'], scene['height']
+	if x <= 0 or y <= 0 or x + width >= scene_width or y + height >= scene_height:
+		raise ValueError(
+			'Native SVG viewBox reaches the replication scene edge: '
+			f'viewBox={viewbox}, scene={scene_width}x{scene_height}.')
 
 
 def loop(poses: list[str], frames: list[str], seconds: int, still: int) -> str:

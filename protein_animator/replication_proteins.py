@@ -22,6 +22,8 @@ class Pose:
 	# A fixed deposited endpoint or an authored motion from its paired source pose.
 	motion: protein_motion.Pair | protein_motion.Hinge | None = None
 	accents: tuple[tuple[str, int, int, list[float]], ...] = ()
+	# The native projection square. Top1 needs its measured 640-pixel framing.
+	viewport_size: int = 520
 
 
 GOLD = [[1, .59, .10], [1, .79, .22], [.96, .49, .07],
@@ -88,7 +90,7 @@ POSES = {
 		[86.4, 7.332, 9.344], 4.95, 3.7, None,
 		motion=protein_motion.Hinge('A', (16.531, -14.394, 15.182),
 			(.19690434, .55755123, -.80645230), 37, 0, (215, 433)),
-		accents=(('A', 215, 433, [.8, .5, 1.0]),)),
+		accents=(('A', 215, 433, [.8, .5, 1.0]),), viewport_size=640),
 
 	# Signed angles use standard right-handed coordinates around chosen illustrative axes.
 	'gyrase_gate': Pose('6RKS', ('A', 'B', 'C', 'D'), GYRASE_COLORS,

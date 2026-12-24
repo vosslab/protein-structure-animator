@@ -107,12 +107,11 @@ admit a ring, replay the loading step and ask which structure opens.
   sites, omissions, anchors, group split, proper-registration determinant and RMSD are
   recorded in `render.json`; every interpolated CA-only CIF is paired with native JSON
   and SVG output.
-- **Projection.** Every visible sphere center in the four native views matched a
-  projected alpha carbon within 0.001 SVG unit. All rotations had determinant +1.
-- **Appearance.** The initial review included the initiator, the gap around the teal
-  strand, the two departing helicases and the transition to the right-hand fork.
+- **Projection record.** `render.json` records the projected alpha-carbon centers and
+  rotation determinants for the native poses.
 
-The series [VERIFICATION.md](../replication/VERIFICATION.md) separates coordinate,
-visual, encoded-media, playback and sampled-reproduction evidence. The
-[seven-step teaching guide](../replication/README.md) carries the current series context
-and delivery instructions.
+The [VERIFICATION.md](../replication/VERIFICATION.md) record separates coordinate, visual, media,
+and application evidence. See its [application results](../replication/VERIFICATION.md#applications).
+Current browser and windowed Impress playback have not been tested. The
+[seven-step teaching guide](../replication/README.md) carries the current series context and
+delivery instructions.

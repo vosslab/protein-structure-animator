@@ -120,24 +120,31 @@ def gate_elapsed(t: float) -> float:
 
 
 #============================================
+def captured_gate_halves(values: type_ii_gate.GateState) -> str:
+	"""Draw the captured duplex as continuous or gate-separated matched rails."""
+	if values.gate_open == 0:
+		sections = ((85, 545),)
+	else:
+		sections = ((85, 315 - 50 * values.gate_open),
+			(315 + 50 * values.gate_open, 545))
+	art = ''
+	# Both rails share one selection and base phase as the protein gate opens.
+	for y, palette, toward in ((266, syn.BLUE, 1), (330, syn.DNA, -1)):
+		for start, end in sections:
+			art += syn.strand(start, end, y, palette, toward, phase=85)
+	return art
+
+
+#============================================
 def gate_scene(t: float, protein: rep.Protein, values: type_ii_gate.GateState) -> str:
 	"""Stage the local gate, transport and resealing as one ordered teaching event."""
 	protein_alpha = rep.ease(t, 4.8, 5.2)
 	art = '<g>'
-	art += rep.label('Topo IV holds one DNA gate.', 315, 80, 34, '#6d267f')
+	art += rep.label('Topo IV and its DNA gate', 315, 80, 34, '#6d267f')
 	art += rep.label('Gate and intact duplex', 930, 80, 31, syn.INK)
 	# A closed gate holds one continuous captured duplex behind the deposited protein.
 	# Opening alone separates the inner ends while retaining their shared base phase.
-	if values.gate_open == 0:
-		art += syn.strand(85, 545, 266, syn.BLUE, 1, phase=85)
-		art += syn.strand(85, 545, 330, syn.DNA, -1, phase=85)
-	else:
-		left_end = 315 - 50 * values.gate_open
-		right_start = 315 + 50 * values.gate_open
-		art += syn.strand(85, left_end, 266, syn.BLUE, 1, phase=85)
-		art += syn.strand(85, left_end, 330, syn.DNA, -1, phase=85)
-		art += syn.strand(right_start, 545, 266, syn.BLUE, 1, phase=85)
-		art += syn.strand(right_start, 545, 330, syn.DNA, -1, phase=85)
+	art += captured_gate_halves(values)
 	# The shared gate keeps every base mark as its staggered backbone breaks open.
 	art += '<g transform="translate(926 300) scale(.46) translate(-640 -310)">'
 	art += type_ii_gate.drawing(values, rep.BLUE, syn.DNA, rep.TEAL, syn.DNA, show_ends=False)
@@ -179,28 +186,21 @@ def scene(t: float, protein: rep.Protein) -> str:
 	# Use cuts for the four teaching scenes so each topology claim is visible by itself.
 	if t < 2.4:
 		art = convergence(t, protein)
-		cues = [(0, 'Two replication forks finish copying the chromosome.')]
+		message = 'Two replication forks finish copying the chromosome.'
 	elif t < 4.8:
 		art = '<g>'
 		art += linked_chromosomes(t, False)
 		art += rep.label('Linked daughter chromosomes', 640, 74, 38, syn.INK) + '</g>'
-		cues = [(0, 'Two replication forks finish copying the chromosome.'),
-			(2.4, 'The closed daughter chromosomes can remain linked.')]
+		message = 'The closed daughter chromosomes can remain linked.'
 	elif t < 11.4:
 		# Gate state is valid only while the local panel is on screen.
 		values = type_ii_gate.state(gate_elapsed(t))
 		art = gate_scene(t, protein, values)
-		cues = [(0, 'Two replication forks finish copying the chromosome.'),
-			(2.4, 'The closed daughter chromosomes can remain linked.'),
-			(4.8, GATE_PHASE_CUES[values.phase])]
+		message = GATE_PHASE_CUES[values.phase]
 	else:
 		art = separated(t)
-		cues = [(0, 'Two replication forks finish copying the chromosome.'),
-			(2.4, 'The closed daughter chromosomes can remain linked.'),
-			(10.8, GATE_PHASE_CUES['backbones_resealed'])]
-		if t >= 12.0:
-			cues.append((12.0, 'The changed crossing lets the daughters separate.'))
-	art += rep.caption(t, cues)
+		message = 'The changed crossing lets the daughters separate.'
+	art += rep.caption(t, [(0, message)])
 	return art
 
 

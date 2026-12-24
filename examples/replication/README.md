@@ -8,19 +8,47 @@ without a local render. The structural selections and their limits are in
 
 ## Watch as one story
 
-| Chapter | Start | Time | Protein action | Pause and predict |
+| Chapter | Start | Time | Watch for | Pause and predict |
 | --- | ---: | ---: | --- | --- |
-| [Opening the replication origin](#opening-the-replication-origin) | 0:00 | 18 s | DnaC opens DnaB for strand entry | Which template will the right-hand DnaB encircle? |
-| [Opening a DNA replication fork](#opening-a-dna-replication-fork) | 0:18 | 22 s | DnaB unwinds and gyrase passes intact DNA through a transient double-strand gate | Which DNA segment crosses the gate? |
-| [Protecting strands and making primers](#protecting-strands-and-making-primers) | 0:40 | 14 s | SSB grips one template and DnaG makes RNA | Which end can Pol III extend? |
-| [Loading a clamp and extending the leading strand](#loading-a-clamp-and-extending-the-leading-strand) | 0:54 | 14 s | Loader closes &beta; around a primed junction | Why can Pol III stay at the growing end? |
-| [Making Okazaki fragments](#making-okazaki-fragments) | 1:08 | 14 s | DnaG and Pol III make two fragments | Which way does each new fragment grow? |
-| [Replacing primers and sealing nicks](#replacing-primers-and-sealing-nicks) | 1:22 | 14 s | Pol I replaces RNA and LigA seals a nick | Which two ends does ligase join? |
-| [Converging forks and separating chromosomes](#converging-forks-and-separating-chromosomes) | 1:36 | 16 s | Topo IV resolves one chromosome link | What passes through the opened gate? |
+| [Opening the replication origin](#opening-the-replication-origin) | 0:00 | 18 s | 5.6 s open DnaB; 6.65 s strand entry; 8.1 s closure; 10.95 s DnaC release | Which template will the right-hand DnaB encircle? |
+| [Opening a DNA replication fork](#opening-a-dna-replication-fork) | 0:18 | 22 s | 10.1 s breaks; 12.3 s passage; 15.1 s resealing | Which DNA segment crosses the gate? |
+| [Protecting strands and making primers](#protecting-strands-and-making-primers) | 0:40 | 14 s | 1.4 s SSB grip; 5.1 s DnaG; 6.1 s RNA growth; 9.1 s free 3&#8242; end | Which end can Pol III extend? |
+| [Loading a clamp and extending the leading strand](#loading-a-clamp-and-extending-the-leading-strand) | 0:54 | 14 s | 3.3 s clamp closure; 6.05 s loader release; 7.2 s Pol III; 8.4 s extension | Why can Pol III stay at the growing end? |
+| [Making Okazaki fragments](#making-okazaki-fragments) | 1:08 | 14 s | 5.2 s first release; 7.7 s next engagement; 10.9 s release; 11.8 s nick | Which way does each new fragment grow? |
+| [Replacing primers and sealing nicks](#replacing-primers-and-sealing-nicks) | 1:22 | 14 s | 3.3 s replacement; 7.5 s nick; 9.6 s clasp; 10.7 s sealing | Which two ends does ligase join? |
+| [Converging forks and separating chromosomes](#converging-forks-and-separating-chromosomes) | 1:36 | 16 s | 9 s passage; 10.8 s resealing; 12 s separation | What passes through the opened gate? |
 
 The chaptered film is 112 seconds. It preserves the final completed state at each
 chapter boundary. Each standalone loop fades before restarting, which makes it suitable
 for a repeated classroom display.
+
+Each Watch-for time is within its clip and marks an approximate pause point. Start gives film
+time.
+
+The 18-second human Top1 comparison is a separate companion, not an eighth bacterial chapter.
+It writes to `output/replication_top1/` and does not enter the chaptered film.
+
+## Watch the proteins move
+
+<a href="../../docs/screenshots/replication_closeups_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../docs/screenshots/replication_closeups_poster.webp">
+    <img src="../../docs/screenshots/replication_closeups_demo.webp" width="896"
+      alt="Eight protein close-ups. A teal Pol III tau fragment approaches an orange beta clamp, a gold Klenow loop moves, and the light human Top1 cap moves toward its fixed catalytic side.">
+  </picture>
+</a>
+
+Watch the teal Pol III tau fragment approach the orange clamp at 20 s, the gold Klenow loop
+A734-758 at 25 s, and the light human Top1 cap move toward its fixed catalytic side at 35 s.
+For instructors, the reel presents eight five-second shots with held endpoints and fixed framing
+so moving elements are easy to spot. The reel uses five deposited pairs and three illustrative
+hinges for gyrase, Topo IV, and the separate human Top1 companion. The
+[MolMovDB approach](https://academic.oup.com/nar/article/31/1/478/2401462) inspired the comparison.
+Intermediate models are prepared locally. Timing is illustrative, and the reel uses no external
+trajectories or server.
+
+## Full series color key and poses
+
 Blue and teal identify the two parental DNA strands. Violet identifies daughter DNA or Topo IV.
 Green identifies SSB, DnaA or Pol III. Gold identifies DnaB. Magenta identifies DnaG.
 Orange identifies the beta clamp. Amber identifies Pol I. Raspberry identifies ligase.
@@ -30,22 +58,24 @@ The sequence magnifies one local protein action at a time. Chapters 3 and 4 use
 separate template examples. Leading and lagging synthesis occur concurrently in cells.
 
 Each builder writes the editable poses listed below. Its static SVG fallback, full-size
-poster and reduced-motion README poster use the named teaching pose.
+poster and reduced-motion README poster use the named teaching pose. The chaptered film is
+`output/replication/replication.mp4`; each standalone builder writes its loop, poster, named
+stills, native pose settings, and render record in its own `output/replication_<chapter>/` folder.
 
 | Chapter | Editable teaching poses |
 | --- | --- |
-| 1 | `loading.svg` |
+| 1 | `loading_open.svg`, `loading.svg` |
 | 2 | `grooves.svg`, `fork.svg`, `gyrase_breaks.svg`, `gyrase_passage.svg`, `gyrase_resealed.svg` |
 | 3 | `ssb_bound.svg`, `priming.svg`, `primer.svg` |
-| 4 | `clamp_loaded.svg`, `polymerase_extending.svg` |
-| 5 | `second_cycle.svg`, `fragments.svg` |
+| 4 | `clamp_open.svg`, `clamp_loaded.svg`, `polymerase_extending.svg` |
+| 5 | `engaging_first.svg` at 2.7 s, `releasing_first.svg` at 5.5 s, `second_cycle.svg`, `fragments.svg` first unobscured at 11.9 s (frame 238) |
 | 6 | `replacement.svg`, `nick.svg`, `sealed.svg` |
 | 7 | `linked.svg`, `strand_passage.svg`, `separated.svg` |
 
 ## Opening the replication origin
 
-Watch [the loop](../../docs/screenshots/replication_origin_demo.webp) and pause at 8 s,
-when the loader opens the gold helicase ring.
+Watch [the loop](../../docs/screenshots/replication_origin_demo.webp). Watch DnaC hold DnaB
+open, then watch DnaB encircle the entering template before DnaC releases.
 
 **Predict.** How can the ring surround DNA when the chromosome has no free end?
 
@@ -93,8 +123,9 @@ IV passes a segment of the other daughter chromosome to resolve a chromosome lin
 
 ## Protecting strands and making primers
 
-Watch [the loop](../../docs/screenshots/replication_priming_demo.webp) and pause when the
-red primer first appears beside magenta DnaG.
+Watch [the loop](../../docs/screenshots/replication_priming_demo.webp). The captions mark SSB
+protection at 1.4 s, DnaG binding at 5.1 s, RNA growth at 6.1 s, and the usable free 3&#8242; end
+at 9.1 s.
 
 **Predict.** Which primer end gives Pol III the place to begin synthesis?
 
@@ -102,15 +133,17 @@ red primer first appears beside magenta DnaG.
 hydroxyl that can be extended with DNA. SSB helps keep exposed template DNA available,
 and primase can arrive while SSB remains bound elsewhere on the template.
 
-This chapter presents one local template-protection and primer event. The frame leaves
-out the complete primosome, an SSB exchange pathway and RNA product coordinates. See the
+This chapter presents one local template-protection and primer event. SSB releases this localized
+view before the DnaG approach; that staged handoff makes the primer end visible, rather than
+reporting an SSB exchange pathway. The frame leaves out the complete primosome and RNA product
+coordinates. See the
 [chapter 3 record](STRUCTURES.md#chapter-3-priming) and
 [priming builder](../../builders/build_replication_priming.py).
 
 ## Loading a clamp and extending the leading strand
 
-Watch [the loop](../../docs/screenshots/replication_leading_demo.webp) and pause as the
-orange ring closes around the primed junction.
+Watch [the loop](../../docs/screenshots/replication_leading_demo.webp). Watch the clamp close,
+remain loaded after the loader leaves, and tether Pol III at the growing end.
 
 **Predict.** What stays with Pol III as the leading strand grows toward the fork?
 
@@ -127,8 +160,9 @@ the growing DNA are teaching staging. See the
 
 ## Making Okazaki fragments
 
-Watch [the loop](../../docs/screenshots/replication_lagging_demo.webp) and pause after the
-second red primer appears near the moving fork.
+Watch [the loop](../../docs/screenshots/replication_lagging_demo.webp). The 11.8-s caption cues
+the remaining nick. `fragments.svg` is first unobscured at 11.9 s, frame 238, once Pol III has
+released.
 
 **Predict.** Why does Pol III move left while helicase moves right?
 
@@ -137,15 +171,17 @@ needs repeated primers as the fork exposes more template, and each Okazaki fragm
 extends away from the fork. The leading and lagging reactions proceed concurrently in
 vivo. This magnified view leaves out the lagging-template loop that coordinates their geometry.
 
-The two cycles make the repeated priming rule visible. They illustrate reusable
-polymerase activity across both fragments.
+The two cycles make the repeated priming rule visible. The reverse endpoint change at each
+release stages Pol III leaving the product; it is not a measured departure pathway or rate.
+The frame keeps the primer's usable 3&#8242; terminus visible above the enzyme and omits the
+lagging-template loop that coordinates these reactions in cells.
 See the [chapter 5 record](STRUCTURES.md#chapters-4-and-5-clamp-and-pol-iii) and
 [lagging-strand builder](../../builders/build_replication_lagging.py).
 
 ## Replacing primers and sealing nicks
 
-Watch [the loop](../../docs/screenshots/replication_maturation_demo.webp) and pause at the
-labelled nick between the 5&#8242; phosphate and 3&#8242; OH.
+Watch [the loop](../../docs/screenshots/replication_maturation_demo.webp). Watch Pol I replace
+the primer, then find the nick that LigA clasps and seals.
 
 **Predict.** Why can the daughter strand still have a break after RNA has been replaced?
 
@@ -155,14 +191,17 @@ phosphate. The strand then becomes continuous.
 
 The selected 8OOY protein is a Klenow-region Pol I construct. Its N-terminal
 5&#8242;-nuclease domain lies outside the construct, so the RNA flap and removal sequence
-are an authored mechanism drawing. The [chapter 6 record](STRUCTURES.md#chapter-6-maturation) gives the
-construct limit and the LigA source. See the
+are an authored mechanism drawing. The short "Moving loop" label localizes the selected Pol I
+feature during replacement; it does not claim a measured loop trajectory. The
+[chapter 6 record](STRUCTURES.md#chapter-6-maturation) gives the construct limit and the LigA
+source. See the
 [maturation builder](../../builders/build_replication_maturation.py).
 
 ## Converging forks and separating chromosomes
 
-Watch [the loop](../../docs/screenshots/replication_termination_demo.webp) and pause when
-the teal duplex appears end on at the opened purple gate.
+Watch [the loop](../../docs/screenshots/replication_termination_demo.webp). Pause at 9 s for
+the end-on intact duplex passing through the purple gate, at 10.8 s for resealing, and at 12 s
+for daughter-chromosome separation.
 
 **Predict.** Which DNA segment moves through the gate?
 
@@ -178,14 +217,19 @@ and [termination builder](../../builders/build_replication_termination.py).
 
 ## Evidence and limits
 
-Each native protein drawing begins with an original deposited mmCIF input. The shared
-[structure record](STRUCTURES.md) gives source, chains, experimental method, omitted
-molecules, missing-model evidence and construct limits. DNA, RNA, arrivals, departures,
-interactions, paths and timing are authored instructional staging.
+Each native protein drawing begins with an original deposited mmCIF input. Five clips register
+matched protein endpoints: 6QEL to 6QEM for DnaB-DnaC, 4MZ9 to 1EYG for SSB, 8VAL to 8VAQ for
+the clamp loader, 5FKU to 5FKV for Pol III, and 8OOY to 8OO6 for Pol I. Those interpolations
+compare selected endpoint poses; they do not measure a path or timing. Gyrase, Topo IV, and the
+human Top1 companion instead use three authored internal hinges to make a local gate or cap
+action legible. The shared [structure record](STRUCTURES.md) gives bacterial sources, chains,
+experimental method, omitted molecules, missing-model evidence and construct limits; the
+[TYPE_IB.md](TYPE_IB.md) guide gives the corresponding Top1 boundary. DNA, RNA, arrivals,
+departures, interactions, paths and timing are authored instructional staging.
 
-Measured coordinate, visual, encoded-media, and sampled-reproduction evidence is in
-[VERIFICATION.md](VERIFICATION.md). The [browser and native-media results](VERIFICATION.md#applications)
-supplement that record. Uninterrupted windowed Impress playback remains unverified.
+The [VERIFICATION.md](VERIFICATION.md) record separates coordinate, visual, media, and application
+evidence. See its [application results](VERIFICATION.md#applications). Current browser and windowed
+Impress playback have not been tested.
 
 The biology follows the useful core of bacterial replication. A clamp loader places a
 &beta; clamp at primed sites, and the clamp tethers Pol III for processive synthesis.
@@ -210,6 +254,14 @@ illustrate=../RUST/goodsell-oxillustrate-rs/target/release/illustrate
 source source_me.sh && python3 -m examples.replication.render --illustrate "$illustrate"
 ```
 
+Optionally, build the protein-only reel after the chaptered sequence.
+
+```bash
+source source_me.sh && python3 builders/build_replication_closeups.py --illustrate "$illustrate"
+```
+
 Use each checked-in README preview for viewing the sequence in the repository. Use the
 generated MP4 for a continuous classroom showing. Each [builder](../../builders/) can
 also render one chapter when its focused editable still or loop is needed.
+The optional close-up command writes `output/replication/protein_motion.mp4`; it leaves the
+seven-chapter film and independent human Top1 companion unchanged.

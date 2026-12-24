@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-12-24
+
+### Additions and New Features
+
+- Add five paired C-alpha endpoint motions for SSB (4MZ9 to 1EYG), clamp loader
+  (8VAL to 8VAQ), DnaB-DnaC (6QEL to 6QEM), Pol III (5FKU to 5FKV), and Pol I
+  (8OO6 to 8OOY).
+- Add three explicitly authored rigid-hinge demonstrations for gyrase (6RKS), Topo IV
+  (4I3H), and human Top1 (1A31). Keep their gates and cap motions as teaching staging,
+  not measured trajectories or kinetics.
+- Add shared first-model polymer C-alpha selection, correspondence, proper registration,
+  constrained intermediates, derived mmCIF handoffs, and recorded motion provenance. Add
+  SciPy support for the coordinate-motion transforms.
+- Add an optional 40-second replication close-up reel builder that writes a chaptered 1280 by 640
+  H.264 MP4. Capture a transparent 896 by 448 WebP preview and reduced-motion poster for
+  [the replication README](../examples/replication/README.md#watch-the-proteins-move).
+
+### Fixes and Maintenance
+
+- Record structural sources, construct limits, and omissions for the new motion examples.
+  Clarify teaching cues for loading, primer and strand-end use, clamp closure, nick sealing,
+  gate passage, the Top1 nick-and-swivel comparison, and the released Okazaki-fragment still
+  after polymerase departure.
+- Guard the larger, fixed Top1 native viewport so its cap motion remains within its intended
+  projection while other replication poses keep their existing framing.
+
+### Developer Tests and Notes
+
+- Add regression coverage for C-alpha identity matching, handed registration, constrained
+  intermediate geometry, rigid hinge ranges, replication motion order, Top1 semantics, and
+  fixed native viewport bounds.
+- Reproduce all ten MP4s byte-for-byte on this machine; sample 5,640 frames against sources and
+  run brief headless macOS AVFoundation checks.
+
 ## 2026-12-23
 
 ### Additions and New Features

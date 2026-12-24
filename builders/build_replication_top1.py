@@ -241,6 +241,32 @@ def swivel_inset(t: float) -> str:
 
 
 #============================================
+def turn_ruler(t: float) -> str:
+	"""Keep the downstream turn loss visible without a numeric counter."""
+	amount = swivel_amount(t)
+	turns = PRE_RELAXATION_TURNS - amount
+	pitch = (HELIX_END - HELIX_START) / turns
+	color = '#2a6b60' if amount == 1 else '#375273'
+	if t <= 6.2:
+		label = '4 turns'
+	elif amount < 1:
+		label = 'Turns spread out'
+	else:
+		label = '3 turns'
+	art = '<g aria-label="downstream DNA turn ruler">'
+	art += f'<path d="M{HELIX_START} 166V145H{HELIX_END}V166" fill="none"'
+	art += f' stroke="{color}" stroke-width="4" stroke-linecap="round"/>'
+	for index in range(1, PRE_RELAXATION_TURNS):
+		x = HELIX_END - pitch * index
+		y_end = 145 + 16 * min(1, (x - HELIX_START) / 36)
+		if index == PRE_RELAXATION_TURNS - 1:
+			art += f'<path d="M{x:.1f} 145V{y_end:.1f}" fill="none" stroke="white"'
+			art += ' stroke-width="10" stroke-linecap="round"/>'
+		art += f'<path d="M{x:.1f} 145V{y_end:.1f}" fill="none" stroke="{color}"'
+		art += ' stroke-width="4" stroke-linecap="round"/>'
+	art += rep.label(label, (HELIX_START + HELIX_END) / 2, 130, 29, color)
+	return art + '</g>'
+
 
 #============================================
 def cap_progress(t: float) -> float:
@@ -304,6 +330,7 @@ def scene(t: float, protein: rep.Protein) -> str:
 		(13.6, 'Top1 reseals the teal backbone.'),
 		(16.3, 'Top1 releases the resealed DNA.')]
 	art += rep.caption(t, cues)
+	art += turn_ruler(t)
 	return art
 
 
@@ -323,7 +350,8 @@ def document(body: str) -> str:
 		'catalytic lobe stays fixed. '
 		'The illustration stages one teal-strand nick, Tyr723-linked 3-prime phosphate, '
 		'controlled rotation of the free 5-prime OH around a continuous blue backbone, and '
-		'direct resealing. The rotation is authored staging, not measured kinetics.')
+		'direct resealing. A downstream ruler shows four turns spreading to three. '
+		'The rotation is authored staging, not measured kinetics.')
 	return art
 
 

@@ -226,7 +226,7 @@ def build(binary: pathlib.Path) -> None:
 	still = 9 * rep.FPS
 	stills = {int(2.7 * rep.FPS): 'engaging_first.svg',
 		int(5.5 * rep.FPS): 'releasing_first.svg', still: 'second_cycle.svg',
-		11 * rep.FPS: 'fragments.svg'}
+		round(SECOND.exit_finish * rep.FPS): 'fragments.svg'}
 	rep.build(binary, OUT, SECONDS, frame, document, stills, 'second_cycle.svg')
 
 

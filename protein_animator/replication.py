@@ -83,11 +83,11 @@ def enzyme(settings: pathlib.Path, binary: pathlib.Path, source: pathlib.Path, t
 		selector = {'chain': {'id': chain}, 'kind': 'polymer', 'atom_name': 'CA'}
 		rules.append({'selector': selector, 'color': color, 'radius': pose.radius, 'omit': False})
 	rules.append({'selector': {}, 'omit': True})
-	scene = {'width': 520, 'height': 520, 'orientation': rotation,
+	scene = {'width': pose.viewport_size, 'height': pose.viewport_size, 'orientation': rotation,
 		'framing': {'scale': pose.scale}, 'fog': {'front': 1, 'back': .85}, 'atom_rules': rules}
 	if pose.assembly is not None:
 		scene['assembly'] = pose.assembly
-	art = svg.protein(binary, source, settings, pose.pivot, scene)
+	art = svg.protein(binary, source, settings, pose.pivot, scene, check_viewbox=True)
 	return art
 
 

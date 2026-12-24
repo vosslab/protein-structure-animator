@@ -17,6 +17,13 @@ free 5&#8242; OH end rotates around the intact strand while the 3&#8242; phospha
 continuous. This human type IB example uses one nick and a controlled swivel. The bacterial type
 IIA gyrase at the fork uses a two-backbone gate and duplex passage.
 
+Use the turn ruler above the downstream duplex. It starts at four turns, shows the turns spread
+out during the swivel, and ends at three. The end-view inset follows the free teal 5&#8242; OH around
+the continuous blue backbone. The cap opens only before nicking and after resealing, outside the
+cleavage stage.
+
+The editable stills are `nick.svg` at 5 s, `swivel.svg` at 9 s, and `resealed.svg` at 15 s.
+
 ## Structure and pose
 
 - The input is `output/inputs/1A31.cif`, downloaded unchanged from the
@@ -28,10 +35,13 @@ IIA gyrase at the fork uses a two-backbone gate and duplex passage.
   [DOI:10.1126/science.279.5356.1504](https://doi.org/10.1126/science.279.5356.1504).
 - Assembly `1` has one protein and two DNA chains. The native protein pose selects author chain A
   and omits DNA. The associated DNA is author chains C and D.
-- The closed-state native pose selects chain A directly (not an assembled copy), polymer C-alpha
-  atoms, proper Euler rotation `[86.4, 7.332, 9.344]`, scale `4.95`, and sphere radius `3.7`.
-  Assembly `1` remains a deposit fact. The base catalytic side is orchid, RGB `[.64, .23, .79]`.
-  The moving cap is light lavender, RGB `[.8, .5, 1.0]`.
+- The fixed camera for every sample selects chain A directly (not an assembled copy), polymer
+  C-alpha atoms, proper Euler rotation `[86.4, 7.332, 9.344]`, scale `4.95`, and sphere radius
+  `3.7`. Assembly `1` remains a deposit fact. The base catalytic side is orchid, RGB
+  `[.64, .23, .79]`. The moving cap is light lavender, RGB `[.8, .5, 1.0]`.
+
+After the viewport fix, native Top1 poses retain a fixed 640 x 640 viewport. The animation places
+those native projections in a separate 1280 x 640 composition.
 
 Protein author chain A has 458 modeled residues, 215-626 and 720-765. The deposited construct
 covers the core and C-terminal domains. PTR723 is O-phosphotyrosine at the active site. Its
@@ -50,13 +60,14 @@ deposited DNA. The broken backbone and subsequent relaxation are drawn teaching 
 
 ## Authored cap motion
 
-The original 1A31 coordinate handoff is the closed state. Each motion sample is a derived,
-C-alpha-only mmCIF from that same closed input; it is not a second experimental structure. The
-light-lavender cap is author chain A residues 215 through 433. The stationary orchid catalytic side
-is A434 through A626 and A720 through A765; it retains PTR723. The teaching open state applies a
-+37-degree rigid rotation to the cap about CA433, at `(16.531, -14.394, 15.182)` Angstrom, around
-the normalized axis `(.19690434, .55755123, -.80645230)`. The catalytic side has a zero-degree
-rotation.
+The deposited 1A31 coordinates provide the closed reference; `top1-0.000000.cif` is its derived
+closed coordinate handoff. Each motion sample is a derived C-alpha-only `top1-<progress>.cif` from
+that same closed input, paired with a matching native `top1-<progress>.json` setting and indexed in
+the render record. It is not a second experimental structure. The light-lavender cap is author
+chain A residues 215 through 433. The stationary orchid catalytic side is A434 through A626 and
+A720 through A765; it retains PTR723. The teaching open state applies a +37-degree rigid rotation
+to the cap about CA433, at `(16.531, -14.394, 15.182)` Angstrom, around the normalized axis
+`(.19690434, .55755123, -.80645230)`. The catalytic side has a zero-degree rotation.
 
 This is a chosen teaching hinge, not a measured open endpoint or an atomistic trajectory. The
 closed clamp and its cap/catalytic-lobe organization are relevant to the mechanism, but relaxation
@@ -86,8 +97,9 @@ before the 3.5-s nick, stays closed through swivel and sealing, then opens from 
 the protein releases. The teal-strand nick is visible from 3.5 to 13.6 s. Its free 5&#8242; OH swivels
 around the continuous blue strand from 6.2 through 11.6 s, and the teal backbone reseals at
 13.6 s. These times, the hinge, and the drawn DNA do not measure a pathway, rate, lip motion, or
-swivel kinetics. [VERIFICATION.md](VERIFICATION.md#teaching-stages) records the separate teaching,
-coordinate, visual, media, and sampled-reproduction evidence.
+swivel kinetics. The [VERIFICATION.md](VERIFICATION.md) record separates coordinate, visual, media,
+and application evidence. See its [application results](VERIFICATION.md#applications). Current
+browser and windowed Impress playback have not been tested.
 
 The structure has a synthetic 22-bp duplex and a reconstituted construct, so it provides a focused
 cleavage-state comparison rather than a replication fork or full cellular context. The

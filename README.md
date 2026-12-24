@@ -9,8 +9,11 @@ The seven-part replication story follows [origin opening](#opening-the-replicati
 [leading-strand synthesis](#loading-a-clamp-and-extending-the-leading-strand),
 [Okazaki fragments](#making-okazaki-fragments), [maturation](#replacing-primers-and-sealing-nicks),
 and [chromosome separation](#converging-forks-and-separating-chromosomes).
-See the [112-second series timeline and build command](examples/replication/README.md#watch-as-one-story).
+See the [112-second series timeline, teaching cues, named stills, and build command](examples/replication/README.md#watch-as-one-story).
 For a separate [human Top1 comparison](#human-top1-comparison), watch a single backbone nick as the duplex relaxes.
+
+Watch the [40-second protein close-ups](examples/replication/README.md#watch-the-proteins-move)
+for five deposited pairs and three illustrative hinge actions.
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
 
@@ -26,8 +29,9 @@ How can a protein ring surround a DNA strand with no free end?
   </picture>
 </a>
 
-Watch the first opening in *E. coli*. Follow the gold helicase on the lower teal strand
-into the right-hand fork. The next clip follows that fork farther along the DNA.
+Watch DnaC hold the gold DnaB ring open while one teal template enters. DnaB then encircles
+that template and remains loaded as DnaC releases. Follow the right-hand helicase into the next
+clip.
 
 [Teaching notes and rebuild](examples/replication_origin/README.md) |
 [Origin builder](builders/build_replication_origin.py) |
@@ -67,8 +71,9 @@ Why does exposed single-stranded DNA need help before DNA polymerase can begin?
   </picture>
 </a>
 
-SSB holds the exposed template open in the first view. Primase makes the RNA primer whose free
-3&#8242; end lets Pol III begin DNA synthesis.
+At 1.4 s SSB grips the exposed template, then releases the local view before DnaG arrives at
+5.1 s. Watch the red RNA primer grow from 6.1 s and find its free 3&#8242; end at 9.1 s; that
+visible end is where Pol III can begin DNA synthesis.
 
 [Teaching guide](examples/replication/README.md#protecting-strands-and-making-primers) |
 [See the builder](builders/build_replication_priming.py) |
@@ -86,12 +91,12 @@ How does Pol III stay attached while it copies the leading strand?
   </picture>
 </a>
 
-The clamp loader closes the &beta; clamp around the primed junction. Pol III docks there and the
-clamp helps it remain on DNA as the new leading strand grows 5&#8242; to 3&#8242;.
+Watch the clamp loader close the &beta; clamp around the primed junction and release it on DNA.
+Then find Pol III at the growing 3&#8242; end and follow new leading-strand DNA toward the fork.
 
 [Teaching guide](examples/replication/README.md#loading-a-clamp-and-extending-the-leading-strand) |
 [See the builder](builders/build_replication_leading.py) |
-[See Pol III extending](docs/screenshots/replication_leading_poster.webp)
+[See the loaded clamp](docs/screenshots/replication_leading_poster.webp)
 
 ## Making Okazaki fragments
 
@@ -105,8 +110,10 @@ Why does the lagging strand need repeated primers when the fork moves only one w
   </picture>
 </a>
 
-Each newly exposed stretch gets a primer. Pol III extends each one away from the advancing fork,
-leaving separate Okazaki fragments with RNA primers and nicks.
+Each newly exposed stretch gets a primer. Watch Pol III release the first fragment at 5.2 s,
+then engage the next primer at 7.7 s and release it at 10.9 s. The 11.8-s caption cues the
+remaining nick, which is visible once Pol III has released at 11.9 s and carries into the next
+chapter.
 
 [Teaching guide](examples/replication/README.md#making-okazaki-fragments) |
 [See the builder](builders/build_replication_lagging.py) |
@@ -124,8 +131,9 @@ What must happen after an RNA primer has done its job?
   </picture>
 </a>
 
-Pol I replaces the primer with DNA. Ligase then joins the remaining 3&#8242; OH and 5&#8242; phosphate
-at one nick, making the daughter strand continuous.
+Pol I replaces the primer with DNA. Its highlighted moving loop appears only during the local
+replacement view; it is a cue to find Pol I, not a measured movement. At 7.5 s one nick remains;
+ligase clasps the nick's 3&#8242; OH and 5&#8242; phosphate at 9.6 s and seals it at 10.7 s.
 
 [Teaching guide](examples/replication/README.md#replacing-primers-and-sealing-nicks) |
 [See the builder](builders/build_replication_maturation.py) |
@@ -143,8 +151,9 @@ Why can copied circular chromosomes remain linked after both forks finish?
   </picture>
 </a>
 
-Topo IV acts at one DNA crossing. It opens and reseals a local gate while an intact duplex passes
-through, resolving a link between the completed daughter chromosomes.
+Topo IV acts at one DNA crossing. Pause at 9 s to see an intact duplex pass through its local
+gate, then at 10.8 s to see both backbones resealed. The changed crossing lets the daughter
+chromosomes separate.
 
 [Teaching guide](examples/replication/README.md#converging-forks-and-separating-chromosomes) |
 [See the builder](builders/build_replication_termination.py) |
@@ -166,12 +175,16 @@ Human type IB topoisomerase I (Top1) nicks the teal backbone and holds its 3&#82
 free 5&#8242; end swivels around the continuous blue strand. All bases stay paired. Top1 seals the nick
 after the DNA relaxes. Bacterial gyrase makes two staggered cuts, one in each backbone.
 
-Pause at 5 seconds to find the nick, follow the free end at 9 seconds and check the sealed strand at
-15 seconds.
+The captions mark the nick, controlled swivel, one-turn relaxation, resealing, and release.
+They are approximate teaching beats rather than exact onsets and do not measure reaction kinetics.
 
 [Top1 builder](builders/build_replication_top1.py) |
 [Type IB teaching notes](examples/replication/TYPE_IB.md) |
 [See Top1 at the nick](docs/screenshots/replication_top1_poster.webp)
+
+The loop captions mark approximate teaching beats rather than exact onsets. The
+[replication guide](examples/replication/README.md#evidence-and-limits) separates deposited
+endpoint comparisons from authored gate and cap motions.
 
 ## Twelve structures in motion
 
