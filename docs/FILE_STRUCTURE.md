@@ -4,7 +4,7 @@
 
 | Location | What lives here |
 | --- | --- |
-| [builders/](../builders/) | One runnable Python script per classroom animation |
+| [builders/](../builders/) | Runnable Python scripts for individual animations and their compilations |
 | [protein_animator/](../protein_animator/) | Importable functions for structures, CA motion, cameras, rendering and delivery |
 | [examples/](../examples/) | Input manifests, galleries, teaching notes and specialized examples |
 | [tools/](../tools/) | Standalone utilities, including [encode_loop.py](../tools/encode_loop.py) |
@@ -18,9 +18,11 @@
 
 ## Example directories
 
-- [examples/showcase/](../examples/showcase/) holds the downloader, hashes, collection
-  command and twelve-card gallery. [examples/quaternary/](../examples/quaternary/) holds
-  a second page for comparing hemoglobin with a collagen-like peptide.
+- [examples/showcase/](../examples/showcase/) holds the downloader, hashes and commands
+  for the eighteen-card gallery. [CAPSIDS.md](../examples/showcase/CAPSIDS.md) covers six
+  symmetry tours and their synchronized comparison.
+  [examples/quaternary/](../examples/quaternary/) holds a second page for comparing
+  hemoglobin with a collagen-like peptide.
 - [examples/replication/README.md](../examples/replication/README.md) gives the seven bacterial
   chapters, the type IB companion, optional eight-scene protein close-up reel, structural record
   and series renderer.
@@ -33,7 +35,7 @@
   chapter notes.
 - [examples/groel_rotation/](../examples/groel_rotation/) contains the short and course
   rotations. Its [oxillustrate.json](../examples/groel_rotation/oxillustrate.json) also
-  supplies the starting scene for the twelve gallery builders.
+  supplies the starting scene for the eighteen individual gallery builds.
 - [examples/atp_synthase_motor/](../examples/atp_synthase_motor/),
   [examples/hexokinase_closure/](../examples/hexokinase_closure/) and
   [examples/appearance_3n0g/](../examples/appearance_3n0g/) each keep their own preparation
@@ -48,20 +50,23 @@ to their locations. Keep the two output directories side by side when copying th
 | Path under `output/` | Contents |
 | --- | --- |
 | `inputs/` | Original RCSB mmCIF downloads, including expanded assemblies where requested |
-| `showcase/index.html` | All twelve animations |
+| `showcase/index.html` | All eighteen animations, with capsid controls at `#capsids` |
 | `replication_<chapter>/` | One chapter's SVG, stills, native poses, derived CA `.cif` samples, frames, media and record |
 | `replication_top1/` | Human Top1 type IB companion, including derived CA samples and render record |
 | `replication/replication.mp4` | Seven-chapter bacterial classroom film built from the recorded PNG frames |
 | `replication/protein_motion.mp4` | Optional 40-second, 20 fps reel of eight protein-only close-ups |
 | `replication/closeups/` | Reel frames, per-role union placements and native coordinate, settings and SVG handoffs |
-| `showcase/<ID>/` | Ten individual builds, each with a generated `selected.cif` |
+| `showcase/<ID>/` | Ten builds with a generated `selected.cif` and six capsid tours rendered directly from original mmCIF inputs |
+| `showcase/capsids.mp4` and `showcase/capsids_poster.webp` | Six synchronized tours in one comparison movie, with a still |
 | `quaternary/index.html` | Two-structure comparison |
 | `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |
 | `biochem_groel/` | Separate 20-second course rotation |
 
-Each of the twelve gallery builds contains `frames/`, `scenes/`, `render.json`, `poster.webp`,
-`animation.mp4`, `animation.webp` and `animation.gif`. The [README showcase](../README.md#twelve-structures-in-motion)
-loads its loops and reduced-motion stills from [screenshots/](screenshots/).
+Each of the eighteen individual gallery builds contains `frames/`, `scenes/`, `render.json`,
+`poster.webp`, `animation.mp4`, `animation.webp` and `animation.gif`. The README loads
+loops and reduced-motion stills from [screenshots/](screenshots/) for the
+[original twelve](../README.md#twelve-structures-in-motion) and the
+[capsid gallery](../README.md#icosahedral-virus-capsids).
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py) refreshes these assets
 from local frames. The 3N0G stills live beside their [example](../examples/appearance_3n0g/).
 
@@ -71,7 +76,8 @@ from local frames. The 3N0G stills live beside their [example](../examples/appea
   Keep shared functions in [protein_animator/](../protein_animator/). See
   [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) for the call sequence.
 - Add the source hash to [inputs.sha256](../examples/showcase/inputs.sha256) and record
-  selections and verification in [showcase/README.md](../examples/showcase/README.md).
+  selections in [showcase/README.md](../examples/showcase/README.md) or
+  [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
 - Keep one-time checks in `output/` or `tests/_temp/`. Use [PYTEST_STYLE.md](PYTEST_STYLE.md)
   to decide what belongs in [tests/](../tests/).
 

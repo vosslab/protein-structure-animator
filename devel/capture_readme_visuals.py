@@ -3,6 +3,7 @@
 
 Run: source source_me.sh && python3 devel/capture_readme_visuals.py
 Requires Pillow with WebP support. Each clip keeps one fixed canvas and framing.
+The capsid comparison preview also requires FFmpeg.
 Molecular images are never enlarged or re-rendered here.
 """
 
@@ -102,8 +103,38 @@ def classroom_previews(work: pathlib.Path) -> None:
 
 
 #============================================
+def capsid_previews(work: pathlib.Path) -> None:
+	"""Capture the individual capsid loops and the synchronized comparison."""
+	for pdb_id in ("1A34", "1CWP", "1OHF", "1OHG", "8ZDI", "1UF2"):
+		classroom_preview(work, "showcase/" + pdb_id, "capsid_" + pdb_id.lower(), 0, size=(336, 336))
+	capsid_comparison_preview(work)
+
+
+#============================================
+def capsid_comparison_preview(work: pathlib.Path) -> None:
+	"""Sample the 20 fps comparison movie at 10 fps from its opening frame."""
+	movie = ROOT / "output/showcase/capsids.mp4"
+	if not movie.is_file():
+		return
+	fps = 10
+	with tempfile.TemporaryDirectory(prefix="capsid_comparison_", dir=work) as scratch:
+		directory = pathlib.Path(scratch)
+		subprocess.run([
+			"ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-i", movie,
+			"-vf", f"fps={fps},scale=1152:648:flags=lanczos", directory / "frame_%06d.png",
+		], check=True)
+		frames = []
+		for path in sorted(directory.glob("frame_*.png")):
+			with PIL.Image.open(path) as image:
+				frames.append(image.copy())
+		durations = [1000 // fps] * len(frames)
+		save_pair(directory, frames, durations,
+			"capsid_comparison_demo.webp", "capsid_comparison_poster.webp")
+
+
+#============================================
 def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | None,
-	frame_digits: int = 3) -> None:
+	frame_digits: int = 3, size: tuple[int, int] = (192, 192)) -> None:
 	"""Use a gallery sample index or the replication builder's selected source frame."""
 	directory = ROOT / "output" / folder
 	record = directory / "render.json"
@@ -111,7 +142,6 @@ def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | N
 		return
 	render = json.loads(record.read_text())
 	step = 1 if render["fps"] == 10 else 2
-	size = (192, 192)
 	if still is None:
 		still = render["preview_frame"] // step
 		size = (896, 448)
@@ -138,6 +168,7 @@ def main() -> None:
 	with tempfile.TemporaryDirectory(prefix="protein_readme_") as temporary:
 		work = pathlib.Path(temporary)
 		classroom_previews(work)
+		capsid_previews(work)
 		for example, animation, size in (
 			("atp_synthase_motor", "atp_synthase_motor", (480, 720)),
 			("groel_rotation_alpha", "groel_rotation_alpha", (640, 480)),

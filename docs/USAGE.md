@@ -1,6 +1,7 @@
 # Building teaching animations
 
-Watch the [replication fork](../README.md#opening-a-dna-replication-fork) and
+Watch the [replication fork](../README.md#opening-a-dna-replication-fork),
+[icosahedral virus capsids](../README.md#icosahedral-virus-capsids) and
 [twelve structure views](../README.md#twelve-structures-in-motion) in the README.
 Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root. Run
 `bash examples/showcase/download_inputs.sh` to fetch missing files into `output/inputs/`.
@@ -29,9 +30,10 @@ In LibreOffice Impress, insert one MP4 per slide. Only the first movie played wh
 put all twelve on one slide. Use the [browser gallery](#compare-several-molecules) for
 side-by-side motion. See the [playback notes](tools/MEDIA.md#check-each-delivery-separately).
 
-[examples/showcase/README.md](../examples/showcase/README.md) pairs each gallery builder with its
-PDB ID. Substitute the script you want. Hemoglobin and collagen write to
-`output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other ten use
+[examples/showcase/README.md](../examples/showcase/README.md) lists the original twelve builders
+and [CAPSIDS.md](../examples/showcase/CAPSIDS.md) lists the six capsid builders.
+Substitute the script you want. Hemoglobin and collagen write to
+`output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other sixteen use
 `output/showcase/<ID>/`. Rebuilding a clip replaces its generated media. A shorter
 rebuild removes surplus numbered frames and scene files from the previous render.
 
@@ -68,8 +70,9 @@ source source_me.sh && python3 builders/build_replication_closeups.py --illustra
 
 ## Compare several molecules
 
-The collection command renders all twelve clips, including any you already built. It then
-copies the two gallery pages beside the media.
+Use the [SVG label tools](INSTALL.md#svg-tools-for-capsid-labels) for the capsid comparison.
+The collection command renders all 18 individual clips and the synchronized capsid comparison,
+then copies the two gallery pages beside the media.
 
 ```bash
 source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
@@ -90,6 +93,27 @@ The gallery starts paused if your browser requests reduced motion.
 
 To compare hemoglobin with collagen, open `output/quaternary/index.html`. To build
 just that pair, follow [examples/quaternary/README.md](../examples/quaternary/README.md).
+
+## Compare the six capsids
+
+Open `output/showcase/index.html#capsids` after the full build, or select **Virus capsids**
+in the gallery. The six views start paused at the fivefold vertex. Use **5-fold Vertex**,
+**2-fold Edge midpoint** or **3-fold Face center** to pause at the center of the corresponding
+hold in all six views. Choose **Play together** to resume the tour.
+
+Choose **Watch synchronized comparison** for one video that keeps all six views on the
+same frame. For a slide deck, insert `output/showcase/capsids.mp4` as a single movie or
+use `output/showcase/capsids_poster.webp` as a still.
+
+To build just the six tours and the comparison movie and poster, use the same
+[SVG label tools](INSTALL.md#svg-tools-for-capsid-labels) and run this command.
+
+```bash
+source source_me.sh && python3 -m examples.showcase.render_capsids --illustrate "$illustrate"
+```
+
+Use the full build to create the local gallery pages. See
+[CAPSIDS.md](../examples/showcase/CAPSIDS.md) for the teaching questions and coat selections.
 
 ## Change a camera angle
 

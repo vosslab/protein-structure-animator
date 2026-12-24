@@ -4,6 +4,12 @@
 
 ### Additions and New Features
 
+- Add six icosahedral capsid tours for T = 1, 3, 4, 7, 9 and 13. Color coat positions
+  across the 60 repeats and trace a fivefold, twofold, threefold, fivefold camera loop
+  around each fixed shell. Record sources and selections in
+  [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
+- Add the six capsid loops and stills to the README, symmetry-view controls to the local
+  gallery and a synchronized, labeled MP4 for classroom slides.
 - Add five paired C-alpha endpoint motions for SSB (4MZ9 to 1EYG), clamp loader
   (8VAL to 8VAQ), DnaB-DnaC (6QEL to 6QEM), Pol III (5FKU to 5FKV), and Pol I
   (8OO6 to 8OOY).
@@ -22,6 +28,8 @@
 
 ### Fixes and Maintenance
 
+- Invalidate the render completion record before rebuilding a tour, and reuse repeated poses
+  during native rendering and comparison compositing.
 - Record structural sources, construct limits, and omissions for the new motion examples.
   Clarify teaching cues for loading, primer and strand-end use, clamp closure, nick sealing,
   gate passage, the Top1 nick-and-swivel comparison, and the released Okazaki-fragment still

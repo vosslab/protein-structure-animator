@@ -367,3 +367,41 @@ works independently.
 
 **Owner.** [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) and
 [examples/showcase/render.py](../examples/showcase/render.py).
+
+### Icosahedral coat symmetry tours
+
+**Decision.** Show fixed coat models with triangulation numbers 1, 3, 4, 7, 9 and 13.
+Derive each camera's symmetry axes from the deposited assembly operators. Follow a
+fivefold vertex, its adjacent twofold edge midpoint and an incident threefold face center,
+then return to the starting vertex. Use proper rotations and distribute the roll correction
+across the loop.
+
+**Why.** The same circuit makes all three symmetry axes easy to find across capsids in
+different deposited orientations. Showing a range of triangulation numbers illustrates
+how the number of coat positions per asymmetric unit varies.
+
+**Consequence.** Keep the selected C-alpha coordinates and deposited assembly expansion.
+Use each color for one coat position across the 60 asymmetric units. Give fragments from
+one coat position the same color. Document the depicted coat layers and omissions alongside
+the tours.
+
+**Owner.** [icosahedral.py](../protein_animator/icosahedral.py),
+[capsids.py](../protein_animator/capsids.py) and [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
+
+### Synchronized capsid comparison
+
+**Decision.** Give the six tours a shared timing with holds at the three symmetry views.
+Deliver labeled panels in one classroom MP4, symmetry-view controls in the local gallery,
+and individual README loops with matching stills.
+
+**Why.** Students can inspect the same symmetry view across shells at once. The single MP4
+keeps all six views synchronized on one slide.
+
+**Consequence.** Scale each shell independently and disclose that choice beside the media.
+Reuse held poses during rendering and compositing. Invalidate each tour's completion record
+before replacing its frames and write it again after encoding. The comparison uses those
+records to check source completion and shared timing.
+
+**Owner.** [build_capsid_comparison.py](../builders/build_capsid_comparison.py),
+[views.py](../protein_animator/views.py) and
+[examples/showcase/index.html](../examples/showcase/index.html).

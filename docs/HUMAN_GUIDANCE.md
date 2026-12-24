@@ -81,3 +81,5 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - I want another refinement pass on the videos. Consider molecular motions that make the protein
   structures themselves move, using MolMovDB as a possible reference rather than a required server.
 - For topoisomerase teaching, show the nick or backbone break, then show relaxation.
+- I want a collection of viruses with different triangulation numbers in the gallery. Use the
+  Appion symmetry tour as inspiration for a fivefold, twofold, threefold, fivefold loop.

@@ -37,25 +37,30 @@ The [gallery previews](../README.md#twelve-structures-in-motion) use the build w
 help lists vector as the default style. See [OXILLUSTRATE.md](tools/OXILLUSTRATE.md)
 for the scene format.
 
-### SVG tools for the replication series
+### SVG tools for capsid labels
 
-The [replication series](../examples/replication/README.md) uses the same `illustrate` executable.
-Check that its help lists SVG output. [librsvg](https://gnome.pages.gitlab.gnome.org/librsvg/)
-renders the completed drawing for slides.
-Install `rsvg-convert` on your path. On macOS, `brew install librsvg` provides the command.
-Install [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)
-for the illustrated labels. SVG readers can fall back to their own sans-serif font.
+Install `rsvg-convert` on your path for either the full classroom gallery or the
+capsid-only build. It rasterizes the labels for the synchronized comparison.
+On macOS, `brew install librsvg` provides the command.
+For the intended label typography, install
+[Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next).
 
 ```bash
 rsvg-convert --version
 ```
+
+### SVG tools for the replication series
+
+The [replication series](../examples/replication/README.md) uses the same `illustrate` executable.
+Check that its help lists SVG output. The [SVG tools above](#svg-tools-for-capsid-labels)
+also render the replication drawings and labels for slides.
 
 ## Choose the input set
 
 Both downloaders keep original structures in `output/inputs/` and check SHA-256 hashes.
 The commands serve different examples.
 
-- For the twelve gallery builders, seven bacterial replication chapters and type IB companion, run
+- For the 18 gallery builders, seven bacterial replication chapters and type IB companion, run
   `bash examples/showcase/download_inputs.sh`.
   It fetches missing files and checks every entry in
   [inputs.sha256](../examples/showcase/inputs.sha256). Continue to [USAGE.md](USAGE.md).
@@ -66,10 +71,9 @@ The commands serve different examples.
 If a hash differs, preserve the file and review the deposit and selected atoms before
 changing the recorded hash.
 
-The classroom [inputs.sha256](../examples/showcase/inputs.sha256) manifest lists 12 gallery
+The classroom [inputs.sha256](../examples/showcase/inputs.sha256) manifest lists 18 gallery
 inputs and 18 replication inputs, including paired endpoints and the Top1 comparison, for a total
-of 30. Generated C-alpha motion samples are written only under `output/` and do not modify these
-original inputs.
+of 36. Builders write generated structures and motion samples under `output/`.
 [input_hashes.sha256](../examples/input_hashes.sha256) separately lists seven original inputs.
 
 ## Optional Mol* and ChimeraX setup

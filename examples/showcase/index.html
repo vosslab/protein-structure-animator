@@ -6,40 +6,77 @@
 <title>Molecules in motion</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0 auto;padding:40px 4%;max-width:1400px;background:#f4f4ed;color:#143646;font:16px/1.45 system-ui}
+body{margin:0 auto;padding:40px 4%;max-width:1400px;background:#f4f4ed;color:#143646;font:1rem/1.45 'Atkinson Hyperlegible Next',system-ui,sans-serif}
 header,nav,footer,.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header,footer,.meta{justify-content:space-between}
 h1,h2{font:normal clamp(38px,5vw,70px)/1.1 Georgia;margin:4px 0 12px;letter-spacing:-.04em}
-h2{font-size:28px;letter-spacing:-.025em}
-small,.meta{color:#39645f;font:bold 12px/1.3 system-ui;letter-spacing:.1em;text-transform:uppercase}
+h2{font:650 1.6rem/1.15 'Atkinson Hyperlegible Next',system-ui,sans-serif;letter-spacing:-.025em}
+small,.meta{color:#39645f;font-size:.78rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
 nav{margin:24px 0}
 button,a{color:inherit;font:inherit;cursor:pointer}
 button{border:1px solid #afc3bc;border-radius:30px;padding:9px 18px;background:transparent}
-button[aria-pressed=true],#motion{background:#133e43;color:white;border-color:#133e43}
-button:hover,a:hover{color:#bd492f}
+button[aria-pressed=true],#motion,#capsid-motion{background:#133e43;color:white;border-color:#133e43}
+button:hover{border-color:currentColor}
+a:hover{color:#963820}
+:where(button,a):focus-visible{outline:3px solid #a54833;outline-offset:3px}
+#capsid-controls{margin:0 0 20px;padding:clamp(16px,3vw,28px);border:1px solid #c5d3c8;
+ border-radius:16px;background:#e8eee6}
+.capsid-intro,.capsid-toolbar,.axis-buttons,.capsid-playback{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.capsid-intro,.capsid-toolbar{justify-content:space-between;gap:16px}
+.capsid-intro h2{margin:0 0 6px}
+.capsid-intro p,.capsid-playback p{margin:0;color:#325651}
+.capsid-intro a{font-weight:bold}
+.capsid-toolbar{border-top:1px solid #bdcec1;margin-top:16px;padding-top:16px}
+.axis-buttons{gap:8px}
+.axis-buttons button{display:flex;align-items:baseline;gap:7px;padding:8px 14px;background:#f8faf6}
+.axis-buttons button[aria-pressed=true]{background:#133e43}
+.axis-buttons span,.capsid-playback p{font-size:.875rem}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 article{display:flex;flex-direction:column;background:white;padding:20px;border-radius:16px}
-article[hidden]{display:none}
+article[hidden],nav[hidden]{display:none}
 video{width:100%;height:240px;object-fit:contain;margin:10px auto 18px;background:white}
 article p{margin:0 0 20px}
-footer{border-top:1px solid #ddd;padding-top:14px;font-size:14px;margin-top:auto}
+footer{border-top:1px solid #ddd;padding-top:14px;font-size:.875rem;margin-top:auto}
 footer button{padding:4px 12px}
 a{text-underline-offset:4px}
 dialog{width:min(94%,800px);border:0;color:inherit;border-radius:18px;padding:24px}
 dialog::backdrop{background:#071f2cbb}
 dialog video{height:min(55vh,560px)}
 dialog button{float:right}
+@media(pointer:coarse){.axis-buttons button,#capsid-motion{min-height:44px}}
 </style>
 </head>
 <body>
 <header><div><small>BIOL 301 &nbsp; / &nbsp; Biochemistry</small>
-<h1>Molecules in motion</h1></div><button id="motion">Pause all</button></header>
-The atoms stay fixed. Watch the camera, color and transparency change. Each view has its own scale.
+<h1>Molecules in motion</h1></div><button id="motion" type="button">Pause all</button></header>
+<div id="overview">The atoms stay fixed. Watch the camera, color and transparency change. Each view has its own scale.</div>
 <nav aria-label="Filter animations"></nav>
+<section id="capsid-controls" aria-labelledby="capsid-heading" hidden>
+ <div class="capsid-intro">
+  <div>
+   <h2 id="capsid-heading">Compare capsid symmetry</h2>
+   <p>The triangulation number <i>T</i> gives the coat positions in one asymmetric unit.
+    In each symmetric model, those positions and colors repeat across 60 units.</p>
+  </div>
+  <a href="capsids.mp4">Watch synchronized comparison <span aria-hidden="true">&rarr;</span></a>
+ </div>
+ <div class="capsid-toolbar">
+  <div class="axis-buttons" role="group" aria-label="Pause at a symmetry axis"></div>
+  <div class="capsid-playback">
+   <button id="capsid-motion" type="button">Play together</button>
+   <p id="capsid-status" role="status"></p>
+  </div>
+ </div>
+</section>
 <main></main>
-<dialog><button id="close">Close</button><h2></h2><video muted loop playsinline controls></video><p></p></dialog>
+<dialog aria-labelledby="enlarged-title">
+ <button id="close" type="button" autofocus>Close</button><h2 id="enlarged-title"></h2>
+ <video muted loop playsinline controls></video><p></p>
+</dialog>
 <script>
-const rows=[
+const {capsidsOnly,holdDuration,symmetryViews}=__SHOWCASE_CONFIG__
+const capsidGroup='Virus capsids'
+const allRows=[
  ['2HHB','Hemoglobin','Assembly','Follow the two blue alpha chains and two gold beta chains. Where can you see the burgundy hemes?'],
  ['1BKV','Collagen-like peptide','Assembly','Trace one chain through the triple helix. Where do the pink hydroxyprolines cluster?'],
  ['1TIM','Triose phosphate isomerase','Assembly','The identical subunits fade in turn. Where does one fit into the other?'],
@@ -51,56 +88,122 @@ const rows=[
  ['1EHZ','Phenylalanine tRNA','DNA & RNA','Find the pink anticodon and the gold CCA end. How far apart are they in the folded RNA?'],
  ['1UBQ','Ubiquitin','Single chains','Teal follows the sequence. Where does the gold tail, residues 71 to 76, leave the fold?'],
  ['1GFL','Green fluorescent protein','Single chains','As the green barrel fades, where are the pink residues 65 to 67?'],
- ['1CRN','Crambin','Single chains','Each disulfide pair has its own color. Which pairs look like one sphere from some angles?']
+ ['1CRN','Crambin','Single chains','Each disulfide pair has its own color. Which pairs look like one sphere from some angles?'],
+ ['1A34','Satellite tobacco mosaic virus',capsidGroup,'Can you trace five copies of the single coat position around a vertex?',1],
+ ['1CWP','Cowpea chlorotic mottle virus',capsidGroup,'Compare the vertex with the face center. Which colors repeat around the three-fold axis?',3],
+ ['1OHF','Nudaurelia capensis omega virus',capsidGroup,'Each cleaved fragment shares its coat subunit color. Which color forms the five-fold ring?',4],
+ ['1OHG','HK97 Head II',capsidGroup,'How many hexons surround the penton formed by pale cyan G subunits?',7],
+ ['8ZDI','Mycobacteriophage Douge',capsidGroup,'Find the gold A subunits at a vertex. How does the pattern change toward a face center?',9],
+ ['1UF2','Rice dwarf virus outer shell',capsidGroup,'The outer shell consists of P8 trimers. How do their colors repeat around a face center?',13]
 ]
+const rows=capsidsOnly?allRows.filter(row=>row[2]===capsidGroup):allRows
+const nav=document.querySelector('nav')
 const main=document.querySelector('main')
 const dialog=document.querySelector('dialog')
 const focusVideo=dialog.querySelector('video')
 const motion=document.querySelector('#motion')
+const capsidControls=document.querySelector('#capsid-controls')
+const capsidMotion=document.querySelector('#capsid-motion')
+const capsidStatus=document.querySelector('#capsid-status')
+const axisButtons=document.querySelector('.axis-buttons')
+const capsidVideos=[]
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
-function update(){
+if(capsidsOnly){
+ document.title='Icosahedral virus capsids'
+ document.querySelector('h1').textContent=document.title
+ document.querySelector('#overview').textContent='The coats stay fixed as the camera turns. Each view has its own scale.'
+ nav.hidden=true
+}
+for(const [id,title,group,question,triangulation] of rows){
+ const path=(['1BKV','2HHB'].includes(id)?'../quaternary/':'')+id+'/'
+ const meta=triangulation?`<i>T</i> = ${triangulation} &middot; ${60*triangulation} modeled positions`:group
+ const card=document.createElement('article')
+ card.dataset.group=group
+ card.innerHTML=`<div class="meta"><span>${meta}</span>
+ <a href="https://www.rcsb.org/structure/${id}">${id}</a></div>
+ <video muted loop playsinline aria-label="${title}" poster="${path}poster.webp" src="${path}animation.mp4"></video>
+ <h2>${title}</h2><p>${question}</p><footer><button type="button" aria-label="Enlarge ${title}">Enlarge</button>
+ ${['mp4','webp','gif'].map(ext=>`<a download="${id}.${ext}" href="${path}animation.${ext}">${ext.toUpperCase()}</a>`).join('')}</footer>`
+ const video=card.querySelector('video')
+ if(group===capsidGroup) capsidVideos.push(video)
+ card.querySelector('button').onclick=()=>{
+  document.querySelector('#enlarged-title').textContent=title
+  dialog.querySelector('p').textContent=question
+  focusVideo.poster=path+'poster.webp'
+  focusVideo.src=path+'animation.mp4'
+  focusVideo.currentTime=video.currentTime
+  dialog.showModal()
+  update()
+  if(playing) focusVideo.play().catch(()=>{})
+ }
+ main.append(card)
+}
+for(const view of symmetryViews){
+ const button=document.createElement('button')
+ button.type='button'
+ button.innerHTML=`<strong>${view.axis}</strong> <span>${view.feature}</span>`
+ button.onclick=()=>{
+  playing=false
+  update(view.time)
+ }
+ axisButtons.append(button)
+}
+const groups=capsidsOnly?[]:['',...new Set(rows.map(row=>row[2]))]
+for(const group of groups){
+ const button=document.createElement('button')
+ button.type='button'
+ button.dataset.group=group
+ button.textContent=group||`All ${rows.length}`
+ button.onclick=()=>{
+  const capsidHash=group===capsidGroup?'#capsids':'#'
+  if(group===capsidGroup||location.hash==='#capsids') history.replaceState(null,'',capsidHash)
+  selectGroup(group)
+ }
+ nav.append(button)
+}
+function selectGroup(group){
+ const comparing=group===capsidGroup
+ const enteringComparison=comparing&&capsidControls.hidden
+ capsidControls.hidden=!comparing
+ motion.hidden=comparing
+ for(const button of nav.children) button.setAttribute('aria-pressed',button.dataset.group===group)
+ for(const card of main.children) card.hidden=Boolean(group)&&group!==card.dataset.group
+ if(enteringComparison) playing=false
+ update(enteringComparison?symmetryViews[0].time:undefined)
+}
+function update(capsidTime){
  motion.textContent=playing?'Pause all':'Play all'
  for(const card of main.children){
   const video=card.querySelector('video')
   if(playing&&!card.hidden&&!dialog.open) video.play().catch(()=>{})
   else video.pause()
  }
-}
-for(const [i,[id,title,group,question]] of rows.entries()){
- const path=(['1BKV','2HHB'].includes(id)?'../quaternary/':'')+id+'/'
- const card=document.createElement('article')
- card.dataset.group=group
- card.innerHTML=`<div class="meta"><span>${String(i+1).padStart(2,'0')} / ${group}</span>
- <a href="https://www.rcsb.org/structure/${id}">${id}</a></div>
- <video muted loop playsinline aria-label="${title}" poster="${path}poster.webp" src="${path}animation.mp4"></video>
- <h2>${title}</h2><p>${question}</p><footer><button aria-label="Enlarge ${title}">Enlarge</button>
- ${['mp4','webp','gif'].map(ext=>`<a download="${id}.${ext}" href="${path}animation.${ext}">${ext.toUpperCase()}</a>`).join('')}</footer>`
- card.querySelector('button').onclick=()=>{
-  dialog.querySelector('h2').textContent=title
-  dialog.querySelector('p').textContent=question
-  focusVideo.src=path+'animation.mp4'
-  focusVideo.currentTime=card.querySelector('video').currentTime
-  dialog.showModal()
-  update()
-  if(playing) focusVideo.play()
+ if(capsidTime!==undefined){
+  for(const video of capsidVideos) video.currentTime=capsidTime
  }
- main.append(card)
-}
-for(const label of ['All 12',...new Set(rows.map(row=>row[2]))]){
- const button=document.createElement('button')
- button.textContent=label
- button.setAttribute('aria-pressed',label==='All 12')
- button.onclick=()=>{
-  for(const other of button.parentElement.children)other.setAttribute('aria-pressed',button===other)
-  for(const card of main.children)card.hidden=label!=='All 12'&&label!==card.dataset.group
-  update()
+ if(capsidControls.hidden) return
+ const time=capsidVideos[0].currentTime
+ const hold=playing?null:symmetryViews.find(view=>time>=view.start&&time<view.start+holdDuration)
+ for(const [i,view] of symmetryViews.entries()){
+  axisButtons.children[i].setAttribute('aria-pressed',view===hold)
  }
- document.querySelector('nav').append(button)
+ capsidMotion.textContent=playing?'Pause together':'Play together'
+ if(playing) capsidStatus.textContent='Playing together'
+ else if(hold) capsidStatus.textContent=`Paused at ${hold.axis} (${hold.feature.toLowerCase()})`
+ else capsidStatus.textContent='Paused between symmetry views'
 }
 motion.onclick=()=>{playing=!playing;update()}
+capsidMotion.onclick=()=>{
+ playing=!playing
+ update(playing?undefined:capsidVideos[0].currentTime)
+}
 document.querySelector('#close').onclick=()=>dialog.close()
 dialog.onclose=()=>{focusVideo.pause();update()}
-update()
+function selectHashGroup(){
+ selectGroup(capsidsOnly||location.hash==='#capsids'?capsidGroup:'')
+}
+if(!capsidsOnly) window.addEventListener('hashchange',selectHashGroup)
+selectHashGroup()
 </script>
 </body>
 </html>

@@ -10,6 +10,7 @@ Choose other tools according to the representation and the motion you want to te
 | Illustrate registered endpoint or authored hinge motion | [USAGE.md](USAGE.md#build-the-replication-series) | [Replication series](../examples/replication/README.md) |
 | Find a documented conformational change and candidate PDB endpoints | [MOLMOVDB.md](tools/MOLMOVDB.md) | [Taq polymerase](tools/MOLMOVDB.md#taq-polymerase) |
 | Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Twelve structures in motion](../README.md#twelve-structures-in-motion) |
+| Compare fivefold, twofold and threefold views across six capsids | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md#capsid-symmetry-tours) | [Icosahedral virus capsids](../README.md#icosahedral-virus-capsids) |
 | Show a complete assembly at two speeds | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [groel_rotation/README.md](../examples/groel_rotation/README.md) |
 | Turn a rotor inside a stationary cutaway | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md) |
 | Interpolate aligned structures and render a smooth surface | [CHIMERAX.md](tools/CHIMERAX.md) and [MOLSTAR.md](tools/MOLSTAR.md) | [hexokinase_closure/README.md](../examples/hexokinase_closure/README.md) |
@@ -22,7 +23,8 @@ native settings. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) describes the func
 shared by the classroom builders and GroEL.
 
 The replication coordinate-motion helper uses SciPy for proper rotations, interpolation and
-neighbor searches. Its requirement is `scipy>=1.11`; 1.18.1 is the tested version observation.
+neighbor searches. The capsid tours also use SciPy for camera rotations and interpolation.
+The requirement is `scipy>=1.11`. The replication tests used 1.18.1.
 
 ## Verification records
 
@@ -33,7 +35,8 @@ with a clip. Each example records its own scientific interpretation and limits.
   the separate type IB companion. It links the structure record. Run the evidence checks in
   [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) after a fresh delivery build.
 - [examples/showcase/README.md](../examples/showcase/README.md#verification-on-2026-12-23)
-  records selections, visibility, decoding, browser and Impress playback and sampled fresh renders.
+  records selections, visibility, decoding, browser and Impress playback and sampled fresh renders
+  for the original twelve clips.
 - [oxillustrate_integration.md](active_plans/workstreams/oxillustrate_integration.md)
   covers the original 3N0G still and GroEL turn.
 - [atp_synthase_alpha.md](active_plans/workstreams/atp_synthase_alpha.md) records the

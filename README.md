@@ -3,6 +3,9 @@
 Biology instructors can turn published molecular structures into looping animations for slides.
 Watch a replication fork open, trace the base pairs in DNA or look inside a turning molecular motor.
 
+**[Compare six icosahedral virus capsids](#icosahedral-virus-capsids)** from a single-color shell
+to the outer coat of rice dwarf virus.
+
 The seven-part replication story follows [origin opening](#opening-the-replication-origin),
 [fork opening](#opening-a-dna-replication-fork),
 [priming](#protecting-strands-and-making-primers),
@@ -185,6 +188,94 @@ They are approximate teaching beats rather than exact onsets and do not measure 
 The loop captions mark approximate teaching beats rather than exact onsets. The
 [replication guide](examples/replication/README.md#evidence-and-limits) separates deposited
 endpoint comparisons from authored gate and cap motions.
+
+## Icosahedral virus capsids
+
+Keep your eyes at the center of each shell as the camera turns. Start at a fivefold vertex,
+where a pattern repeats five times around the center. Find two repeats at the edge midpoint
+and three at the face center. The camera returns to the starting vertex.
+
+Each shell repeats a group of coat positions 60 times. The triangulation number *T* counts
+positions in one group, and each color marks a position across all 60 groups. Follow the shells
+in increasing *T* from left to right. Each panel uses its own scale.
+
+<table>
+  <tr>
+    <th scope="col" width="270"><a href="builders/build_stmv.py">STMV</a><br>1A34<br><i>T</i> = 1 &middot; 60 positions</th>
+    <th scope="col" width="270"><a href="builders/build_ccmv.py">CCMV</a><br>1CWP<br><i>T</i> = 3 &middot; 180 positions</th>
+    <th scope="col" width="270"><a href="builders/build_nomega.py">Nudaurelia omega virus</a><br>1OHF<br><i>T</i> = 4 &middot; 240 positions</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/capsid_1a34_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1a34_poster.webp">
+          <img src="docs/screenshots/capsid_1a34_demo.webp" width="270"
+            alt="Salmon-colored STMV coat has five copies around a small opening at the vertex">
+        </picture>
+      </a><br><a href="docs/screenshots/capsid_1a34_poster.webp">STMV still</a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/capsid_1cwp_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1cwp_poster.webp">
+          <img src="docs/screenshots/capsid_1cwp_demo.webp" width="270"
+            alt="Five green coat copies meet at the CCMV vertex, bordered by blue and gold copies">
+        </picture>
+      </a><br><a href="docs/screenshots/capsid_1cwp_poster.webp">CCMV still</a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/capsid_1ohf_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1ohf_poster.webp">
+          <img src="docs/screenshots/capsid_1ohf_demo.webp" width="270"
+            alt="Five coral coat positions form a ring amid gold, violet and blue patches">
+        </picture>
+      </a><br><a href="docs/screenshots/capsid_1ohf_poster.webp">Nudaurelia still</a>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th scope="col" width="270"><a href="builders/build_hk97.py">HK97 Head II</a><br>1OHG<br><i>T</i> = 7 &middot; 420 positions</th>
+    <th scope="col" width="270"><a href="builders/build_douge.py">Phage Douge</a><br>8ZDI<br><i>T</i> = 9 &middot; 540 positions</th>
+    <th scope="col" width="270"><a href="builders/build_rice_dwarf.py">Rice dwarf virus outer coat</a><br>1UF2<br><i>T</i> = 13 &middot; 780 positions</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/capsid_1ohg_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1ohg_poster.webp">
+          <img src="docs/screenshots/capsid_1ohg_demo.webp" width="270"
+            alt="A pale blue five-part cluster marks each HK97 vertex among multicolored six-part clusters">
+        </picture>
+      </a><br><a href="docs/screenshots/capsid_1ohg_poster.webp">HK97 still</a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/capsid_8zdi_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_8zdi_poster.webp">
+          <img src="docs/screenshots/capsid_8zdi_demo.webp" width="270"
+            alt="Bright gold five-part clusters mark the Douge vertices on a mostly blue-green shell">
+        </picture>
+      </a><br><a href="docs/screenshots/capsid_8zdi_poster.webp">Douge still</a>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/capsid_1uf2_demo.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/capsid_1uf2_poster.webp">
+          <img src="docs/screenshots/capsid_1uf2_demo.webp" width="270"
+            alt="Five purple trimers surround a vertex on the rice dwarf virus outer coat">
+        </picture>
+      </a><br><a href="docs/screenshots/capsid_1uf2_poster.webp">Rice dwarf virus still</a>
+    </td>
+  </tr>
+</table>
+
+See the teaching notes and structural selections in [examples/showcase/CAPSIDS.md](examples/showcase/CAPSIDS.md).
+To pause all six at a symmetry axis, use the controls in the local gallery.
+[Build the gallery or the synchronized slide movie](#build-the-classroom-gallery).
 
 ## Twelve structures in motion
 
@@ -493,23 +584,35 @@ Use `poster.webp` for a transparent still.
 
 Each [gallery builder](builders/) chooses one molecule's atoms, colors and motion.
 The shared library in [protein_animator/](protein_animator/) handles framing, rendering
-and encoding. In the same Bash session, run all twelve in sequence.
+and encoding. Install `rsvg-convert` for the capsid comparison labels. In the same Bash
+session, build all 18 tours and the local gallery.
 
 ```bash
 source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
 ```
 
 Open `output/showcase/index.html` in a browser. Filter by topic, pause the group or enlarge
-one molecule. Keep `output/quaternary/` beside `output/showcase/` because the gallery loads
-two clips from it. The pair also has a separate comparison at `output/quaternary/index.html`.
+one molecule. Choose **Virus capsids** or open `output/showcase/index.html#capsids` to pause
+all six at the fivefold, twofold or threefold view, or play them together. Keep `output/quaternary/`
+beside `output/showcase/` because the gallery loads two clips from it. The pair also has a separate
+comparison at `output/quaternary/index.html`.
 
 See [examples/showcase/README.md](examples/showcase/README.md) for classroom questions
 and [examples/quaternary/README.md](examples/quaternary/README.md) for the two-structure
 comparison.
 
-**Showing these in class?** Use one MP4 per slide in LibreOffice Impress. All twelve
-played that way on our Mac. With twelve movies on one slide, only the first moved.
-Use the browser gallery for simultaneous playback. See the
+To render just the six capsid tours and the synchronized 1080p comparison, run this
+in the same Bash session after downloading the inputs.
+
+```bash
+source source_me.sh && python3 -m examples.showcase.render_capsids --illustrate "$illustrate"
+```
+
+Both build commands write the comparison to `output/showcase/capsids.mp4`.
+
+**Showing these in class?** Use one MP4 per slide in LibreOffice Impress. Put `capsids.mp4`
+on a slide to show all six capsids together in one movie. The original twelve clips played
+one per slide on our Mac. With twelve movies on one slide, only the first moved. See the
 [playback checks](examples/showcase/README.md#verification-on-2026-12-23) and
 [media guide](docs/tools/MEDIA.md).
 

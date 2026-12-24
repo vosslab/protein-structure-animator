@@ -1,9 +1,11 @@
 """Native rendering, camera geometry and scene colors for the teaching collection."""
 
+import re
 import dataclasses
 import json
 import math
 import pathlib
+import shutil
 import subprocess
 
 import numpy
@@ -90,16 +92,21 @@ def render_layer(binary: pathlib.Path, source: pathlib.Path, scene: dict,
 	return native.canvas_image(png, bounds, alpha=True)
 
 
-def crop_frames(frames: pathlib.Path, boxes: list[tuple]) -> list[int]:
+def crop_frames(frames: pathlib.Path, boxes: dict[int, tuple], count: int) -> list[int]:
 	"""Keep the complete motion inside one even, padded frame."""
-	left, top = numpy.min(boxes, axis=0)[:2]
-	right, bottom = numpy.max(boxes, axis=0)[2:]
+	bounds = list(boxes.values())
+	left, top = numpy.min(bounds, axis=0)[:2]
+	right, bottom = numpy.max(bounds, axis=0)[2:]
 	crop = [int(v) for v in (left - 12, top - 12,
 		right + 12 + (right - left) % 2, bottom + 12 + (bottom - top) % 2)]
 	if min(crop[:2]) < 0 or max(crop[2:]) > 640:
 		raise ValueError(f'Insufficient framing margin {crop}')
-	for i in range(len(boxes)):
+	for i in range(count):
 		frame = frames / f'frame_{i:03d}.png'
+		if i not in boxes:
+			# Held frames share the previous pose and its already-cropped pixels.
+			shutil.copyfile(frames / f'frame_{i - 1:03d}.png', frame)
+			continue
 		with PIL.Image.open(frame) as image:
 			image.crop(crop).save(frame)
 	return crop
@@ -107,20 +114,38 @@ def crop_frames(frames: pathlib.Path, boxes: list[tuple]) -> list[int]:
 
 def render_views(binary: pathlib.Path, source: pathlib.Path, xyz: numpy.ndarray,
 	views: list[View], out: pathlib.Path, fps: int) -> None:
+	"""Frame the deposited coordinates and render with one fixed camera origin."""
+	render_framed_views(binary, source, views, out, fps, native.fixed_framing(xyz),
+		selection={'selected_atoms': len(xyz)})
+
+
+#============================================
+def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[View],
+	out: pathlib.Path, fps: int, framing: tuple[numpy.ndarray, float, float], *,
+	selection: dict, assembly: str | None = None) -> None:
 	"""Keep one origin, framing and union crop across all views and exposures."""
 	template = ROOT / 'examples/groel_rotation/oxillustrate.json'
 	scene = json.loads(template.read_text())
 	scene['background'] = None
+	scene['assembly'] = assembly
 	# Use the renderer's own outlines instead of the GroEL scene's settings.
 	del scene['outlines']
-	origin, scale, depth = native.fixed_framing(xyz)
+	origin, scale, depth = framing
 	frames, scenes = out / 'frames', out / 'scenes'
 	frames.mkdir(parents=True, exist_ok=True)
 	scenes.mkdir(exist_ok=True)
 	source_hash, renderer_hash = native.sha256(source), native.sha256(binary)
-	boxes = []
+	# The comparison uses this record as proof that its source frames are complete.
+	record = out / 'render.json'
+	record.unlink(missing_ok=True)
+	boxes = {}
 	count = len(views)
 	for i, view in enumerate(views):
+		if i and view == views[i - 1]:
+			names = ('frame', 'bounds', 'focus', 'focus_bounds') if view.reveal else ('frame', 'bounds')
+			for name in names:
+				shutil.copyfile(scenes / f'{name}_{i - 1:03d}.json', scenes / f'{name}_{i:03d}.json')
+			continue
 		matrix = numpy.array([native.rotated(e, view.angles) for e in numpy.eye(3)])
 		if not numpy.isclose(numpy.linalg.det(matrix), 1):
 			raise ValueError('Invalid rotation')
@@ -139,21 +164,30 @@ def render_views(binary: pathlib.Path, source: pathlib.Path, xyz: numpy.ndarray,
 			# Blend with premultiplied alpha so the fading shell keeps its original color.
 			mix = PIL.Image.blend(image.convert('RGBa'), inside.convert('RGBa'), amount)
 			image = mix.convert('RGBA')
-		boxes.append(image.getbbox())
+		box = image.getbbox()
+		if box is None:
+			raise ValueError(f'Empty native frame {i}')
+		boxes[i] = box
 		image.save(frame)
 	if native.sha256(source) != source_hash or native.sha256(binary) != renderer_hash:
 		raise ValueError('Input or renderer changed during rendering. Repeat with stable files.')
-	crop = crop_frames(frames, boxes)
-	# A shorter rebuild replaces only the numbered outputs from the previous render.
-	record = out / 'render.json'
-	if record.is_file():
-		for i in range(count, json.loads(record.read_text())['frames']):
-			(frames / f'frame_{i:03d}.png').unlink(missing_ok=True)
-			for name in ('frame', 'bounds', 'focus', 'focus_bounds'):
-				(scenes / f'{name}_{i:03d}.json').unlink(missing_ok=True)
+	crop = crop_frames(frames, boxes, count)
+	# Find surplus numbered outputs even when an interrupted rebuild left no record.
+	index = r'([0-9]{3}|[1-9][0-9]{3,})'
+	for directory, pattern in ((frames, rf'frame_{index}\.png'),
+		(scenes, rf'(?:frame|bounds|focus|focus_bounds)_{index}\.json')):
+		for path in directory.iterdir():
+			match = re.fullmatch(pattern, path.name)
+			if match is not None and int(match[1]) >= count and path.is_file():
+				path.unlink()
 	delivery.encode(frames, count, fps)
 	size = [crop[2] - crop[0], crop[3] - crop[1]]
-	record.write_text(json.dumps({
-		'source': source_hash, 'renderer': renderer_hash,
-		'selected_atoms': len(xyz), 'crop': crop, 'size': size, 'fps': fps, 'frames': count,
-	}, indent=2) + '\n')
+	manifest = {
+		'source': source_hash, 'renderer': renderer_hash, **selection,
+		'crop': crop, 'size': size, 'fps': fps, 'frames': count,
+	}
+	if assembly is not None:
+		manifest.update(assembly=assembly, model=scene['model'])
+	temporary_record = record.with_suffix('.json.tmp')
+	temporary_record.write_text(json.dumps(manifest, indent=2) + '\n')
+	temporary_record.replace(record)

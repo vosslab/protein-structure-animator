@@ -1,10 +1,10 @@
 # Molecules in motion
 
-[Watch the twelve loops](../../README.md#twelve-structures-in-motion) and ask students
-what a single view hides. In the local gallery, filter by topic, pause the group or enlarge
-a molecule and scrub through its motion. The structures have independent scales. Cameras,
-colors and opacity change while coordinates stay fixed. No clip models a binding event,
-a folding pathway or measured kinetics.
+Watch the [original twelve loops](../../README.md#twelve-structures-in-motion) and
+[six capsid tours](../../README.md#icosahedral-virus-capsids). Ask students what a single
+view hides. In the local gallery, filter by topic, pause the group or enlarge a molecule
+and scrub through its motion. The structures have independent scales. Cameras, colors
+and opacity change while coordinates stay fixed.
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
 [![Twelve labeled structure posters grouped by assembly, binding sites, DNA and RNA, and single chains](../../docs/screenshots/showcase_overview.webp)](../../docs/screenshots/showcase_overview.webp)
@@ -32,8 +32,9 @@ For a tour of the gallery controls, see [USAGE.md](../../docs/USAGE.md).
 
 ## Build the gallery
 
-Follow [INSTALL.md](../../docs/INSTALL.md) for Python, FFmpeg and the native Rust
-renderer. From the checkout root in Bash, set `illustrate` to the executable's path.
+Follow [INSTALL.md](../../docs/INSTALL.md) for Python, FFmpeg, the native Rust
+renderer and `rsvg-convert` for the capsid labels. From the checkout root in Bash, set
+`illustrate` to the renderer's executable path.
 The downloader checks [inputs.sha256](inputs.sha256) and fetches missing files.
 
 ```bash
@@ -41,15 +42,24 @@ bash examples/showcase/download_inputs.sh
 source source_me.sh && python3 -m examples.showcase.render --illustrate "$illustrate"
 ```
 
-Open `output/showcase/index.html` in a browser. The gallery reads ten clips from
+Open `output/showcase/index.html` in a browser. The gallery reads sixteen clips from
 `output/showcase/<ID>/` and two from `output/quaternary/<ID>/`. Keep these directories
 side by side. The [quaternary comparison](../quaternary/README.md) has its own page at
 `output/quaternary/index.html`.
 
 Each builder writes a transparent WebP loop and poster at quality 95, an MP4 and GIF
 on white, PNG frames, native scenes, crop metadata and a render record.
-[render.py](render.py) calls the individual builders and copies both gallery pages
-after rendering.
+[render.py](render.py) calls the individual builders, makes the synchronized capsid comparison
+and copies both gallery pages after rendering.
+
+## Compare capsid symmetry
+
+Open `output/showcase/index.html#capsids` to start with the six capsids paused at the
+fivefold vertex. Use the symmetry buttons to jump to the vertex, edge midpoint or face
+center together, then choose **Play together** to resume. For one movie with all six views,
+choose **Watch synchronized comparison**.
+
+See [CAPSIDS.md](CAPSIDS.md) for teaching prompts, coat selections and the capsid-only build.
 
 ## Teaching questions and selections
 
@@ -91,7 +101,8 @@ Try the crambin view before naming cysteine.
 
 ## Coordinate review
 
-See the [pair notes](../quaternary/README.md) for 2HHB and 1BKV. The other ten use
+See [CAPSIDS.md](CAPSIDS.md) for capsid selections and the
+[pair notes](../quaternary/README.md) for 2HHB and 1BKV. The other ten original clips use
 assembly 1 with identity operations. No alternate atom locations occur. The builders keep
 positive-occupancy rows and omit waters. [structures.py](../../protein_animator/structures.py)
 compares every field of the selected atom table after writing and reloading `selected.cif`.
