@@ -9,11 +9,12 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1TIM'
+CLIP = structures.Clip('1TIM')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE)
+	structure = CLIP.load()
+	structure.require_chains('AB')
 	rules = v.chains([v.TEAL, v.VIOLET])
 	views = v.orbit(v.upright(structure.xyz, 24), rules, 160, swing=45)
 	# Alternate which subunit stays opaque to expose the same interface from both sides.

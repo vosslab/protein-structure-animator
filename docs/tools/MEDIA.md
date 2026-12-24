@@ -103,7 +103,11 @@ source source_me.sh && python3 devel/capture_readme_visuals.py
 
 [capture_readme_visuals.py](../../devel/capture_readme_visuals.py) refreshes the available
 loops and reduced-motion stills in [animations/](../animations/). It leaves the Markdown
-and previews without local sources alone. The [twelve classroom loops](../animations/STRUCTURES.md)
+and previews without local sources alone. For the five-second ATP synthase, short GroEL and Mol*
+hexokinase loops, capture requires a completed render record and all 125 sequential PNGs.
+A partial render leaves the published loop and its still in place.
+
+The [twelve classroom loops](../animations/STRUCTURES.md)
 use the builders' existing crops, scaled to fit within 192 x 192 pixels. Hemoglobin keeps
 every frame. The other eleven use every second frame. This preserves each loop's
 duration at 8 or 10 fps. A selected frame shows

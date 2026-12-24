@@ -19,22 +19,36 @@ Select a preview to open its loop. Browsers set to reduce motion show stills on 
 **[Follow all seven chapters](docs/animations/REPLICATION.md)** from origin opening to chromosome
 separation, with teaching stills and a protein close-up reel.
 
-How can helicase keep unwinding DNA as extra turns build up ahead of the fork?
+As the DNA relaxes, which backbones are cut and which stay intact?
+
+**Gyrase at the bacterial fork**
 
 <a href="docs/animations/replication_fork_demo.webp">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_fork_poster.webp">
-    <img src="docs/animations/replication_fork_demo.webp" width="896"
+    <img src="docs/animations/replication_fork_demo.webp" width="704"
       alt="Gold helicase separates the DNA strands while purple gyrase cuts both backbones, passes an intact duplex segment through the opening, and reseals the cuts.">
   </picture>
 </a>
 
-Gold helicase opens the strands while purple gyrase relieves the extra twist. The illustrated
-mechanism shows two staggered, transient cuts and passage of an intact duplex segment before
-resealing. The timing marks teaching beats. See how a single nick relaxes DNA in the
-[human Top1 comparison](docs/animations/REPLICATION.md#human-top1-comparison).
-To see how helicase gets onto DNA, start with
-[helicase loading at the origin](examples/replication_origin/README.md).
+Ahead of gold helicase, watch purple gyrase make staggered cuts in both backbones, pass an
+intact stretch of the duplex through the opening, and reseal both cuts.
+
+**Human Top1 companion**
+
+<a href="docs/animations/replication_top1_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/replication_top1_poster.webp">
+    <img src="docs/animations/replication_top1_demo.webp" width="704"
+      alt="Human Top1 nicks the teal backbone. Its free end swivels around the continuous blue backbone, then Top1 reseals the nick.">
+  </picture>
+</a>
+
+Watch for the nick in teal, then follow its free end as it swivels around the intact blue
+backbone before Top1 reseals the nick. Both clips use drawn DNA and stage the timing for teaching.
+
+[Watch helicase load at the origin](docs/animations/REPLICATION.md#opening-the-replication-origin) |
+[Explore the human Top1 comparison](docs/animations/REPLICATION.md#human-top1-comparison)
 
 ### Virus capsids
 
@@ -43,18 +57,18 @@ comparison from fivefold vertex to edge midpoint to face center.
 
 How does the pattern change as you move from a fivefold vertex to the center of a face?
 
-<table>
+<table width="100%">
   <tr>
-    <th scope="col">STMV<br>Class I &middot; <i>T</i> = 1</th>
-    <th scope="col">CCMV<br>Class II &middot; <i>T</i> = 3</th>
-    <th scope="col">STIV<br>Class III &middot; pseudo-<i>T</i> = 31d</th>
+    <th scope="col" width="33%" align="center">STMV<br>Class I<br><i>T</i> = 1</th>
+    <th scope="col" width="33%" align="center">CCMV<br>Class II<br><i>T</i> = 3</th>
+    <th scope="col" width="33%" align="center">STIV<br>Class III<br>pseudo-<i>T</i> = 31d</th>
   </tr>
   <tr>
     <td align="center">
       <a href="docs/animations/capsids/T01_STMV_1A34_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T01_STMV_1A34_poster.webp">
-          <img src="docs/animations/capsids/T01_STMV_1A34_demo.webp" width="240"
+          <img src="docs/animations/capsids/T01_STMV_1A34_demo.webp" width="100%"
             alt="Five salmon-colored STMV coat proteins surround a small opening at the vertex">
         </picture>
       </a>
@@ -63,7 +77,7 @@ How does the pattern change as you move from a fivefold vertex to the center of 
       <a href="docs/animations/capsids/T03_CCMV_1CWP_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/T03_CCMV_1CWP_poster.webp">
-          <img src="docs/animations/capsids/T03_CCMV_1CWP_demo.webp" width="240"
+          <img src="docs/animations/capsids/T03_CCMV_1CWP_demo.webp" width="100%"
             alt="Five green coat proteins meet at the CCMV vertex, bordered by blue and gold copies">
         </picture>
       </a>
@@ -72,7 +86,7 @@ How does the pattern change as you move from a fivefold vertex to the center of 
       <a href="docs/animations/capsids/pT31_STIV_3J31_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/capsids/pT31_STIV_3J31_poster.webp">
-          <img src="docs/animations/capsids/pT31_STIV_3J31_demo.webp" width="240"
+          <img src="docs/animations/capsids/pT31_STIV_3J31_demo.webp" width="100%"
             alt="Teal STIV turrets rise from mint bases above pink, gold and purple trimers">
         </picture>
       </a>
@@ -92,18 +106,18 @@ inspect binding pockets, count chains and follow protein folds.
 
 Where does GFP hide the residues that form its fluorescent chromophore?
 
-<table>
+<table width="100%">
   <tr>
-    <th scope="col">Nucleosome<br>1AOI</th>
-    <th scope="col">Myoglobin<br>1MBN</th>
-    <th scope="col">GFP<br>1GFL</th>
+    <th scope="col" width="33%" align="center">DNA wrap<br>1AOI</th>
+    <th scope="col" width="33%" align="center">Buried heme<br>1MBN</th>
+    <th scope="col" width="33%" align="center">GFP core<br>1GFL</th>
   </tr>
   <tr>
     <td align="center">
       <a href="docs/animations/nucleosome_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/nucleosome_poster.webp">
-          <img src="docs/animations/nucleosome_demo.webp" width="171"
+          <img src="docs/animations/nucleosome_demo.webp"
             alt="The nucleosome tips to show two arcs of orange and gold DNA in profile">
         </picture>
       </a>
@@ -112,7 +126,7 @@ Where does GFP hide the residues that form its fluorescent chromophore?
       <a href="docs/animations/myoglobin_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/myoglobin_poster.webp">
-          <img src="docs/animations/myoglobin_demo.webp" width="158"
+          <img src="docs/animations/myoglobin_demo.webp"
             alt="Blue globin fades to reveal a burgundy heme with a gold iron atom at its center">
         </picture>
       </a>
@@ -121,7 +135,7 @@ Where does GFP hide the residues that form its fluorescent chromophore?
       <a href="docs/animations/gfp_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/gfp_poster.webp">
-          <img src="docs/animations/gfp_demo.webp" width="175"
+          <img src="docs/animations/gfp_demo.webp"
             alt="The green barrel fades to show the central helix with pink residues 65 to 67">
         </picture>
       </a>
@@ -129,27 +143,29 @@ Where does GFP hide the residues that form its fluorescent chromophore?
   </tr>
 </table>
 
-Camera motion reveals DNA wrapped around histones. Fading outer atoms uncovers myoglobin's heme
-and GFP's central helix. Each structure keeps its deposited coordinates and uses its own scale.
+The nucleosome tips to show DNA wrapped around histones. As the outer atoms fade, look for the
+heme in myoglobin and the central helix in green fluorescent protein (GFP). Each structure keeps
+its deposited coordinates and uses its own scale.
 
 ### Molecular machines
 
 **[Compare ATP synthase, GroEL and hexokinase](docs/animations/MACHINES.md)** with preparation
-notes, a five-second GroEL preview and a recipe for a twenty-second gold-and-blue GroEL turn.
+notes and render recipes. Circle the same GroEL assembly in five seconds or in a slower
+blue-and-gold 20-second loop.
 
 Which part turns in the ATP synthase cutaway, and which parts shift as hexokinase closes?
 
-<table>
+<table width="100%">
   <tr>
-    <th scope="col">ATP synthase<br>Staged rotation</th>
-    <th scope="col">Hexokinase<br>Endpoint interpolation</th>
+    <th scope="col" width="50%" align="center">ATP synthase<br>Staged rotation</th>
+    <th scope="col" width="50%" align="center">Hexokinase<br>Endpoint interpolation</th>
   </tr>
   <tr>
     <td align="center">
       <a href="docs/animations/atp_synthase_motor.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/atp_synthase_motor_poster.webp">
-          <img src="docs/animations/atp_synthase_motor.webp" width="210"
+          <img src="docs/animations/atp_synthase_motor.webp" width="80%"
             alt="An amber shaft turns inside a fixed blue stator cutaway across a schematic membrane">
         </picture>
       </a>
@@ -158,7 +174,7 @@ Which part turns in the ATP synthase cutaway, and which parts shift as hexokinas
       <a href="docs/animations/hexokinase_closure_alpha.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/hexokinase_closure_alpha_poster.webp">
-          <img src="docs/animations/hexokinase_closure_alpha.webp" width="210"
+          <img src="docs/animations/hexokinase_closure_alpha.webp" width="80%"
             alt="Two translucent blue lobes close and reopen around fixed magenta glucose">
         </picture>
       </a>

@@ -8,13 +8,13 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1BKV'
-DIRECT = True
+CLIP = structures.Clip('1BKV', direct=True)
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE, omit=('HOH', 'ACY'), direct=DIRECT)
-	structure.require_component('HYP')
+	structure = CLIP.load(omit=('HOH', 'ACY'))
+	for chain in 'ABC':
+		structure.require_component('HYP', chain=chain)
 	colors = [[.13, .63, .65], [.98, .58, .16], [.56, .40, .80]]
 	rules = v.chains(colors)
 	views = v.orbit(v.upright(structure.xyz, 0), rules, 300)

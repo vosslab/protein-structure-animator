@@ -8,12 +8,13 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1MBN'
+CLIP = structures.Clip('1MBN')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE)
+	structure = CLIP.load()
 	structure.require_component('HEM', element='FE')
+	structure.require_chains('A')
 	heme = [v.paint(v.GOLD, element='FE'), v.paint([.74, .09, .23], residue_name='HEM')]
 	rules = heme + [v.paint(v.TEAL, residue_name='OH'), v.paint([.4, .72, .88])]
 	pocket = v.face_site(structure.xyz, structure.require_component('HEM'))

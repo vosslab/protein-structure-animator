@@ -8,11 +8,15 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1EHZ'
+CLIP = structures.Clip('1EHZ')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE, omit=('HOH', 'MG', 'MN'))
+	structure = CLIP.load(omit=('HOH', 'MG', 'MN'))
+	for number, name in enumerate(('OMG', 'A', 'A'), start=34):
+		structure.require_component(name, number=number, chain='A')
+	for number, name in enumerate(('C', 'C', 'A'), start=74):
+		structure.require_component(name, number=number, chain='A')
 	rules = [v.paint(v.GOLD, residue_range=v.segment(74, 76)),
 		v.paint(v.ROSE, residue_range=v.segment(34, 36)), v.paint(v.TEAL)]
 	# Face the plane of the L, with the anticodon to the right and CCA above.

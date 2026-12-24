@@ -15,13 +15,13 @@ Select a preview to open its loop or use the still link for a fixed view.
 Compare the grooves of a DNA double helix, the path of DNA around histones, and the two ends
 of a folded tRNA.
 
-<table>
+<table width="100%">
   <caption>DNA and RNA in three forms</caption>
   <thead>
     <tr>
-      <th scope="col" width="288"><a href="../../builders/build_dna.py">B-DNA</a><br><a href="https://www.rcsb.org/structure/1BNA">1BNA</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_nucleosome.py">Nucleosome</a><br><a href="https://www.rcsb.org/structure/1AOI">1AOI</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_trna.py">tRNA</a><br><a href="https://www.rcsb.org/structure/1EHZ">1EHZ</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_dna.py">B-DNA</a><br><a href="https://www.rcsb.org/structure/1BNA">1BNA</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_nucleosome.py">Nucleosome</a><br><a href="https://www.rcsb.org/structure/1AOI">1AOI</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_trna.py">tRNA</a><br><a href="https://www.rcsb.org/structure/1EHZ">1EHZ</a></th>
     </tr>
   </thead>
   <tbody>
@@ -62,15 +62,16 @@ of a folded tRNA.
 
 ## Look inside a pocket
 
-Find a bound inhibitor in trypsin, two catalytic residues in lysozyme, and heme inside myoglobin.
+Pink marks benzamidine, a bound inhibitor in trypsin. Compare its pocket with the cleft
+that holds two catalytic residues in lysozyme and the pocket that holds heme in myoglobin.
 
-<table>
+<table width="100%">
   <caption>Ligands and residues in protein pockets</caption>
   <thead>
     <tr>
-      <th scope="col" width="288"><a href="../../builders/build_trypsin.py">Trypsin</a><br><a href="https://www.rcsb.org/structure/3PTB">3PTB</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_lysozyme.py">Lysozyme</a><br><a href="https://www.rcsb.org/structure/1LYZ">1LYZ</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_myoglobin.py">Myoglobin</a><br><a href="https://www.rcsb.org/structure/1MBN">1MBN</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_trypsin.py">Trypsin</a><br><a href="https://www.rcsb.org/structure/3PTB">3PTB</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_lysozyme.py">Lysozyme</a><br><a href="https://www.rcsb.org/structure/1LYZ">1LYZ</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_myoglobin.py">Myoglobin</a><br><a href="https://www.rcsb.org/structure/1MBN">1MBN</a></th>
     </tr>
   </thead>
   <tbody>
@@ -82,7 +83,7 @@ Find a bound inhibitor in trypsin, two catalytic residues in lysozyme, and heme 
             <img src="trypsin_demo.webp" alt="Blue trypsin rocks around pink benzamidine lodged in its pocket">
           </picture>
         </a>
-        <p>Which angle exposes the most pink benzamidine?</p>
+        <p>Which angle best shows the pink ligand?</p>
         <a href="trypsin_poster.webp">Trypsin still</a>
       </td>
       <td align="center">
@@ -111,15 +112,16 @@ Find a bound inhibitor in trypsin, two catalytic residues in lysozyme, and heme 
 
 ## Count the chains
 
-Compare where the chains meet in a dimer, a triple helix, and a tetramer.
+Compare where the chains meet in a dimer, a triple helix, and a tetramer. Pink marks
+hydroxyprolines in the collagen model.
 
-<table>
+<table width="100%">
   <caption>Assemblies of two, three, and four chains</caption>
   <thead>
     <tr>
-      <th scope="col" width="288"><a href="../../builders/build_isomerase.py">TIM dimer</a><br><a href="https://www.rcsb.org/structure/1TIM">1TIM</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_collagen.py">Collagen model</a><br><a href="https://www.rcsb.org/structure/1BKV">1BKV</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_hemoglobin.py">Hemoglobin</a><br><a href="https://www.rcsb.org/structure/2HHB">2HHB</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_isomerase.py">TIM dimer</a><br><a href="https://www.rcsb.org/structure/1TIM">1TIM</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_collagen.py">Collagen model</a><br><a href="https://www.rcsb.org/structure/1BKV">1BKV</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_hemoglobin.py">Hemoglobin</a><br><a href="https://www.rcsb.org/structure/2HHB">2HHB</a></th>
     </tr>
   </thead>
   <tbody>
@@ -141,7 +143,7 @@ Compare where the chains meet in a dimer, a triple helix, and a tetramer.
             <img src="collagen_demo.webp" alt="Three chains wind around one axis as hydroxyprolines turn pink">
           </picture>
         </a>
-        <p>Find the pink hydroxyprolines along the triple helix.</p>
+        <p>Find the pink sites along the triple helix.</p>
         <a href="collagen_poster.webp">Collagen model still</a>
       </td>
       <td align="center">
@@ -163,13 +165,13 @@ Compare where the chains meet in a dimer, a triple helix, and a tetramer.
 Follow a sequence highlight, peer through a barrel, or find the cysteines that link distant
 parts of a fold.
 
-<table>
+<table width="100%">
   <caption>Sequence and folded shape in three proteins</caption>
   <thead>
     <tr>
-      <th scope="col" width="288"><a href="../../builders/build_ubiquitin.py">Ubiquitin</a><br><a href="https://www.rcsb.org/structure/1UBQ">1UBQ</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_gfp.py">GFP</a><br><a href="https://www.rcsb.org/structure/1GFL">1GFL</a></th>
-      <th scope="col" width="288"><a href="../../builders/build_crambin.py">Crambin</a><br><a href="https://www.rcsb.org/structure/1CRN">1CRN</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_ubiquitin.py">Ubiquitin</a><br><a href="https://www.rcsb.org/structure/1UBQ">1UBQ</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_gfp.py">GFP</a><br><a href="https://www.rcsb.org/structure/1GFL">1GFL</a></th>
+      <th scope="col" width="33%" align="center"><a href="../../builders/build_crambin.py">Crambin</a><br><a href="https://www.rcsb.org/structure/1CRN">1CRN</a></th>
     </tr>
   </thead>
   <tbody>

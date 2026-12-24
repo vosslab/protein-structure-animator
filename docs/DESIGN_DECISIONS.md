@@ -158,12 +158,13 @@ and [build_replication_closeups.py](../builders/build_replication_closeups.py).
 
 ### README highlights and animation galleries
 
-**Decision.** Feature a few examples from each animation category in [README.md](../README.md).
-Link to dedicated galleries for [DNA replication](animations/REPLICATION.md),
+**Decision.** Feature examples from each animation category in [README.md](../README.md).
+Pair bacterial gyrase at the fork with human Top1 to compare staggered cuts in two backbones
+with a single nick. Link to dedicated galleries for [DNA replication](animations/REPLICATION.md),
 [virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md) and
 [molecular machines](animations/MACHINES.md). Embed continuous WebP loops with one fixed aspect
 and a matching reduced-motion poster per example. The classroom collection keeps its 10- and
-15-second timings. The machines gallery places the five-second transparent GroEL view beside
+15-second timings. The machines gallery shows the five-second transparent GroEL view alongside
 the 20-second gold-and-blue course turn on white. ATP synthase and hexokinase use five-second
 previews.
 
@@ -416,9 +417,12 @@ pair it with a still from the same source. Keep the 20-second playback duration.
 
 ### Molecular animation builders
 
-**Decision.** Give each showcase animation a builder under `builders/`.
+**Decision.** Give each showcase animation a builder under `builders/`. A molecular builder owns
+a `structures.Clip` with its PDB accession and an optional name for a second lesson from the same
+deposit.
 Keep shared coordinate handling, camera geometry, rendering and delivery in `protein_animator/`.
-Use the molecule catalog for build order, gallery cards and README preview choices.
+Register the builder and its clip in the molecule catalog for build order, gallery cards and
+README preview choices. Derive local media and download names from the clip's output path.
 
 **Why.** Each example needs its own selections, colors and motion. Several builders use the
 same coordinate checks, camera math and frame encoding.
@@ -426,15 +430,21 @@ same coordinate checks, camera math and frame encoding.
 **Consequence.** Builders run directly or together through the showcase command. A `Structure`
 carries the selected coordinates and atom rows in deposit order, the original path and hash,
 the native input path and the output directory. Check filtered atom rows after writing and
-reading back the native input. Require the atoms of teaching features before aiming at their
-centroid. Share `paint` and `paint_ca` for native atom rules. Capsids select label chains and
-replication poses select author chains. The renderer uses the first matching rule, so accents
-and residue exclusions precede broader color rules.
+reading back the native input. Before preparing the native input, require selected polymer atoms
+with populated `_atom_site.label_seq_id` values for each declared author chain. Check required
+components such as heme and required author residue positions against matching selected atom rows.
+Share `paint` and `paint_ca` for native atom rules. Capsids select label chains and replication
+poses select author chains. The renderer uses the first matching rule, so accents and residue
+exclusions precede broader color rules.
+Drop zero-occupancy rows from filtered selections before checking teaching features. Stop for
+selection review when a direct clip would render a zero-occupancy row or any classroom selection
+retains an alternate conformer.
 
 Use gallery-owned scene defaults for the classroom molecules and capsid tours. GroEL keeps
 its own template. Sample full turns, rocking motions or authored out-and-back angles in
-`views.py`. Restore both exposures to the same fixed canvas and blend with premultiplied alpha
-for a reveal.
+`views.py`. Set fixed framing with the native default maximum sphere radius and any larger
+radius declared in the base and reveal rules. Restore both exposures to the same fixed canvas
+and blend with premultiplied alpha for a reveal.
 
 **Owner.** [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) and
 [ANIMATION_BUILDERS.md](tools/ANIMATION_BUILDERS.md).
@@ -452,10 +462,13 @@ before rendering. Remove surplus numbered files in a generated series when a reb
 Use the standalone [encode_loop.py](../tools/encode_loop.py) for exact frame sequence checks and
 loop encodes. Its three digits are a minimum width. Read completed source records before
 composing a film. The ATP script withdraws its frame record before replacing preparation or
-rendered frames and publishes `rendered_indices` for the completed render request.
+rendered frames and publishes `rendered_indices` for the completed render request. Capture each
+published alpha preview only from a completed five-second ATP, GroEL or Mol* hexokinase render
+with the full PNG sequence. Keep the published preview pair when the source is partial.
 
-**Owner.** [delivery.py](../protein_animator/delivery.py), [views.py](../protein_animator/views.py)
-and [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py).
+**Owner.** [delivery.py](../protein_animator/delivery.py), [views.py](../protein_animator/views.py),
+[render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py) and
+[capture_readme_visuals.py](../devel/capture_readme_visuals.py).
 
 ### Icosahedral coat symmetry tours
 
@@ -472,12 +485,15 @@ camera poses, incoming-axis cues and gallery stops.
 capsids in different deposited orientations. The combinations of lattice and coat
 architecture show how asymmetric units vary across viruses.
 
-**Consequence.** Keep the selected C-alpha coordinates and deposited assembly expansion.
+**Consequence.** Keep the selected C-alpha coordinates and require 60 distinct affine transforms
+in the deposited assembly expansion. Use the same local deposit hash for geometry and native
+rendering. Check that hash against the completed tour when placing lattice walks.
 Repeat the deposited-chain color assignments across the 60 asymmetric units. A color can
 identify a coat position, a group of fragments or a trimer. Document these groupings, the
 depicted coat layers and the omitted components alongside the tours.
 
 **Owner.** [icosahedral.py](../protein_animator/icosahedral.py), [tour.py](../protein_animator/tour.py),
+[capsid_shell.py](../protein_animator/capsid_shell.py),
 [capsids.py](../protein_animator/capsids.py) and [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
 
 ### Synchronized capsid comparison

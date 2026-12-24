@@ -13,6 +13,8 @@ ROOT = pathlib.Path(subprocess.check_output(['git', 'rev-parse', '--show-topleve
 	cwd=pathlib.Path(__file__).parent, text=True).strip())
 CANVAS_SIZE = 640
 FRAMING_MARGIN = 30
+# The native scene's elemental radii reach 1.8 Angstroms for sulfur and iron.
+DEFAULT_MAX_ATOM_RADIUS = 1.8
 
 
 def rotated(point: numpy.ndarray, orientation: list[float]) -> numpy.ndarray:
@@ -32,10 +34,11 @@ def rotated(point: numpy.ndarray, orientation: list[float]) -> numpy.ndarray:
 
 
 #============================================
-def fixed_framing(coordinates: numpy.ndarray) -> tuple[numpy.ndarray, float, float]:
-	"""Bound every rotation by one sphere, including the largest native atom radius."""
+def fixed_framing(coordinates: numpy.ndarray, *,
+	max_atom_radius: float = DEFAULT_MAX_ATOM_RADIUS) -> tuple[numpy.ndarray, float, float]:
+	"""Bound every rotation by one sphere, padded by the supplied maximum atom radius."""
 	origin = (coordinates.min(axis=0) + coordinates.max(axis=0)) / 2
-	extent = float(numpy.linalg.norm(coordinates - origin, axis=1).max()) + 1.8
+	extent = float(numpy.linalg.norm(coordinates - origin, axis=1).max()) + max_atom_radius
 	return sphere_framing(origin, extent)
 
 

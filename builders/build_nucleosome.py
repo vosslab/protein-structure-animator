@@ -8,11 +8,12 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1AOI'
+CLIP = structures.Clip('1AOI')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE, omit=('HOH', 'MN'))
+	structure = CLIP.load(omit=('HOH', 'MN'))
+	structure.require_chains('ABCDEFGHIJ')
 	rules = v.chains([v.TEAL, v.BLUE, v.VIOLET, [.38, .76, .86]] * 2
 		+ [v.GOLD, [.92, .36, .16]])
 	# Start broadside, then tip the DNA spool until the two gyres separate in profile.

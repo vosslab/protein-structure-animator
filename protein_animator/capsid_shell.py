@@ -6,9 +6,10 @@ import dataclasses
 
 # PIP3 modules
 import numpy
-import Bio.PDB.MMCIF2Dict
 
 # Local repo modules
+import protein_animator.inputs
+import protein_animator.native
 import protein_animator.structures
 
 
@@ -20,6 +21,7 @@ class Shell:
 	"""Keep assembly framing and absolute C-alpha means by label and operation ID."""
 
 	source: pathlib.Path
+	source_sha256: str
 	rotations: numpy.ndarray
 	center: numpy.ndarray
 	radius: float
@@ -56,32 +58,35 @@ def _operations(data: dict, code: str) -> tuple[numpy.ndarray, numpy.ndarray]:
 		dtype=float)
 	if not numpy.isfinite(rotations).all() or not numpy.isfinite(translations).all():
 		raise ValueError(f'{code} has non-finite assembly operations')
+	# The native renderer merges equal affine transforms, including signed zero.
+	transforms = numpy.column_stack((rotations.reshape(60, 9), translations))
+	if len(numpy.unique(transforms, axis=0)) != len(transforms):
+		raise ValueError(f'{code} assembly 1 needs 60 distinct transforms')
 	return rotations, translations
 
 
 #============================================
-def _chain_ca_coordinates(data: dict, code: str, chains: str) -> dict[str, numpy.ndarray]:
+def _chain_ca_coordinates(data: dict, coordinates: numpy.ndarray,
+	code: str, chains: str) -> dict[str, numpy.ndarray]:
 	"""Select unambiguous model 1 polymer C-alpha sites by label chain."""
 	fields = ('label_asym_id', 'label_entity_id', 'pdbx_PDB_model_num', 'auth_atom_id',
-		'label_atom_id', 'label_alt_id', 'occupancy', 'Cartn_x', 'Cartn_y', 'Cartn_z')
+		'label_atom_id', 'label_alt_id', 'occupancy')
 	rows = zip(*(data['_atom_site.' + field] for field in fields), strict=True)
 	polymer_entities = set(data['_entity_poly.entity_id'])
-	points = {chain: [] for chain in chains}
-	for chain, entity, model, author_name, label_name, alt, occupancy, x, y, z in rows:
-		if chain not in points or entity not in polymer_entities or model != '1':
+	indices = {chain: [] for chain in chains}
+	for index, (chain, entity, model, author_name, label_name, alt, occupancy) in enumerate(rows):
+		if chain not in indices or entity not in polymer_entities or model != '1':
 			continue
 		if 'CA' not in (author_name, label_name):
 			continue
 		if author_name != label_name or alt not in ('.', '?') or float(occupancy) != 1:
 			raise ValueError(f'{code} label chain {chain} has an unsupported C-alpha site')
-		points[chain].append((x, y, z))
-	missing = [chain for chain, chain_points in points.items() if not chain_points]
+		indices[chain].append(index)
+	missing = [chain for chain, chain_indices in indices.items() if not chain_indices]
 	if missing:
 		raise ValueError(f'{code} has no model 1 polymer C-alpha sites for label chains {missing}')
-	coordinates = {chain: numpy.array(sites, dtype=float) for chain, sites in points.items()}
-	if any(not numpy.isfinite(sites).all() for sites in coordinates.values()):
-		raise ValueError(f'{code} has non-finite C-alpha coordinates')
-	return coordinates
+	selected = {chain: coordinates[chain_indices] for chain, chain_indices in indices.items()}
+	return selected
 
 
 #============================================
@@ -90,7 +95,10 @@ def load(code: str, chains: str) -> Shell:
 	if not chains or len(set(chains)) != len(chains):
 		raise ValueError('Select a nonempty string of unique single-character label chains')
 	source = protein_animator.structures.original(code)
-	data = Bio.PDB.MMCIF2Dict.MMCIF2Dict(str(source))
+	source_sha256 = protein_animator.native.sha256(source)
+	data, coordinates = protein_animator.inputs.read_cif(source, code)
+	if protein_animator.native.sha256(source) != source_sha256:
+		raise ValueError(f'Deposit changed during selection: {source}. Repeat with a stable file.')
 	prefix = '_pdbx_struct_assembly_gen.'
 	rows = zip(data[prefix + 'assembly_id'], data[prefix + 'oper_expression'],
 		data[prefix + 'asym_id_list'], strict=True)
@@ -101,7 +109,7 @@ def load(code: str, chains: str) -> Shell:
 	if missing:
 		raise ValueError(f'{code} assembly 1 does not contain label chains {sorted(missing)}')
 	rotations, translations = _operations(data, code)
-	coordinates = _chain_ca_coordinates(data, code, chains)
+	chain_coordinates = _chain_ca_coordinates(data, coordinates, code, chains)
 	# Average the images of the origin to find the common icosahedral center.
 	center = translations.mean(axis=0)
 	center_errors = numpy.linalg.norm(rotations @ center + translations - center, axis=1)
@@ -112,11 +120,11 @@ def load(code: str, chains: str) -> Shell:
 	counts = {}
 	copy_centers = {}
 	radius = 0.0
-	for chain, sites in coordinates.items():
+	for chain, sites in chain_coordinates.items():
 		counts[chain] = len(sites)
 		copies = sites @ rotations.transpose(0, 2, 1) + translations[:, None, :]
 		radius = max(radius, float(numpy.linalg.norm(copies - center, axis=2).max()))
 		for operation, mean in enumerate(copies.mean(axis=1), start=1):
 			copy_centers[chain, operation] = mean
-	result = Shell(source, rotations, center, radius, counts, copy_centers)
+	result = Shell(source, source_sha256, rotations, center, radius, counts, copy_centers)
 	return result

@@ -110,9 +110,11 @@ Try the crambin view before naming cysteine.
 
 See [CAPSIDS.md](CAPSIDS.md) for capsid selections and the
 [pair notes](../quaternary/README.md) for 2HHB and 1BKV. The other ten original clips use
-assembly 1 with identity operations. No alternate atom locations occur. The builders keep
-positive-occupancy rows and omit waters. [structures.py](../../protein_animator/structures.py)
-compares every field of the selected atom table after writing and reloading `selected.cif`.
+assembly 1 with identity operations. These deposits have no alternate atom locations.
+The filtered builders omit waters and zero-occupancy rows.
+[structures.py](../../protein_animator/structures.py) compares every field of the selected atom
+table after writing and reloading `selected.cif`. Review any alternate conformer in the selection
+before building a clip from a revised deposit.
 
 - 1GFL uses the Q80R construct, chain A alone. Chain B forms a separate assembly. Residues
   231-238 are unobserved in A. The central segment spans 57-74, with Ser65, Tyr66 and

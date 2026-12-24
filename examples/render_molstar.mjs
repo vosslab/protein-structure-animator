@@ -224,6 +224,8 @@ try {
       }, example),
     );
   }
+  const completion = path.join(output, "render.json");
+  await fs.rm(completion, { force: true });
   for (let i = 0; i < count; i++) {
     const uri = await page.evaluate(
       async ({ i, count, example }) => {
@@ -292,7 +294,7 @@ try {
   }
   await fs.writeFile(`${output}/imported_coordinates.json`, JSON.stringify(importedCoordinates));
   await fs.writeFile(
-    `${output}/render.json`,
+    completion,
     JSON.stringify(
       {
         ...initial,

@@ -32,6 +32,8 @@ ROOT = pathlib.Path(subprocess.run(
 	check=True, capture_output=True, text=True,
 ).stdout.strip())
 ASSETS = ROOT / "docs/animations"
+ALPHA_FRAME_COUNT = 125
+ALPHA_FPS = 25
 
 
 #============================================
@@ -152,12 +154,57 @@ def classroom_preview(work: pathlib.Path, folder: str, name: str, still: int | N
 
 
 #============================================
+def read_alpha_record(path: pathlib.Path) -> dict:
+	"""Read an alpha source record or give the reason the preview must be kept."""
+	try:
+		record = json.loads(path.read_text(encoding="utf-8"))
+	except FileNotFoundError:
+		raise ValueError(f"missing {path.name}") from None
+	except (json.JSONDecodeError, UnicodeDecodeError):
+		raise ValueError(f"invalid {path.name}") from None
+	if not isinstance(record, dict):
+		raise ValueError(f"expected an object in {path.name}")
+	return record
+
+
+#============================================
+def alpha_sources(directory: pathlib.Path) -> list[pathlib.Path]:
+	"""Require completion of the full five-second render before trusting its PNGs."""
+	record = read_alpha_record(directory / "render.json")
+	indices = list(range(ALPHA_FRAME_COUNT))
+	if directory.name == "atp_synthase_motor":
+		rendered = record.get("rendered_indices")
+		if (not isinstance(rendered, list) or any(type(index) is not int for index in rendered)
+			or sorted(rendered) != indices):
+			raise ValueError(f"render.json must cover all {ALPHA_FRAME_COUNT} indices once")
+		timing = read_alpha_record(directory / "preparation.json")
+	elif directory.name == "hexokinase_closure_alpha":
+		# The Mol* receipt counts PNGs. The prepared trajectory plays at 25 fps.
+		if (record.get("renderedFrames") != ALPHA_FRAME_COUNT
+			or record.get("transparentBackground") is not True):
+			raise ValueError(f"render.json must report {ALPHA_FRAME_COUNT} transparent Mol* frames")
+		timing = None
+	else:
+		if record.get("transparent_background") is not True:
+			raise ValueError("render.json must report a transparent background")
+		timing = record
+	if timing is not None and (timing.get("frames") != ALPHA_FRAME_COUNT
+		or timing.get("fps") != ALPHA_FPS or timing.get("seconds") != ALPHA_FRAME_COUNT / ALPHA_FPS):
+		raise ValueError(f"expected {ALPHA_FRAME_COUNT} source frames at {ALPHA_FPS} fps")
+	frames = directory / "frames"
+	sources = [frames / f"frame_{index:03d}.png" for index in indices]
+	if sorted(frames.glob("frame_*.png")) != sources or not all(path.is_file() for path in sources):
+		raise ValueError(f"expected exactly {ALPHA_FRAME_COUNT} sequential PNGs in frames/")
+	return sources
+
+
+#============================================
 def main() -> None:
 	"""Leave the Markdown and all previews without source frames intact."""
 	if not PIL.features.check("webp"):
 		raise RuntimeError("Install Pillow with WebP support before capturing documentation previews.")
 	# Sample the five-second source uniformly without duplicating the loop endpoint.
-	indices = [round(index * 125 / 60) for index in range(60)]
+	indices = [round(index * ALPHA_FRAME_COUNT / 60) for index in range(60)]
 	durations = [round((index + 1) * 1000 / 12) - round(index * 1000 / 12)
 		for index in range(60)]
 	records = []
@@ -170,20 +217,21 @@ def main() -> None:
 			("groel_rotation_alpha", "groel_rotation_alpha", (640, 480)),
 			("hexokinase_closure_alpha", "hexokinase_closure_alpha", (360, 540)),
 		):
-			directory = ROOT / "output" / example / "frames"
-			if not directory.is_dir():
+			directory = ROOT / "output" / example
+			try:
+				sources = alpha_sources(directory)
+			except ValueError as error:
+				print(f"Keeping the {example} preview because {error}")
 				continue
-			sources = [directory / f"frame_{index:03d}.png" for index in range(125)]
-			if sorted(directory.glob("frame_*.png")) != sources:
-				raise ValueError(f"Expected exactly 125 sequential native frames: {directory}")
 			crop = union_crop(sources)
 			frames = [framed_image(sources[index], size, crop) for index in indices]
 			poster = animation + "_poster.webp"
 			animation += ".webp"
 			save_pair(work, frames, durations, animation, poster)
 			digest = hashlib.sha256(b"".join(source.read_bytes() for source in sources)).hexdigest()
-			print(f"Source SHA256 (125 frames): {directory.relative_to(ROOT)} {digest}")
-			records.append({"source": str(directory.relative_to(ROOT)), "source_sha256": digest,
+			source_path = (directory / "frames").relative_to(ROOT)
+			print(f"Source SHA256 ({ALPHA_FRAME_COUNT} frames): {source_path} {digest}")
+			records.append({"source": str(source_path), "source_sha256": digest,
 				"crop": crop, "size": size, "animation": animation, "poster": poster})
 	if records:
 		evidence = ROOT / "output/atp_synthase_gallery"

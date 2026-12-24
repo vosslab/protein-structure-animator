@@ -6,12 +6,21 @@ camera sampling, fixed framing, native rendering and media encoding.
 
 ## Edit a rotating view
 
+Declare a `Clip` with the reviewed uppercase PDB ID and call `clip.load()` to select model 1 in
+memory. The default residue omission is water. Pass `omit=` to set the residue names to exclude,
+including `HOH` to retain that omission. Filtered builds drop zero-occupancy rows and accept
+`chain=` to select a single author chain. Set `direct=True` to render the original deposit.
+Direct clips write under `output/quaternary/` and apply residue omissions through scene rules.
+If a direct clip would render a zero-occupancy row, review the selection or use a filtered clip.
+If any selected row has an alternate location, review how the native renderer selects conformers.
+
 Use `structure.require_component` to get the selected coordinates of a teaching feature.
+Qualify the component with an author residue number, author chain or element as needed.
 It raises an error if the selection is empty. Pass those points to `v.face_site` to bring the
 feature to the front of the view.
 
-This standalone recipe aims at benzamidine in 3PTB and verifies that the selected atoms include
-calcium. Save it as a Python script and run it from the checkout with the command below.
+This standalone recipe aims at benzamidine in 3PTB and checks for calcium and the trypsin chain.
+The original script is ready to run from the checkout.
 Put specific atom rules first because the native renderer uses the first match.
 Edit the offset and swing in degrees, or omit `swing` for a full turn. At 16 fps,
 160 views give a ten-second loop. [build_trypsin.py](../../builders/build_trypsin.py)
@@ -26,14 +35,16 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '3PTB'
+CLIP = structures.Clip('3PTB')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE)
+	structure = CLIP.load()
 	benzamidine = structure.require_component('BEN')
 	structure.require_component('CA', element='CA')
-	rules = [v.paint(v.ROSE, residue_name='BEN'), v.paint(v.GOLD, residue_name='CA'), v.paint(v.BLUE)]
+	structure.require_chains('A')
+	rules = [v.paint(v.ROSE, residue_name='BEN'), v.paint(v.GOLD, residue_name='CA'),
+		v.paint(v.BLUE)]
 	angles = v.face_site(structure.xyz, benzamidine)
 	angles[0] += 26
 	views = v.orbit(angles, rules, 160, swing=22)
@@ -48,16 +59,52 @@ Pass several sites to bring their combined atom centroid to the front. In 1LYZ, 
 and Asp52 by residue name and author number. [build_lysozyme.py](../../builders/build_lysozyme.py)
 
 ```python
-structure = structures.load('1LYZ')
+structure = structures.Clip('1LYZ').load()
 glu35 = structure.require_component('GLU', number=35)
 asp52 = structure.require_component('ASP', number=52)
 angles = v.face_site(structure.xyz, glu35, asp52)
 ```
 
+Use `require_positions` to check that every highlighted author residue number has selected atoms.
+It accepts optional `chain` and `element` qualifiers. For example, the ubiquitin builder checks
+its tail with `structure.require_positions(range(71, 77), chain='A')`. Use `require_chains` to
+check that each needed author chain has selected polymer atoms, identified by populated
+`_atom_site.label_seq_id` values. Run these checks before `v.render_views` so an
+incompatible selection leaves previously completed outputs available.
+[build_ubiquitin.py](../../builders/build_ubiquitin.py)
+
+## Teach two lessons from one deposit
+
+The original trypsin builder asks how deeply benzamidine sits in its pocket. For a second lesson,
+ask where the gold calcium ion is relative to pink benzamidine. Copy the trypsin builder to
+`builders/build_trypsin_pocket.py` and give its clip a distinct name.
+
+```python
+CLIP = structures.Clip('3PTB', name='pocket')
+```
+
+After computing `views`, add the following line before `v.render_views`. The first two paint
+rules retain the two sites while the surrounding protein fades in and out.
+
+```python
+views = v.reveal(views, rules[:2], .86, pulsed=True)
+```
+
+Use letters, digits, underscores or hyphens in the name. Both clips read `output/inputs/3PTB.cif`.
+The unnamed clip writes to `output/showcase/3PTB/`, and the named clip writes to
+`output/showcase/3PTB_pocket/`. `CLIP.code` stays `3PTB`, and
+`CLIP.output_directory` gives the clip's own destination for selected coordinates, frames,
+media and `render.json`. Run the new script with the same command as the original, substituting
+its path.
+
+## Add a gallery card
+
 For a new deposit, add its PDB ID to [inputs.txt](../../examples/showcase/inputs.txt) and
-follow [INSTALL.md](../INSTALL.md#choose-the-input-set). To include a clip in the offline gallery
+follow [INSTALL.md](../INSTALL.md#choose-the-input-set). To publish a clip in the offline gallery
 and capture previews for the [molecular structures gallery](../animations/STRUCTURES.md),
-register its build function, title, group, teaching question and preview settings.
+import the builder and add a `Molecule` entry to `MOLECULES`. Pass the builder's `build` function
+and `CLIP` together with its title, group, teaching question and preview settings. Give the second
+lesson its own `preview_stem`, such as `trypsin_pocket`, to preserve the `trypsin` preview files.
 The `preview_sample` index chooses a still from the sampled WebP loop.
 [molecule_catalog.py](../../builders/molecule_catalog.py)
 
@@ -78,14 +125,15 @@ toward rose as the turn progresses. Put these rules ahead of the whole-chain col
 For a view that retraces its path, give `v.return_views` the start and peak angles. It follows
 the authored, unwrapped Euler angles, so `-251.3` keeps the chosen route. Apply
 `v.reveal` with just the focus rules to fade the surrounding structure. Use `pulsed=True` to
-bring the full view back at the loop seam. In 1MBN, require that the selected heme includes
-iron, then aim toward the whole heme. The gold iron rule precedes the heme color.
+bring the full view back at the loop seam. In 1MBN, check for heme iron and the myoglobin
+chain, then aim toward the whole heme. The gold iron rule precedes the heme color.
 Check that the site reads at the peak and on both sides of it.
 [build_myoglobin.py](../../builders/build_myoglobin.py)
 
 ```python
-structure = structures.load('1MBN')
+structure = structures.Clip('1MBN').load()
 structure.require_component('HEM', element='FE')
+structure.require_chains('A')
 heme = [v.paint(v.GOLD, element='FE'), v.paint([.74, .09, .23], residue_name='HEM')]
 rules = heme + [v.paint(v.TEAL, residue_name='OH'), v.paint([.4, .72, .88])]
 pocket = v.face_site(structure.xyz, structure.require_component('HEM'))
@@ -127,6 +175,10 @@ write a chaptered MP4. The replication combiner shows the whole handoff.
 
 ## Build and check the clip
 
+Run from the checkout root in Bash. Download the inputs using the
+[quick start](../../README.md#quick-start) and set `illustrate` to the path of the
+[native Rust renderer](../INSTALL.md#native-rust-renderer).
+
 ```bash
 source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
@@ -134,9 +186,10 @@ source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustra
 Substitute your script path to run the copied recipe. Use the series command for the combined film.
 [USAGE.md](../USAGE.md#build-the-replication-series)
 
-Molecular builds write a `render.json` receipt with the original deposit SHA-256 as
-`deposit_sha256` and the renderer input SHA-256 as `source`. For a filtered build,
-`source` identifies `selected.cif`.
+For a filtered build, `render_views` verifies and installs `selected.cif`. It conservatively
+frames the molecular coordinates and sphere sizes across the whole motion, including the focus
+rules in any reveal. The completed build writes the original deposit SHA-256 as `deposit_sha256`
+and the renderer input SHA-256 as `source` in `render.json`.
 
 Check scientific interpretation, coordinate fidelity, appearance at teaching size, application
 playback and a fresh-process rebuild. Use the replication record as a model for writing down

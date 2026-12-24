@@ -24,56 +24,59 @@ class Molecule:
 	"""A classroom build with its card and sampled gallery preview."""
 
 	build: collections.abc.Callable[[pathlib.Path], None]
-	code: str
+	clip: structures.Clip
 	title: str
 	group: str
 	question: str
 	preview_stem: str
 	preview_sample: int
-	direct: bool = False
+
+	@property
+	def code(self) -> str:
+		"""Use the builder's deposit accession."""
+		return self.clip.code
 
 	@property
 	def output_directory(self) -> pathlib.Path:
 		"""Use the same directory as the builder."""
-		directory = structures.output_directory(self.code, direct=self.direct)
-		return directory
+		return self.clip.output_directory
 
 
 MOLECULES = (
-	Molecule(build_hemoglobin.build, build_hemoglobin.CODE, 'Hemoglobin', 'Assembly',
+	Molecule(build_hemoglobin.build, build_hemoglobin.CLIP, 'Hemoglobin', 'Assembly',
 		'Follow the two blue alpha chains and two gold beta chains. Where can you see the burgundy hemes?',
-		'hemoglobin', 38, direct=build_hemoglobin.DIRECT),
-	Molecule(build_collagen.build, build_collagen.CODE, 'Collagen-like peptide', 'Assembly',
+		'hemoglobin', 38),
+	Molecule(build_collagen.build, build_collagen.CLIP, 'Collagen-like peptide', 'Assembly',
 		'Trace one chain through the triple helix. Where do the pink hydroxyprolines cluster?',
-		'collagen', 75, direct=build_collagen.DIRECT),
-	Molecule(build_isomerase.build, build_isomerase.CODE, 'Triose phosphate isomerase', 'Assembly',
+		'collagen', 75),
+	Molecule(build_isomerase.build, build_isomerase.CLIP, 'Triose phosphate isomerase', 'Assembly',
 		'The identical subunits fade in turn. Where does one fit into the other?',
 		'isomerase', 14),
-	Molecule(build_trypsin.build, build_trypsin.CODE, 'Trypsin', 'Binding sites',
+	Molecule(build_trypsin.build, build_trypsin.CLIP, 'Trypsin', 'Binding sites',
 		'How deeply does pink benzamidine sit in the pocket? A gold calcium ion is mostly hidden.',
 		'trypsin', 0),
-	Molecule(build_lysozyme.build, build_lysozyme.CODE, 'Lysozyme', 'Binding sites',
+	Molecule(build_lysozyme.build, build_lysozyme.CLIP, 'Lysozyme', 'Binding sites',
 		'Find pink Glu35 and gold Asp52. What shape does the surrounding surface make?',
 		'lysozyme', 23),
-	Molecule(build_myoglobin.build, build_myoglobin.CODE, 'Myoglobin', 'Binding sites',
+	Molecule(build_myoglobin.build, build_myoglobin.CLIP, 'Myoglobin', 'Binding sites',
 		'Watch the outer protein fade. Where is the gold iron atom in the burgundy heme?',
 		'myoglobin', 35),
-	Molecule(build_dna.build, build_dna.CODE, 'B-DNA', 'DNA & RNA',
+	Molecule(build_dna.build, build_dna.CLIP, 'B-DNA', 'DNA & RNA',
 		'The pink band follows base pairs. Which two strands contribute to each pair?',
 		'dna', 37),
-	Molecule(build_nucleosome.build, build_nucleosome.CODE, 'Nucleosome', 'DNA & RNA',
+	Molecule(build_nucleosome.build, build_nucleosome.CLIP, 'Nucleosome', 'DNA & RNA',
 		'Watch the orange and gold DNA tip into profile. How many wraps can you see?',
 		'nucleosome', 10),
-	Molecule(build_trna.build, build_trna.CODE, 'Phenylalanine tRNA', 'DNA & RNA',
+	Molecule(build_trna.build, build_trna.CLIP, 'Phenylalanine tRNA', 'DNA & RNA',
 		'Find the pink anticodon and the gold CCA end. How far apart are they in the folded RNA?',
 		'trna', 0),
-	Molecule(build_ubiquitin.build, build_ubiquitin.CODE, 'Ubiquitin', 'Single chains',
+	Molecule(build_ubiquitin.build, build_ubiquitin.CLIP, 'Ubiquitin', 'Single chains',
 		'Teal follows the sequence. Where does the gold tail, residues 71 to 76, leave the fold?',
 		'ubiquitin', 20),
-	Molecule(build_gfp.build, build_gfp.CODE, 'Green fluorescent protein', 'Single chains',
+	Molecule(build_gfp.build, build_gfp.CLIP, 'Green fluorescent protein', 'Single chains',
 		'As the green barrel fades, where are the pink residues 65 to 67?',
 		'gfp', 40),
-	Molecule(build_crambin.build, build_crambin.CODE, 'Crambin', 'Single chains',
+	Molecule(build_crambin.build, build_crambin.CLIP, 'Crambin', 'Single chains',
 		'Each disulfide pair has its own color. Which pairs look like one sphere from some angles?',
 		'crambin', 10),
 )

@@ -8,16 +8,23 @@ Shared rendering and delivery live in [protein_animator/](../protein_animator/).
 
 - [source_me.sh](../source_me.sh) puts the checkout root on `PYTHONPATH`.
   [cli.py](../protein_animator/cli.py) resolves `--illustrate`.
-- [molecule_catalog.py](../builders/molecule_catalog.py) orders the twelve classroom builds and
-  supplies card text and preview settings. The individual scripts and the
+- [molecule_catalog.py](../builders/molecule_catalog.py) orders the classroom builds and
+  supplies card text and preview settings. Each entry shares its builder's `CLIP` so rendering,
+  gallery cards and preview capture use the same destination. The individual scripts and the
   [showcase driver](../examples/showcase/render.py) call the same `build(binary)` functions.
   The driver also builds the capsids and their comparison, publishes the offline galleries and
   copies the quaternary page.
 - [capture_readme_visuals.py](../devel/capture_readme_visuals.py) samples rendered media to make
   the WebP loops and stills for the topical galleries. The README highlights use those same files.
 - [inputs.py](../protein_animator/inputs.py) handles both download commands and checks deposits.
-  [structures.py](../protein_animator/structures.py) uses Biopython to prepare a `Structure`
-  with the native input path, output directory, coordinates, atom rows and any scene omissions.
+  The downloads and the GroEL and ATP builders share `read_assembly` checks for 1OEL and 8DBU.
+  When both mmCIF identity fields are `XXXX`, the check compares the assembly remapping's
+  polymer entity and original author chain pairs with the accessioned companion deposit.
+- In [structures.py](../protein_animator/structures.py), `Clip` ties a PDB ID (`code`) to an
+  `output_directory`. An optional `name` appends a suffix to that directory for another lesson
+  from the same input. `Clip.load()` uses Biopython to select model 1 atom rows and coordinates
+  into a `Structure` with its input and output paths. `require_component`, `require_positions`
+  and `require_chains` check teaching features against the selected rows.
 - [native.py](../protein_animator/native.py) shares `fixed_pose` and `render_frame` across
   the classroom views and both GroEL rotations. The module owns the 640 x 640 canvas,
   30-pixel framing margin and bounding-sphere math. Its helpers place a fixed molecular origin,
@@ -35,17 +42,23 @@ Shared rendering and delivery live in [protein_animator/](../protein_animator/).
 
 1. [download_inputs.sh](../examples/showcase/download_inputs.sh) fetches missing mmCIF files for
    the IDs in [inputs.txt](../examples/showcase/inputs.txt).
-   [build_trypsin.py](../builders/build_trypsin.py) requests `output/inputs/3PTB.cif`.
-2. `structures.load` drops waters and zero-occupancy rows. It writes `selected.cif` under
-   `output/showcase/3PTB/` and compares every selected atom field after reading it back.
-   For hemoglobin and collagen, `direct=True` keeps the original input path and supplies
-   residue omissions for the scene rules.
-3. The builder aims at benzamidine and offsets the initial angle by 26 degrees. `orbit` produces
-   160 poses with a 22-degree swing to either side. The atoms stay fixed.
-4. [views.py](../protein_animator/views.py) supplies the gallery scene defaults, including
-   a transparent background. `render_views` applies the atom rules and camera angles.
-   All poses share one origin, scale and depth. Each rotation has determinant +1,
-   preserving handedness.
+   [build_trypsin.py](../builders/build_trypsin.py) declares `CLIP = structures.Clip('3PTB')`.
+   `CLIP.load()` requests `output/inputs/3PTB.cif` and `CLIP.output_directory` points to
+   `output/showcase/3PTB/`.
+2. `CLIP.load()` selects model 1 in memory and drops waters and zero-occupancy rows.
+   The builder checks for benzamidine and calcium among the selected rows and offsets the
+   camera by 26 degrees from the angle facing benzamidine. `orbit` produces 160 poses with a
+   22-degree swing to either side. The atoms stay fixed. A failed site check leaves any completed
+   build available.
+3. In [views.py](../protein_animator/views.py), `render_views` calls
+   `Structure.prepare_native_input` before rendering. For trypsin, this withdraws the completion
+   record, compares every selected field against the temporary mmCIF on readback and atomically
+   installs `output/showcase/3PTB/selected.cif`. For hemoglobin and collagen, `direct=True` uses
+   the original deposit after checking its hash and applies residue omissions in the scene rules.
+4. `render_views` applies the atom rules and camera angles with transparent gallery defaults.
+   It conservatively bounds the sphere radii from both native defaults and the paint rules,
+   including reveal exposures. All poses share one origin, scale and depth. Each rotation has
+   determinant +1, preserving handedness.
 5. Rust exports a trimmed PNG for each pose. The library pastes it at the recorded crop origin
    on a 640 x 640 transparent canvas. One padded crop across all frames sets the final size
    and keeps the pivot in place.
@@ -83,7 +96,9 @@ centroid by label chain and operation ID. [icosahedral.py](../protein_animator/i
 derives adjacent fivefold, twofold and threefold views from the rotations.
 The shared [Tour](../protein_animator/tour.py) samples holds and turns across 240 frames at 20 fps.
 [capsids.py](../protein_animator/capsids.py) calls `render_framed_views` with polymer C-alpha rules
-for native assembly 1 expansion in model 1. The source hash identifies the original mmCIF.
+for native assembly 1 expansion in model 1. The shell loader records the original mmCIF hash
+while deriving the geometry. The renderer checks it before replacing the completion record or
+frames and checks it again before publishing the new record.
 `Capsid.media_path` supplies the file stem for encoding, offline galleries and WebP previews.
 
 The [comparison builder](../builders/build_capsid_comparison.py) calls
@@ -141,10 +156,14 @@ chapter encoder. It frames each of its eight roles with a whole-motion union box
 - The two [GroEL rotations](../examples/groel_rotation/README.md) call `groel.render_rotation`
   to check and render model 1 of the expanded assembly. They share the GroEL
   [scene settings](../examples/groel_rotation/oxillustrate.json). The course version checks
-  the PNG sequence and encodes a 20-second WebP.
+  the PNG sequence and encodes 500 frames at 25 fps. The machines gallery pairs a sampled
+  384 x 384 white-background course preview with the five-second alpha preview.
+  [MACHINES.md](animations/MACHINES.md)
 - The [ATP synthase example](../examples/atp_synthase_motor/README.md) changes rotor coordinates
   under a fixed camera. It checks the expected 8DBU chain groups and ring geometry and fits
-  a right-handed basis from the c-ring, F1 head and subunit a.
+  a right-handed basis from the c-ring, F1 head and subunit a. The script checks the input hash
+  from preparation before rendering. It withdraws the frame receipt before replacing preparation
+  or frames and records `rendered_indices` after a successful render request.
 - The [hexokinase example](../examples/hexokinase_closure/README.md) uses ChimeraX to prepare a
   multi-model PDB trajectory and keeps glucose in a separate structure.
   [render_molstar.mjs](../examples/render_molstar.mjs) uses Mol* in Chromium through Playwright
@@ -153,7 +172,10 @@ chapter encoder. It frames each of its eight roles with a whole-motion union box
 ## Testing and verification
 
 [test_oxillustrate_rotation.py](../tests/test_oxillustrate_rotation.py) checks rotation and
-framing. [test_encode_loop.py](../tests/test_encode_loop.py) checks frame numbering.
+framing. [test_inputs.py](../tests/test_inputs.py) checks deposit revisions and swapped anonymous
+assemblies. [test_structures.py](../tests/test_structures.py) checks that incompatible teaching-site
+selections preserve prior outputs. [test_encode_loop.py](../tests/test_encode_loop.py) checks the
+exact frame sequence, including indices above `999`.
 [e2e_encode_alpha.py](../tests/e2e/e2e_encode_alpha.py) exercises codecs on synthetic frames.
 
 The [showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
@@ -164,8 +186,10 @@ when adapting a builder.
 
 ## Extension points
 
-Keep the new example's omissions, colors, camera and timing in its builder. Add the reviewed
-PDB ID to [inputs.txt](../examples/showcase/inputs.txt). For a classroom molecule, add the builder
-and card to [molecule_catalog.py](../builders/molecule_catalog.py). For a capsid, keep the prompt
-in the builder's `CAPSID`. Import a gallery-only declaration in
+Keep the new example's omissions, colors, camera and timing in its builder. Add a new deposit's
+reviewed PDB ID to [inputs.txt](../examples/showcase/inputs.txt). For a second lesson from a
+known deposit, choose a distinct clip name and gallery preview stem. For a classroom molecule,
+add the builder's `CLIP`, `build` function and card to
+[molecule_catalog.py](../builders/molecule_catalog.py). For a capsid, keep the prompt in the
+builder's `CAPSID`. Import a gallery-only declaration in
 [capsid_catalog.py](../builders/capsid_catalog.py) and append it with `CAPSIDS = COMPARISON + (NEW,)`.

@@ -9,11 +9,11 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1LYZ'
+CLIP = structures.Clip('1LYZ')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE)
+	structure = CLIP.load()
 	glu35 = structure.require_component('GLU', number=35)
 	asp52 = structure.require_component('ASP', number=52)
 	rules = [v.paint(v.ROSE, residue_name='GLU', residue_range=v.segment(35, 35)),

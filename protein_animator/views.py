@@ -144,6 +144,19 @@ def crop_frames(frames: pathlib.Path, boxes: dict[int, tuple], count: int) -> li
 
 
 #============================================
+def _max_atom_radius(views: list[View]) -> float:
+	"""Bound native defaults and custom radii across every exposure."""
+	maximum = native.DEFAULT_MAX_ATOM_RADIUS
+	for view in views:
+		reveal_rules = view.reveal[0] if view.reveal is not None else []
+		for rule in (*view.rules, *reveal_rules):
+			radius = rule.get('radius')
+			if radius is not None and not rule.get('omit'):
+				maximum = max(maximum, radius)
+	return maximum
+
+
+#============================================
 def render_views(binary: pathlib.Path, structure: structures.Structure, views: list[View],
 	fps: int) -> None:
 	"""Frame the deposited coordinates and render with one fixed camera origin."""
@@ -161,7 +174,7 @@ def render_views(binary: pathlib.Path, structure: structures.Structure, views: l
 		views = prepared
 	selection = {'selected_atoms': len(structure.xyz), 'deposit_id': structure.deposit.stem,
 		'deposit_sha256': structure.deposit_sha256}
-	framing = native.fixed_framing(structure.xyz)
+	framing = native.fixed_framing(structure.xyz, max_atom_radius=_max_atom_radius(views))
 	source_sha256 = structure.prepare_native_input()
 	render_framed_views(binary, structure.source, views, structure.out, fps,
 		framing, selection=selection, prepared_source_sha256=source_sha256)
@@ -183,10 +196,11 @@ def _gallery_scene(assembly: str | None) -> dict:
 #============================================
 def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[View],
 	out: pathlib.Path, fps: int, framing: tuple[numpy.ndarray, float, float], *,
-	selection: dict, assembly: str | None = None, image_max_side: int | None = None,
-	output_stem: pathlib.Path | None = None, prepared_source_sha256: str | None = None) -> None:
+	selection: dict, prepared_source_sha256: str, assembly: str | None = None,
+	image_max_side: int | None = None, output_stem: pathlib.Path | None = None) -> None:
 	"""Keep one origin, framing and union crop across all views and exposures."""
-	source_hash = prepared_source_sha256 or native.sha256(source)
+	if native.sha256(source) != prepared_source_sha256:
+		raise ValueError(f'Input changed after preparation: {source}. Prepare the structure again.')
 	renderer_hash = native.sha256(binary)
 	delivery.invalidate_render(out)
 	scene = _gallery_scene(assembly)
@@ -220,7 +234,7 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 			raise ValueError(f'Empty native frame {i}')
 		boxes[i] = box
 		image.save(frame)
-	if native.sha256(source) != source_hash or native.sha256(binary) != renderer_hash:
+	if native.sha256(source) != prepared_source_sha256 or native.sha256(binary) != renderer_hash:
 		raise ValueError('Input or renderer changed during rendering. Repeat with stable files.')
 	crop = crop_frames(frames, boxes, count)
 	delivery.prune_numbered_files(frames, count)
@@ -229,7 +243,7 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 	delivery.encode(frames, count, fps, image_max_side=image_max_side, output_stem=output_stem)
 	size = [crop[2] - crop[0], crop[3] - crop[1]]
 	manifest = {
-		'source': source_hash, 'renderer': renderer_hash, **selection,
+		'source': prepared_source_sha256, 'renderer': renderer_hash, **selection,
 		'crop': crop, 'size': size, 'fps': fps, 'frames': count,
 	}
 	if assembly is not None:

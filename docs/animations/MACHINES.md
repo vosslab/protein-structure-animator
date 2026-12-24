@@ -35,12 +35,12 @@ Find the seam between the blue and gold rings in the course turn. Follow one blu
 and its two neighbors through a complete turn. In the five-second view, choose a warm-colored
 subunit and watch for the opening into the folding chamber.
 
-<table>
+<table width="92%">
   <caption>Two views of the same GroEL assembly</caption>
   <thead>
     <tr>
-      <th scope="col" width="384">Five-second turn</th>
-      <th scope="col" width="384">Twenty-second course turn</th>
+      <th scope="col" width="50%" align="center">Five-second turn</th>
+      <th scope="col" width="50%" align="center">Twenty-second course turn</th>
     </tr>
   </thead>
   <tbody>
@@ -49,7 +49,7 @@ subunit and watch for the opening into the folding chamber.
         <a href="groel_rotation_alpha.webp">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="groel_rotation_alpha_poster.webp">
-            <img src="groel_rotation_alpha.webp" width="384"
+            <img src="groel_rotation_alpha.webp" width="100%"
               alt="Warm-colored subunits form two stacked GroEL rings around an opening into the folding chamber">
           </picture>
         </a>
@@ -58,7 +58,7 @@ subunit and watch for the opening into the folding chamber.
         <a href="groel_course_demo.webp">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="groel_course_poster.webp">
-            <img src="groel_course_demo.webp" width="384"
+            <img src="groel_course_demo.webp" width="100%"
               alt="One blue and one gold seven-subunit GroEL ring stack around a central chamber on white">
           </picture>
         </a>
@@ -119,7 +119,7 @@ ions easiest to find? Which makes the outline of the protein easiest to follow?
     alt="Mol* smooth surface shows the shape of the blue protein and the opening of its pocket"></a>
 </p>
 
-From left to right, the views use Rust oxillustrate spheres, Mol* spheres and a Mol*
+In order, the views use Rust oxillustrate spheres, Mol* spheres and a Mol*
 smooth surface. The [isoprene synthase comparison and recipe](../../examples/appearance_3n0g/README.md)
 describes how each view represents the ligand and magnesium.
 

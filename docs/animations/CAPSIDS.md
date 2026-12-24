@@ -18,18 +18,18 @@ full WebP loop or use the still link to study its opening view.
 Find the fivefold vertex in the single-color STMV coat, then see how green in CCMV and coral
 in Nudaurelia help you follow the same five-part pattern.
 
-<table>
+<table width="100%">
   <tr>
-    <th scope="col" width="270">Satellite tobacco mosaic virus<br>1A34 &middot; <i>T</i> = 1<br>Class I &middot; (1, 0) &middot; 60 positions</th>
-    <th scope="col" width="270">Cowpea chlorotic mottle virus<br>1CWP &middot; <i>T</i> = 3<br>Class II &middot; (1, 1) &middot; 180 positions</th>
-    <th scope="col" width="270">Nudaurelia omega virus<br>1OHF &middot; <i>T</i> = 4<br>Class I &middot; (2, 0) &middot; 240 positions</th>
+    <th scope="col" width="33%" align="center">Satellite tobacco mosaic virus<br>1A34 &middot; <i>T</i> = 1<br>Class I &middot; (1, 0) &middot; 60 positions</th>
+    <th scope="col" width="33%" align="center">Cowpea chlorotic mottle virus<br>1CWP &middot; <i>T</i> = 3<br>Class II &middot; (1, 1) &middot; 180 positions</th>
+    <th scope="col" width="33%" align="center">Nudaurelia omega virus<br>1OHF &middot; <i>T</i> = 4<br>Class I &middot; (2, 0) &middot; 240 positions</th>
   </tr>
   <tr>
     <td align="center">
       <a href="capsids/T01_STMV_1A34_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/T01_STMV_1A34_poster.webp">
-          <img src="capsids/T01_STMV_1A34_demo.webp" width="270"
+          <img src="capsids/T01_STMV_1A34_demo.webp" width="100%"
             alt="Five salmon-colored STMV coat copies surround a small opening at the vertex">
         </picture>
       </a><br><a href="capsids/T01_STMV_1A34_poster.webp">STMV still</a>
@@ -39,7 +39,7 @@ in Nudaurelia help you follow the same five-part pattern.
       <a href="capsids/T03_CCMV_1CWP_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/T03_CCMV_1CWP_poster.webp">
-          <img src="capsids/T03_CCMV_1CWP_demo.webp" width="270"
+          <img src="capsids/T03_CCMV_1CWP_demo.webp" width="100%"
             alt="Five green coat copies meet at the CCMV vertex, bordered by blue and gold copies">
         </picture>
       </a><br><a href="capsids/T03_CCMV_1CWP_poster.webp">CCMV still</a>
@@ -50,7 +50,7 @@ in Nudaurelia help you follow the same five-part pattern.
         <picture>
           <source media="(prefers-reduced-motion: reduce)"
             srcset="capsids/T04_Nudaurelia_omega_1OHF_poster.webp">
-          <img src="capsids/T04_Nudaurelia_omega_1OHF_demo.webp" width="270"
+          <img src="capsids/T04_Nudaurelia_omega_1OHF_demo.webp" width="100%"
             alt="Five coral coat positions form a ring amid gold, violet and blue patches">
         </picture>
       </a><br><a href="capsids/T04_Nudaurelia_omega_1OHF_poster.webp">Nudaurelia still</a>
@@ -64,18 +64,18 @@ in Nudaurelia help you follow the same five-part pattern.
 At the twofold stop, trace a path between neighboring fivefold vertices. Douge follows a
 straight row. HK97 and the rice dwarf virus outer coat turn left after their longer leg.
 
-<table>
+<table width="100%">
   <tr>
-    <th scope="col" width="270">HK97 Head II<br>1OHG &middot; <i>T</i> = 7<br>Class III <i>laevo</i> &middot; (2, 1)<br>420 positions</th>
-    <th scope="col" width="270">Phage Douge<br>8ZDI &middot; <i>T</i> = 9<br>Class I &middot; (3, 0)<br>540 positions</th>
-    <th scope="col" width="270">Rice dwarf virus outer coat<br>1UF2 &middot; <i>T</i> = 13<br>Class III <i>laevo</i> &middot; (3, 1)<br>780 positions</th>
+    <th scope="col" width="33%" align="center">HK97 Head II<br>1OHG &middot; <i>T</i> = 7<br>Class III <i>laevo</i> &middot; (2, 1)<br>420 positions</th>
+    <th scope="col" width="33%" align="center">Phage Douge<br>8ZDI &middot; <i>T</i> = 9<br>Class I &middot; (3, 0)<br>540 positions</th>
+    <th scope="col" width="33%" align="center">Rice dwarf virus outer coat<br>1UF2 &middot; <i>T</i> = 13<br>Class III <i>laevo</i> &middot; (3, 1)<br>780 positions</th>
   </tr>
   <tr>
     <td align="center">
       <a href="capsids/T07_HK97_1OHG_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/T07_HK97_1OHG_poster.webp">
-          <img src="capsids/T07_HK97_1OHG_demo.webp" width="270"
+          <img src="capsids/T07_HK97_1OHG_demo.webp" width="100%"
             alt="A pale blue five-part cluster marks each HK97 vertex among multicolored six-part clusters">
         </picture>
       </a><br><a href="capsids/T07_HK97_1OHG_poster.webp">HK97 still</a>
@@ -85,7 +85,7 @@ straight row. HK97 and the rice dwarf virus outer coat turn left after their lon
       <a href="capsids/T09_Douge_8ZDI_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/T09_Douge_8ZDI_poster.webp">
-          <img src="capsids/T09_Douge_8ZDI_demo.webp" width="270"
+          <img src="capsids/T09_Douge_8ZDI_demo.webp" width="100%"
             alt="Gold five-part clusters mark the Douge vertices on a mostly blue-green shell">
         </picture>
       </a><br><a href="capsids/T09_Douge_8ZDI_poster.webp">Douge still</a>
@@ -95,7 +95,7 @@ straight row. HK97 and the rice dwarf virus outer coat turn left after their lon
       <a href="capsids/T13_Rice_dwarf_1UF2_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/T13_Rice_dwarf_1UF2_poster.webp">
-          <img src="capsids/T13_Rice_dwarf_1UF2_demo.webp" width="270"
+          <img src="capsids/T13_Rice_dwarf_1UF2_demo.webp" width="100%"
             alt="Five purple trimers surround a vertex on the rice dwarf virus outer coat">
         </picture>
       </a><br><a href="capsids/T13_Rice_dwarf_1UF2_poster.webp">Rice dwarf virus still</a>
@@ -109,18 +109,18 @@ straight row. HK97 and the rice dwarf virus outer coat turn left after their lon
 Compare PM2's gold spikes, Sputnik's rose pentons and STIV's teal turrets. At the threefold stop,
 find the trimer centered on Sputnik's face and count the trimers around the center of STIV's face.
 
-<table>
+<table width="100%">
   <tr>
-    <th scope="col" width="270">Phage PM2<br>2W0C &middot; pseudo-<i>T</i> = 21<br>Class III <i>dextro</i> &middot; (4, 1)<br>200 P2 trimers &middot; 12 P1 spikes</th>
-    <th scope="col" width="270">Sputnik virophage<br>3J26 &middot; pseudo-<i>T</i> = 27<br>Class II &middot; (3, 3)<br>260 trimers &middot; 12 pentons</th>
-    <th scope="col" width="270">Turreted virus STIV<br>3J31 &middot; pseudo-<i>T</i> = 31<br>Class III <i>dextro</i> &middot; (5, 1)<br>300 trimers &middot; 12 turrets</th>
+    <th scope="col" width="33%" align="center">Phage PM2<br>2W0C &middot; pseudo-<i>T</i> = 21<br>Class III <i>dextro</i> &middot; (4, 1)<br>200 P2 trimers &middot; 12 P1 spikes</th>
+    <th scope="col" width="33%" align="center">Sputnik virophage<br>3J26 &middot; pseudo-<i>T</i> = 27<br>Class II &middot; (3, 3)<br>260 trimers &middot; 12 pentons</th>
+    <th scope="col" width="33%" align="center">Turreted virus STIV<br>3J31 &middot; pseudo-<i>T</i> = 31<br>Class III <i>dextro</i> &middot; (5, 1)<br>300 trimers &middot; 12 turrets</th>
   </tr>
   <tr>
     <td align="center">
       <a href="capsids/pT21_PM2_2W0C_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/pT21_PM2_2W0C_poster.webp">
-          <img src="capsids/pT21_PM2_2W0C_demo.webp" width="270"
+          <img src="capsids/pT21_PM2_2W0C_demo.webp" width="100%"
             alt="Gold spikes rise at the PM2 vertices above blue, mint and pink trimers">
         </picture>
       </a><br><a href="capsids/pT21_PM2_2W0C_poster.webp">PM2 still</a>
@@ -130,7 +130,7 @@ find the trimer centered on Sputnik's face and count the trimers around the cent
       <a href="capsids/pT27_Sputnik_3J26_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/pT27_Sputnik_3J26_poster.webp">
-          <img src="capsids/pT27_Sputnik_3J26_demo.webp" width="270"
+          <img src="capsids/pT27_Sputnik_3J26_demo.webp" width="100%"
             alt="Rose pentons mark the Sputnik vertices amid green, blue and yellow trimers">
         </picture>
       </a><br><a href="capsids/pT27_Sputnik_3J26_poster.webp">Sputnik still</a>
@@ -140,7 +140,7 @@ find the trimer centered on Sputnik's face and count the trimers around the cent
       <a href="capsids/pT31_STIV_3J31_demo.webp">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="capsids/pT31_STIV_3J31_poster.webp">
-          <img src="capsids/pT31_STIV_3J31_demo.webp" width="270"
+          <img src="capsids/pT31_STIV_3J31_demo.webp" width="100%"
             alt="Teal STIV turrets rise from mint bases above pink, gold and purple trimers">
         </picture>
       </a><br><a href="capsids/pT31_STIV_3J31_poster.webp">STIV still</a>

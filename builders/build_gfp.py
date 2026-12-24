@@ -8,11 +8,13 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1GFL'
+CLIP = structures.Clip('1GFL')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE, chain='A')
+	structure = CLIP.load(chain='A')
+	for number, name in enumerate(('SER', 'TYR', 'GLY'), start=65):
+		structure.require_component(name, number=number, chain='A')
 	core = [v.paint(v.ROSE, residue_range=v.segment(65, 67)),
 		v.paint(v.GOLD, residue_range=v.segment(57, 74))]
 	rules = core + [v.paint([.29, .76, .39])]

@@ -8,21 +8,24 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1BNA'
+CLIP = structures.Clip('1BNA')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE)
+	structure = CLIP.load()
+	# The two antiparallel strands use author numbers 1-12 and 13-24.
+	first_strand, second_strand = range(1, 13), range(13, 25)
+	structure.require_positions(first_strand, chain='A')
+	structure.require_positions(second_strand, chain='B')
 	rules = v.chains([v.BLUE, v.GOLD])
 	views = v.orbit(v.upright(structure.xyz), rules, 160)
-	# The two antiparallel strands use author numbers 1-12 and 13-24.
 	for i, view in enumerate(views):
 		position = 14 * i / len(views) - 0.5
 		highlights = []
-		for n in range(1, 13):
+		for n, partner in zip(first_strand, reversed(second_strand), strict=True):
 			amount = max(0, 1 - abs(position - n) / 1.5)
 			if amount:
-				for residue, color in ((n, v.BLUE), (25 - n, v.GOLD)):
+				for residue, color in ((n, v.BLUE), (partner, v.GOLD)):
 					highlights.append(v.paint(v.tint(color, v.ROSE, amount),
 						residue_range=v.segment(residue, residue)))
 		view.rules = highlights + rules

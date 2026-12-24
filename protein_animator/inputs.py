@@ -30,9 +30,17 @@ def showcase_ids(root: pathlib.Path) -> list[str]:
 #============================================
 def _read_cif(path: pathlib.Path) -> dict:
 	try:
-		return Bio.PDB.MMCIF2Dict.MMCIF2Dict(str(path))
+		data = Bio.PDB.MMCIF2Dict.MMCIF2Dict(str(path))
 	except (ValueError, IndexError) as error:
 		raise ValueError(f'Malformed mmCIF in {path}: {error}') from error
+	# Match the native reader's case-insensitive model tag handling.
+	model_tag = '_atom_site.pdbx_PDB_model_num'
+	model_tags = [key for key in data if key.lower() == model_tag.lower()]
+	if len(model_tags) > 1:
+		raise ValueError(f'Malformed mmCIF in {path}: duplicate {model_tag} columns')
+	if model_tags and model_tags[0] != model_tag:
+		data[model_tag] = data.pop(model_tags[0])
+	return data
 
 
 #============================================

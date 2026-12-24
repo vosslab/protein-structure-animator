@@ -137,4 +137,4 @@ def build(binary: pathlib.Path, capsid: Capsid) -> None:
 	out = OUT / capsid.code
 	views.render_framed_views(binary, shell.source, frames, out, TOUR.fps, framing,
 		selection=selection, assembly='1', image_max_side=IMAGE_MAX_SIDE,
-		output_stem=out.parent / capsid.media_path)
+		output_stem=out.parent / capsid.media_path, prepared_source_sha256=shell.source_sha256)

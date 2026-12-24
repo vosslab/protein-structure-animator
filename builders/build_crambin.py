@@ -8,13 +8,15 @@ import protein_animator.structures as structures
 import protein_animator.views as v
 
 
-CODE = '1CRN'
+CLIP = structures.Clip('1CRN')
 
 
 def build(binary: pathlib.Path) -> None:
-	structure = structures.load(CODE)
+	structure = CLIP.load()
 	# One color for each disulfide pair in the deposit's struct_conn table.
 	pairs = [(3, 40, v.GOLD), (4, 32, v.ROSE), (16, 26, v.TEAL)]
+	structure.require_positions((number for first, second, _ in pairs for number in (first, second)),
+		chain='A', element='S')
 	# Smaller display spheres make the two sulfurs in each pair distinguishable.
 	sulfurs = [v.paint(color, radius=1.1, element='S', residue_range=v.segment(n, n))
 		for a, b, color in pairs for n in (a, b)]

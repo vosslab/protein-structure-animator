@@ -77,7 +77,7 @@ def tour_panel(capsid: capsids.Capsid, walk: list) -> tuple[PIL.Image.Image, num
 	chains = ''.join(rule['selector']['chain']['id'] for rule in scene['atom_rules']
 		if not rule['omit'])
 	shell = capsid_shell.load(code, chains)
-	if record['source'] != native.sha256(shell.source):
+	if record['source'] != shell.source_sha256:
 		raise ValueError(f'{code} tour uses a different input. Rebuild its tour.')
 	points = native_projection(site_centers(code, shell, walk), scene)
 	left, top, right, bottom = record['crop']

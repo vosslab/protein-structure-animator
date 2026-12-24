@@ -137,7 +137,7 @@ if(capsidsOnly){
 for(const {code:id,title,group,question,mediaPath,lattice} of rows){
  const movieBase=lattice?mediaPath:mediaPath+'/animation'
  const poster=mediaPath+(lattice?'_poster.webp':'/poster.webp')
- const downloadBase=lattice?mediaPath.split('/').pop():id
+ const downloadBase=mediaPath.split('/').pop()
  const movies={mp4:movieBase+'.mp4',webp:movieBase+'.webp',gif:movieBase+'.gif'}
  const downloads=Object.entries(movies).map(([ext,href])=>
   `<a download="${escapeHtml(downloadBase)}.${ext}" href="${escapeHtml(href)}">${ext.toUpperCase()}</a>`).join('')

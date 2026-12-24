@@ -4,8 +4,9 @@
 
 ### Additions and New Features
 
-- Feature looping highlights in the [README](../README.md#animation-highlights) and add browsable
-  animation galleries for [DNA replication](animations/REPLICATION.md),
+- Feature ten looping highlights in the [README](../README.md#animation-highlights), including
+  bacterial gyrase at the fork alongside human Top1. Group 35 loops in the galleries for
+  [DNA replication](animations/REPLICATION.md),
   [virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md) and
   [molecular machines](animations/MACHINES.md). Reuse the published loops and reduced-motion stills.
 - Add native Goodsell capsid tours for T = 1, 3, 4, 7, 9 and 13. Color coat positions across
@@ -70,20 +71,29 @@
   originals, retrieve missing deposits and validate identity and coordinates. Builders accept
   revisions that satisfy their structural checks. Keep input hashes for the run that used them.
   [inputs.py](../protein_animator/inputs.py)
-- Use one [molecule catalog](../builders/molecule_catalog.py) for build order, gallery cards
-  and README capture choices. Keep the comparison grid and lattice walks in `COMPARISON`
-  and register individual capsid tours in `CAPSIDS`.
+- Give each classroom builder a `structures.Clip`. Name clips from the same PDB deposit
+  independently so each has its own outputs and download names. Use one
+  [molecule catalog](../builders/molecule_catalog.py) for build order, gallery cards and preview
+  capture choices. Keep the comparison grid and lattice walks in `COMPARISON` and register
+  individual capsid tours in `CAPSIDS`.
 - Declare a chapter's description and editable still times alongside its timed scene. Use the same
   SVG metadata and teaching pose across its loop, stills and poster.
-- Keep model 1's selected atom rows in memory through the teaching-site checks. After those
-  checks pass, verify the filtered mmCIF on readback and atomically install `selected.cif`.
+- Check required polymer chains, residue positions and components against model 1's selected atom
+  rows before rendering. After those checks pass, verify the filtered mmCIF on readback and atomically
+  install `selected.cif`.
   Check the original deposit hash again before rendering directly from it. Record the deposit
   and renderer input hashes. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md#data-flow-through-trypsin)
+- Stop for review if the classroom selection contains alternate conformers, or if a direct
+  clip would render zero-occupancy atoms. Filtered clips continue to omit zero-occupancy rows.
+  [structures.py](../protein_animator/structures.py)
 
 ### Fixes and Maintenance
 
 - Reuse `Shell.copy_centers` and the comparison builder's completed-tour checks when adding
   lattice walks to held frames.
+- Require 60 distinct deposited assembly transforms for each capsid tour. Verify the local
+  deposit hash from selection through native rendering and when adding lattice walks to a
+  completed tour. [capsid_shell.py](../protein_animator/capsid_shell.py)
 - Invalidate the render completion record before rebuilding a tour, and reuse repeated poses
   during native rendering and comparison compositing.
 - In the local capsid galleries, realign visible tours at shared symmetry holds and correct
@@ -100,6 +110,8 @@
   [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py)
 - Keep the native gallery scene defaults in the view renderer. Share C-alpha atom rules between
   capsid coats and replication poses, preserving label and author chain namespaces.
+- Include custom sphere radii from all base and reveal views when calculating fixed framing.
+  [views.py](../protein_animator/views.py)
 - Share GroEL's expanded model 1 assembly check and fixed-canvas rendering between its
   five-second and course turns. When downloading or building with anonymous 1OEL and 8DBU
   assemblies, verify the remapped polymer entity and original author chain pairs against their
@@ -110,6 +122,9 @@
 - Withdraw the ATP frame receipt when replacing preparation or rendered frames. Record the
   completed request's `rendered_indices` so a sampled render identifies its own frames.
   [render_oxillustrate.py](../examples/atp_synthase_motor/render_oxillustrate.py)
+- Keep published alpha preview pairs when local ATP, GroEL or Mol* hexokinase sources lack a
+  complete five-second render record and its full PNG sequence.
+  [capture_readme_visuals.py](../devel/capture_readme_visuals.py)
 - Accept expanded frame suffixes such as `frame_1000.png` while requiring the exact sequence
   for the requested frame count. [encode_loop.py](../tools/encode_loop.py)
 
