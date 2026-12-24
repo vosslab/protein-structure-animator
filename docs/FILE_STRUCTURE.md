@@ -5,7 +5,7 @@
 | Location | What lives here |
 | --- | --- |
 | [builders/](../builders/) | One runnable Python script per classroom animation |
-| [protein_animator/](../protein_animator/) | Importable Python functions for structures, cameras, rendering and delivery |
+| [protein_animator/](../protein_animator/) | Importable functions for structures, CA motion, cameras, rendering and delivery |
 | [examples/](../examples/) | Input manifests, galleries, teaching notes and specialized examples |
 | [tools/](../tools/) | Standalone utilities, including [encode_loop.py](../tools/encode_loop.py) |
 | [devel/](../devel/) | Maintainer scripts for browser setup and README previews |
@@ -21,8 +21,12 @@
 - [examples/showcase/](../examples/showcase/) holds the downloader, hashes, collection
   command and twelve-card gallery. [examples/quaternary/](../examples/quaternary/) holds
   a second page for comparing hemoglobin with a collagen-like peptide.
-- [examples/replication/README.md](../examples/replication/README.md) gives the seven-chapter
-  teaching guide, structural record and series renderer.
+- [examples/replication/README.md](../examples/replication/README.md) gives the seven bacterial
+  chapters, the type IB companion, structural record and series renderer.
+  [examples/replication/VERIFICATION.md](../examples/replication/VERIFICATION.md) records the
+  series verification.
+  [examples/replication/TYPE_IB.md](../examples/replication/TYPE_IB.md) records the human Top1
+  mechanism.
   [examples/replication_origin/README.md](../examples/replication_origin/README.md) and
   [examples/replication_fork/README.md](../examples/replication_fork/README.md) retain their
   chapter notes.
@@ -44,8 +48,9 @@ to their locations. Keep the two output directories side by side when copying th
 | --- | --- |
 | `inputs/` | Original RCSB mmCIF downloads, including expanded assemblies where requested |
 | `showcase/index.html` | All twelve animations |
-| `replication_<chapter>/` | One replication chapter's SVG, stills, native poses, frames, media and render record |
-| `replication/replication.mp4` | Seven-chapter classroom film built from the recorded PNG frames |
+| `replication_<chapter>/` | One chapter's SVG, stills, native poses, derived CA `.cif` samples, frames, media and record |
+| `replication_top1/` | Human Top1 type IB companion, including derived CA samples and render record |
+| `replication/replication.mp4` | Seven-chapter bacterial classroom film built from the recorded PNG frames |
 | `showcase/<ID>/` | Ten individual builds, each with a generated `selected.cif` |
 | `quaternary/index.html` | Two-structure comparison |
 | `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |

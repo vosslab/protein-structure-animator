@@ -42,24 +42,42 @@ fallback and README poster show the same moment.
 
 **Decision.** Draw the parental DNA and use Rust `illustrate` to export each enzyme
 pose as SVG. Start the visible segment beyond the origin. Advance the fork only
-after helicase reaches the duplex. Show paired DNA through a cutaway of the gyrase core.
+after helicase reaches the duplex. Pause for an eight-second gyrase close view with
+two staggered backbone breaks, a second duplex passing through and resealing. Return
+to the overview for visible strain relaxation.
 
-**Why.** Students can follow separation at helicase and compare the width of one turn
-before and after gyrase binds. The fork keeps moving during relief. Origin opening
-and helicase loading take place outside the illustrated segment.
+**Why.** Students can follow separation at helicase, identify the type II break and
+compare the width of one turn as strain relaxes. Origin opening and helicase loading
+take place outside the illustrated segment.
 
 **Consequence.** Offset the projected backbones around the helix to keep the two
-grooves distinct as the pitch changes. Mark the gaps between the front strands
-only during the opening view. The protein scales and timing serve the diagram.
-Identify the structural sources, omissions and staged motion beside the example. Keep the fork separate from the
-twelve single-structure gallery clips.
+grooves distinct as the pitch changes. Mark only the two type II backbone breaks in
+the close view and retain all drawn bases. The protein scales and timing serve the
+diagram. Identify the structural sources, omissions and staged motion beside the
+example. Keep the fork separate from the twelve single-structure gallery clips.
 
 **Owner.** [Fork builder](../builders/build_replication_fork.py) and
 [example notes](../examples/replication_fork/README.md).
 
+### Split type II and type IB mechanisms
+
+**Decision.** Keep the bacterial gyrase type II mechanism in the fork chapter and
+deliver human Top1 type IB as a separate 18-second companion from 1A31.
+
+**Why.** The type II mechanism uses two staggered backbone breaks and duplex passage.
+The type IB mechanism uses one nick with the opposite backbone intact and controlled
+rotation during relaxation.
+
+**Consequence.** The seven bacterial `CLIPS` form the 112-second film. The 360-frame
+type IB companion stays in `output/replication_top1/`. Its drawn nick removes no DNA
+base and reseals after the relaxation view.
+
+**Owner.** [Top1 builder](../builders/build_replication_top1.py) and
+[TYPE_IB.md](../examples/replication/TYPE_IB.md).
+
 ### A connected replication series
 
-**Decision.** Deliver seven independently runnable replication chapters in this order:
+**Decision.** Deliver seven independently runnable replication chapters. Their order is
 origin, fork, priming, leading, lagging, maturation and termination. The chapter order is an
 implementation decision for the requested series.
 
@@ -83,24 +101,51 @@ optional asymmetric-unit selection, camera rotation, colors and scale. Strand po
 appearance also need one durable representation across chapters.
 
 **Consequence.** Builders request named poses and place them on authored substrates. The shared
-export records each concrete native pose file and input hash. A selected editable still supplies the
-SVG fallback, full-size poster and reduced-motion README poster.
+export records each concrete native pose file and input hash. The chosen teaching pose supplies
+the static SVG fallback, full-size poster and reduced-motion README poster.
 
 **Owner.** [replication_proteins.py](../protein_animator/replication_proteins.py),
 [replication.py](../protein_animator/replication.py) and
 [synthesis.py](../protein_animator/synthesis.py).
 
+### C-alpha coordinate motion
+
+**Decision.** Represent the five paired endpoint motions as registered C-alpha sites and the
+three explanatory gate motions as authored rigid hinges. Match paired sites by author chain,
+label sequence ID and component ID; retain each deposit's author residue number and insertion
+code. Use a proper Kabsch registration on declared anchor ranges, then interpolate domain
+rotations while constraining adjacent distances and new short contacts. The paired motions are
+4MZ9 to 1EYG, 8VAL to 8VAQ, 6QEL to 6QEM, 5FKU to 5FKV and 8OO6 to 8OOY. The authored hinges
+are human Top1 1A31, gyrase 6RKS and Topo IV 4I3H.
+
+**Why.** Equivalent polymer positions can retain different deposited author numbering. Proper
+registration and constrained groupwise interpolation retain the endpoints while avoiding a
+straight-line collapse between domains. The three hinge examples explain their gate or cap
+motions without presenting them as measured trajectories.
+
+**Consequence.** [motion_sites.py](../protein_animator/motion_sites.py) owns first-model polymer
+C-alpha selection, correspondence and derived mmCIF readback. [motion.py](../protein_animator/motion.py)
+owns registration, hinge transforms and motion records. [morph.py](../protein_animator/morph.py)
+owns groupwise interpolation and constraints. [replication_proteins.py](../protein_animator/replication_proteins.py)
+declares reviewed motions; [replication.py](../protein_animator/replication.py) writes the
+derived C-alpha `.cif` samples and records their hashes and frame use in `render.json`.
+Builders retain timing, placement and teaching staging. Original manifest inputs remain immutable.
+
+**Owner.** [motion.py](../protein_animator/motion.py) and
+[replication_proteins.py](../protein_animator/replication_proteins.py).
+
 ### A continuous classroom film
 
-**Decision.** Build a 104-second chaptered H.264 film directly from the seven PNG sequences.
-Hold the finished state during each standalone loop's replay second before cutting to the next
-chapter.
+**Decision.** Build a 112-second, 2,240-frame chaptered H.264 film directly from the
+seven bacterial PNG sequences. Hold the finished state during each standalone loop's replay
+second before cutting to the next chapter.
 
 **Why.** Directly joining standalone loop videos would show the opening state again at a chapter
 boundary, obscuring the completed teaching event.
 
-**Consequence.** The individual SVG, WebP and GIF deliveries retain their transparent replay
-seam. The chaptered MP4 uses the same recorded frame durations and names chapter starts for seeking.
+**Consequence.** Individual SVG and WebP deliveries visibly fade to transparency before replay.
+GIF and standalone MP4 flatten that same seam onto white. The chaptered MP4 holds the completed
+state, uses the same recorded frame durations and names chapter starts for seeking.
 
 **Owner.** [render.py](../examples/replication/render.py).
 

@@ -14,3 +14,7 @@ Run repository Python as `source source_me.sh && python3`. Use native applicatio
 their scripts. Preserve original structural inputs; generated structures and media belong in the
 ignored `output/` directory. Keep dependency minimums open-ended and record tested versions as
 observations, not pins. Do not launch Blender for the initial examples.
+
+Validate Python changes with pyflakes and relevant tests. Avoid `py_compile` and `compileall`,
+which write `.pyc` files. Keep `__pycache__` visible to Git. Assign each independent task to a
+fresh subagent as required by [docs/REPO_STYLE.md](docs/REPO_STYLE.md).

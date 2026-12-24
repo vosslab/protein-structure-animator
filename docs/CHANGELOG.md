@@ -4,19 +4,25 @@
 
 ### Additions and New Features
 
-- Add seven connected, protein-centered DNA replication chapters for origin opening, fork opening,
-  priming, leading synthesis, lagging synthesis, maturation and termination. Add a named native
-  pose registry, shared DNA and RNA drawing primitives, individual builders and a chaptered film.
+- Add seven connected, protein-centered bacterial DNA replication chapters for origin opening,
+  fork opening, priming, leading synthesis, lagging synthesis, maturation and termination. Use a
+  shared 1280 by 640 canvas, named native protein-pose registry, shared DNA and RNA drawing
+  primitives, individual builders and a 112-second chaptered film. Native Rust SVG supplies the
+  protein poses while the builders author the substrate drawings and teaching staging.
 - Add [replication teaching notes](../examples/replication/README.md) and a structural record for
   the five new chapters. Keep deposited protein geometry, authored substrate drawings and staged
   motion distinct.
-
+- Share the type IIA gate between *E. coli* gyrase and Topo IV. It makes one cut in each backbone
+  with a four-base stagger, retains fragment-carried bases, passes an intact duplex through the
+  gate and reseals before showing twist relief. Rerender the fork as a 22-second chapter within
+  the 112-second bacterial film and map the gate into termination's shorter local time. Add a
+  separate 18-second human Top1 type IB comparison from 1A31 that retains every base, shows the
+  break before the controlled swivel and then reseals.
 - Show how two helicases load at the [replication origin](../examples/replication_origin/README.md).
   Pair a close-up of the DnaB-DnaC complex with a diagram of strand entry.
   Follow helicase into the fork and reveal the DNA inside gyrase after it docks.
   Share pose selection, frame export and preview timing between the two builders.
   Add the 18-second loop and a reduced-motion still to the README.
-
 - Open a bacterial replication fork with schematic DNA, DnaB helicase and a gyrase core.
   Use native Rust SVG poses for a standalone vector loop, an editable still and slide media.
   Add the [animation](../README.md#opening-a-dna-replication-fork) and reduced-motion
@@ -30,6 +36,9 @@
 
 ### Fixes and Maintenance
 
+- Record cache-visible validation guidance. Use pyflakes and relevant tests, keep `__pycache__`
+  visible to Git, avoid `py_compile` and `compileall`, and assign each independent task to a
+  fresh subagent.
 - Anchor primase, polymerases, clamp and ligase to the same primer or nick coordinates used by the
   strand drawings. Correct premature primer appearance, reversed growth arrows and protein-label
   collisions found in first visual pilots.
@@ -37,13 +46,14 @@
   for the vector fallback, full-size poster and reduced-motion README preview.
 - Build the chaptered replication MP4 from PNG frames and hold each completed state at a chapter
   boundary. This avoids replaying the previous chapter's opener before the next teaching event.
-
 - Offset the DNA backbones to show wide major and narrow minor grooves. Label
   both in the opening shot and export that view as an editable SVG.
-- Keep the visible duplex paired until helicase arrives. Show paired DNA passing
-  through a cutaway of topoisomerase as the turns spread out. Update the
+- Keep the visible duplex paired until helicase arrives. Show the topoisomerase cutaway completing
+  duplex passage and resealing before the turns spread out. Update the
   [teaching notes](../examples/replication_fork/README.md#how-the-enzymes-cooperate)
   and both README previews.
+- Use projected camera margins to keep the faint right polarity label from clipping during the
+  fork pan.
 - Use the main Rust `illustrate` command for SVG export and keep both editable enzyme
   drawings. All classroom builders now take the same `--illustrate` argument.
 - Rebuild the twelve gallery loops with the renderer's vector shading and hierarchical
@@ -73,10 +83,20 @@
   The dependency update, audit, clean install and codebase checks pass.
 - Synchronized shared style guides, tests, and repository support files from the starter template.
 
+### Developer Tests and Notes
+
+- Record [replication verification](../examples/replication/VERIFICATION.md) separately for the
+  seven bacterial chapters and human Top1 comparison. Tests check the timing and order of the
+  type IIA cuts, passage and resealing, as well as the Top1 nick, controlled swivel and resealing.
+- Verify SVG, WebP, GIF and MP4 playback in Chromium and Chrome. The invisible native LibreOffice
+  media service plays all nine MP4s. This does not claim continuous windowed Impress slideshow
+  playback.
+
 ### Decisions and Failures
 
-- The continuous fork animation took 24.7 MiB with lossless color. At quality 95,
-  the final WebP uses 17.8 MiB at 1280 x 640 and 20 fps.
+- The earlier 14-second fork version measured 24.7 MiB with lossless color and 17.8 MiB at
+  quality 95 at 1280 x 640 and 20 fps. The revised local 22-second full-size quality-95 WebP
+  measures 23.68 MiB and the current quality-90 README preview measures 9.22 MiB.
 - In the replication fork, a crossfade made the first and last captions overlap.
   Fade through transparency for replay. Keep SVG gradients outside the moving protein
   groups to reduce redraw work in Firefox. Delay the direction arrow until it fits.

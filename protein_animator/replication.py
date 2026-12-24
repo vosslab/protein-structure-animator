@@ -6,15 +6,16 @@ import math
 import pathlib
 
 import protein_animator.delivery as delivery
+import protein_animator.motion as motion
 import protein_animator.native as native
 import protein_animator.replication_proteins as replication_proteins
 import protein_animator.structures as structures
 import protein_animator.svg as svg
 
 FPS = 20
+WIDTH, HEIGHT = 1280, 640
 REPLAY_SECONDS = 1
-Protein = collections.abc.Callable[[str, float], str]
-Frame = collections.abc.Callable[[float, Protein], str]
+
 
 PITCH = 182
 CY, RADIUS = 290, 46
@@ -74,6 +75,10 @@ def enzyme(settings: pathlib.Path, binary: pathlib.Path, source: pathlib.Path, t
 	rotation = [angle + change * tilt for angle, change in zip(
 		pose.rotation, pose.tilt_delta, strict=True)]
 	rules = []
+	for chain, first, last, color in pose.accents:
+		selector = {'chain': {'id': chain}, 'kind': 'polymer', 'atom_name': 'CA',
+			'residue_range': {'start': first, 'end': last}}
+		rules.append({'selector': selector, 'color': color, 'radius': pose.radius, 'omit': False})
 	for chain, color in zip(pose.chains, pose.colors, strict=True):
 		selector = {'chain': {'id': chain}, 'kind': 'polymer', 'atom_name': 'CA'}
 		rules.append({'selector': selector, 'color': color, 'radius': pose.radius, 'omit': False})
@@ -86,6 +91,137 @@ def enzyme(settings: pathlib.Path, binary: pathlib.Path, source: pathlib.Path, t
 	return art
 
 
+class Protein:
+	"""Render and retain the native protein drawings for one replication chapter."""
+
+	def __init__(self, binary: pathlib.Path, output: pathlib.Path) -> None:
+		self.binary = binary
+		self.output = output
+		self.sources = {}
+		self.source_hashes = {}
+		self.drawings = {}
+		self.native_names = set()
+		self.pose_files = {}
+		self.pose_sources = {}
+		self.prepared_motions = {}
+		self.motion_samples = {}
+		self.current = {}
+		self.frame_index = -1
+
+	def begin_frame(self, frame_index: int) -> None:
+		"""Start collecting the native definitions used by one animation frame."""
+		self.frame_index = frame_index
+		self.current.clear()
+
+	def definitions(self) -> str:
+		"""Return the native definitions referenced by the current frame."""
+		art = ''.join(self.current.values())
+		return art
+
+	def verify(self) -> None:
+		"""Confirm that retained sources and generated native handoffs are unchanged."""
+		for code, source in self.sources.items():
+			if structures.original(code) != source or native.sha256(source) != self.source_hashes[code]:
+				raise ValueError(f'The input changed during frame rendering: {code}')
+		for name, sample in self.motion_samples.items():
+			filename = self.output / sample['filename']
+			if native.sha256(filename) != sample['sha256']:
+				raise ValueError(f'The native motion handoff changed during rendering: {name}')
+
+	def record(self) -> dict:
+		"""Return the pose and motion provenance for the chapter render record."""
+		record = {
+			'sources': self.source_hashes,
+			'poses': self.pose_sources,
+			'native_pose_files': self.pose_files,
+			'motions': {name: prepared.record for name, prepared in self.prepared_motions.items()},
+			'motion_samples': self.motion_samples,
+		}
+		return record
+
+	def __call__(self, pose_name: str, tilt: float = 1, *, progress: float | None = None) -> str:
+		"""Reference one static tilt or one normalized coordinate-motion sample."""
+		if not isinstance(tilt, (int, float)) or isinstance(tilt, bool) or not math.isfinite(tilt):
+			raise ValueError(f'Pose {pose_name} needs a finite tilt.')
+		if not 0 <= tilt <= 1:
+			raise ValueError(f'Pose {pose_name} tilt must be within [0, 1].')
+		pose = replication_proteins.POSES[pose_name]
+		if pose.motion is None:
+			if progress is not None:
+				raise ValueError(f'Static pose {pose_name} does not accept motion progress.')
+			return self._static(pose_name, pose, tilt)
+		if tilt != 1:
+			raise ValueError(f'Motion pose {pose_name} requires the default tilt.')
+		if not isinstance(progress, (int, float)) or isinstance(progress, bool):
+			raise ValueError(f'Motion pose {pose_name} requires explicit finite progress.')
+		if not math.isfinite(progress) or not 0 <= progress <= 1:
+			raise ValueError(f'Motion pose {pose_name} progress must be within [0, 1].')
+		return self._motion(pose_name, pose, round(progress, 6))
+
+	def _static(self, pose_name: str, pose: replication_proteins.Pose, tilt: float) -> str:
+		"""Return the cached native drawing for a static deposited pose."""
+		key = pose_name, tilt
+		if key not in self.drawings:
+			name = pose_name if tilt == 1 else f'{pose_name}-{len(self.drawings)}'
+			self._check_name(name)
+			settings = self.output / f'{name}.json'
+			drawing = enzyme(settings, self.binary, self._source(pose.code), tilt, pose)
+			self.drawings[key] = name, drawing
+			self.pose_files[name] = pose.code
+			self.pose_sources[pose_name] = pose.code
+		return self._reference(key)
+
+	def _motion(self, pose_name: str, pose: replication_proteins.Pose, progress: float) -> str:
+		"""Write and render one cached motion coordinate sample."""
+		key = pose_name, progress
+		if key not in self.drawings:
+			if pose_name not in self.prepared_motions:
+				start = self._source(pose.motion.start) if isinstance(pose.motion, motion.Pair) else None
+				self.prepared_motions[pose_name] = motion.prepare(
+					reference=self._source(pose.code), chains=pose.chains,
+					motion=pose.motion, start=start)
+			name = f'{pose_name}-{progress:.6f}'
+			self._check_name(name)
+			sample = self.output / f'{name}.cif'
+			self.prepared_motions[pose_name].write(sample, progress)
+			settings = self.output / f'{name}.json'
+			drawing = enzyme(settings, self.binary, sample, 1, pose)
+			self.drawings[key] = name, drawing
+			self.pose_sources[pose_name] = pose.code
+			self.motion_samples[name] = {'motion': pose_name, 'progress': progress,
+				'filename': sample.name, 'sha256': native.sha256(sample), 'frames': []}
+		name, _ = self.drawings[key]
+		frames = self.motion_samples[name]['frames']
+		if not frames or frames[-1] != self.frame_index:
+			frames.append(self.frame_index)
+		return self._reference(key)
+
+	def _source(self, code: str) -> pathlib.Path:
+		"""Resolve one motion endpoint and retain its source hash."""
+		if code not in self.sources:
+			source = structures.original(code)
+			self.sources[code] = source
+			self.source_hashes[code] = native.sha256(source)
+		source = self.sources[code]
+		return source
+
+	def _check_name(self, name: str) -> None:
+		"""Reserve a unique native definition and output stem."""
+		if name in self.native_names:
+			raise ValueError(f'Duplicate native pose name: {name}')
+		self.native_names.add(name)
+
+	def _reference(self, key: tuple[str, float]) -> str:
+		"""Register a cached native definition and return its SVG reference."""
+		name, drawing = self.drawings[key]
+		self.current[name] = drawing
+		art = f'<use xlink:href="#p{name}"/>'
+		return art
+
+
+Frame = collections.abc.Callable[[float, Protein], str]
+
+
 def label(text: str, x: float, y: float, size: int, color: str) -> str:
 	art = f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color}"'
 	art += f' stroke="white" stroke-width="6" paint-order="stroke">{text}</text>'
@@ -95,7 +231,7 @@ def label(text: str, x: float, y: float, size: int, color: str) -> str:
 def document(body: str, title: str, description: str, definitions: str = '') -> str:
 	"""Wrap an illustration in the fixed accessible classroom SVG canvas."""
 	art = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"'
-	art += ' width="1280" height="640" viewBox="0 0 1280 640" text-anchor="middle"'
+	art += f' width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" text-anchor="middle"'
 	art += ' font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="bold"'
 	art += ' stroke-linejoin="round"><title>' + title + '</title><desc>' + description + '</desc>'
 	art += '<defs>' + definitions + '</defs>' + body + '</svg>'
@@ -160,56 +296,25 @@ def build(binary: pathlib.Path, output: pathlib.Path, seconds: int, frame: Frame
 	frames = output / 'frames'
 	frames.mkdir(parents=True, exist_ok=True)
 	renderer = native.sha256(binary)
-	sources = {}
-	source_hashes = {}
 	samples = []
 	vector = {}
-	current = {}
 	still_scenes = {}
-
-	poses = {}
-	pose_files = {}
-	pose_sources = {}
-
-	def prepare_source(pose_name: str) -> replication_proteins.Pose:
-		"""Resolve and hash every input before its first use in a rendered frame."""
-		pose = replication_proteins.POSES[pose_name]
-		if pose.code not in sources:
-			source = structures.original(pose.code)
-			sources[pose.code] = source
-			source_hashes[pose.code] = native.sha256(source)
-		return pose
-
-	def protein(pose_name: str, tilt: float) -> str:
-		pose = prepare_source(pose_name)
-		# Distinct native files and SVG identifiers for each sampled orientation.
-		key = (pose_name, tilt)
-		if key not in poses:
-			name = pose_name if tilt == 1 else f'{pose_name}-{len(poses)}'
-			settings = output / f'{name}.json'
-			poses[key] = name, enzyme(settings, binary, sources[pose.code], tilt, pose)
-			pose_files[name] = pose.code
-			pose_sources[pose_name] = pose.code
-		name, drawing = poses[key]
-		current[name] = drawing
-		return f'<use xlink:href="#p{name}"/>'
+	protein = Protein(binary, output)
 
 	for i in range(count):
-		current.clear()
+		protein.begin_frame(i)
 		body = frame(i / FPS, protein)
 		if i % 2 == 0:
 			samples.append(body)
-			vector.update(current)
-		scene = document('<defs>' + ''.join(current.values()) + '</defs>' + body)
+			vector.update(protein.current)
+		scene = document('<defs>' + protein.definitions() + '</defs>' + body)
 		if i in stills:
 			still_scenes[stills[i]] = scene
 		svg.render(scene, frames / f'frame_{i:03d}.png')
 	if native.sha256(binary) != renderer:
 		raise ValueError('The renderer changed during frame rendering.')
-	for code, source in sources.items():
-		if structures.original(code) != source or native.sha256(source) != source_hashes[code]:
-			raise ValueError(f'The input changed during frame rendering: {code}')
-	collisions = set(still_scenes).intersection(f'{name}.svg' for name in pose_files)
+	protein.verify()
+	collisions = set(still_scenes).intersection(f'{name}.svg' for name in protein.native_names)
 	if collisions:
 		raise ValueError(f'Editable still would overwrite a native pose: {sorted(collisions)[0]}')
 	for name, scene in still_scenes.items():
@@ -217,7 +322,6 @@ def build(binary: pathlib.Path, output: pathlib.Path, seconds: int, frame: Frame
 	animation = svg.loop(list(vector.values()), samples, seconds, still // 2)
 	(output / 'animation.svg').write_text(document(animation))
 	delivery.encode(frames, count, FPS, poster_frame=still)
-	record = {'sources': source_hashes, 'poses': pose_sources, 'native_pose_files': pose_files,
-		'renderer': renderer, 'frames': count, 'fps': FPS, 'size': [1280, 640],
+	record = protein.record() | {'renderer': renderer, 'frames': count, 'fps': FPS, 'size': [WIDTH, HEIGHT],
 		'preview_frame': still, 'editable_stills': {name: index for index, name in stills.items()}}
 	(output / 'render.json').write_text(json.dumps(record, indent=2) + '\n')

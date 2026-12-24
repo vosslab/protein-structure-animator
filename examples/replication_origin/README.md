@@ -28,11 +28,13 @@ single-stranded DNA. Each DnaB tracks 5&prime; to 3&prime; on its lagging-strand
 template. The upper blue template carries the leftward helicase and the lower teal
 template carries the rightward one. The two DNA backbones remain continuous.
 
-[Structures of the helicase and loader](https://pmc.ncbi.nlm.nih.gov/articles/PMC6450724/)
-inform the open-ring illustration. The gate, strand entry, parental DNA and motion
-are drawn. The timing, spacing, protein counts and widening of the bubble are
-teaching choices. Fading the initiator clears the view. It does not specify when
-DnaA dissociates. The drawing omits origin bending, supercoiling, the details of
+[A helicase-loader study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6450724/), especially its
+Figure 6, supplies the two *E. coli* endpoint complexes used here. The adjacent gate,
+strand entry, parental DNA and their timing are drawn teaching staging. The interpolated
+coordinates do not establish the order of loading contacts, a strand-threading pathway,
+steric validity between endpoints or a molecular rate. Spacing, protein counts and bubble
+widening are also teaching choices. Fading the initiator clears the view; it does not
+specify when DnaA dissociates. The drawing omits origin bending, supercoiling, details of
 loader contacts, nucleotide chemistry, SSB, primase and DNA synthesis.
 [Loading mechanisms vary among bacteria](https://journals.asm.org/doi/10.1128/jb.00487-22).
 
@@ -45,17 +47,23 @@ uses assembly 1 of each entry. The camera, scales and transitions are staged.
   *Aquifex aeolicus* DnaA tetramer bound to single-stranded DNA. Chains A-D stand
   in for the initiator at the *E. coli* origin. The illustration omits DNA chain E,
   the ATP analog, magnesium and water. The deposit does not show duplex opening.
-- **Helicase and loader.** The close-up dissolves from the *E. coli* complex
-  [without DNA](https://www.rcsb.org/structure/6QEL) to the
-  [DNA-bound complex](https://www.rcsb.org/structure/6QEM). Chains A-F show gold
-  DnaB and G-L show coral DnaC. The rendering omits nucleotides, magnesium and
-  the DNA in 6QEM chain M. The diagram on the right isolates one strand.
+- **Helicase and loader.** The close-up uses the *E. coli* complex
+  [without DNA](https://www.rcsb.org/structure/6QEL) and the
+  [DNA-bound complex](https://www.rcsb.org/structure/6QEM). Chains A-F are gold
+  DnaB and G-L are coral DnaC. The registered endpoint interpolation begins only
+  after the teal strand has entered the adjacent authored gate (8.1-10.0 s). It
+  matches 4,062 polymer C-alpha sites from the 4,092 selected 6QEL and 4,104
+  selected 6QEM sites, using author chain, `label_seq_id`, and component identity.
+  Proper registration uses 2,290 anchors: A-E residues 181-468 and G-K residues
+  45-220. Their registration RMSD is 6.956337 A. Domain-aware interpolation splits
+  A-F at residue 170. The rendering omits nucleotides, magnesium and 6QEM DNA chain
+  M. The diagram on the right isolates one strand.
 
-Both final gold proteins reuse the same Rust SVG projection of [4ESV](https://www.rcsb.org/structure/4ESV),
-a DnaB hexamer from *Geobacillus stearothermophilus*. The upper copy rotates 180 degrees
-in the picture plane. See the [fork selections and omissions](../replication_fork/README.md#where-the-shapes-come-from).
-The change of species illustrates the move from loading to unwinding. No measured
-trajectory connects these structures.
+At release, the two departing copies use registered static subsets of 6QEM: A-F
+(2,670 C-alpha sites) and G-L (1,434 sites). Their withdrawal and opacity are authored.
+[4ESV](https://www.rcsb.org/structure/4ESV) first appears in the next, fork chapter;
+it is not a continuation of the 6QEL-to-6QEM coordinate motion. See the
+[fork selections and omissions](../replication_fork/README.md#where-the-shapes-come-from).
 
 ## Rebuild
 
@@ -71,8 +79,11 @@ source source_me.sh && python3 builders/build_replication_origin.py --illustrate
 The [builder](../../builders/build_replication_origin.py) writes to
 `output/replication_origin/`. Open `animation.svg` in a browser or edit the
 ten-second view in `loading.svg`. Use `animation.mp4` for slides. The folder also
-contains `animation.webp`, `animation.gif`, `poster.webp`, PNG frames, the native
-settings and SVG files for each protein pose and the source and renderer hashes in `render.json`.
+contains `animation.webp`, `animation.gif`, `poster.webp`, PNG frames, native SVG
+and JSON settings for static poses, and `render.json` with source, renderer and motion
+records. Each requested interpolation progress is retained as
+`helicase_load-<progress>.cif`, with matching `.json` settings and `.svg` drawing;
+the record identifies its source hash, normalized progress and frames that use it.
 
 ## Two-minute sketch check
 
@@ -85,16 +96,23 @@ compare with a partner for 45 seconds, then spend 30 seconds revising.
 rings. The bubble cannot expand by DnaB movement. If a drawing cuts the DNA to
 admit a ring, replay the loading step and ask which structure opens.
 
-## Initial structural checks
+## Structural and teaching record
 
 - **Source selection.** The [input manifest](../showcase/inputs.sha256) identifies
   the original coordinates. 3R8F, 6QEL and 6QEM contribute 1,276, 4,092 and 4,104
   alpha carbons. The entries list 20, 204 and 202 unobserved or zero-occupancy
   residues respectively. Missing regions remain absent.
+- **Motion provenance.** The 6QEL-to-6QEM pair is an experimental-endpoint
+  interpolation, not an open-ring measurement or a molecular trajectory. Its selected
+  sites, omissions, anchors, group split, proper-registration determinant and RMSD are
+  recorded in `render.json`; every interpolated CA-only CIF is paired with native JSON
+  and SVG output.
 - **Projection.** Every visible sphere center in the four native views matched a
   projected alpha carbon within 0.001 SVG unit. All rotations had determinant +1.
 - **Appearance.** The initial review included the initiator, the gap around the teal
   strand, the two departing helicases and the transition to the right-hand fork.
 
-The [seven-step teaching guide](../replication/README.md) carries the current series
-context and delivery instructions.
+The series [VERIFICATION.md](../replication/VERIFICATION.md) separates coordinate,
+visual, encoded-media, playback and sampled-reproduction evidence. The
+[seven-step teaching guide](../replication/README.md) carries the current series context
+and delivery instructions.

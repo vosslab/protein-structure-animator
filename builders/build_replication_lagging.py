@@ -20,21 +20,23 @@ GRID = 22
 
 @dataclasses.dataclass(frozen=True)
 class Cycle:
-	"""Timing and endpoints for one RNA-primed lagging-strand fragment."""
+	"""Timing and endpoints for one RNA-primed lagging-strand fragment cycle."""
 
 	primer_right: float
 	primer_width: float
 	dna_width: float
 	prime_start: float
 	prime_finish: float
-	polymerase_start: float
-	polymerase_finish: float
-	dna_start: float
+	arrival_start: float
+	arrival_finish: float
+	engage_finish: float
 	dna_finish: float
+	release_finish: float
+	exit_finish: float
 
 
-FIRST = Cycle(430, 80, 240, .7, 2.25, 2.30, 5.75, 2.65, 5.25)
-SECOND = Cycle(770, 80, 236, 6.05, 7.35, 7.40, 10.7, 7.75, 10.35)
+FIRST = Cycle(430, 80, 240, .55, 1.90, 1.95, 2.25, 3.15, 5.20, 5.90, 6.20)
+SECOND = Cycle(770, 80, 236, 6.25, 7.60, 7.65, 7.95, 8.85, 10.90, 11.60, 11.90)
 # The two fragment ends are adjacent bases, with the nick centered between them.
 NICK_LEFT = FIRST.primer_right
 NICK_RIGHT = SECOND.primer_right - SECOND.primer_width - SECOND.dna_width
@@ -48,18 +50,23 @@ def fork_x(t: float) -> float:
 
 
 #============================================
-def cycle_state(t: float, cycle: Cycle) -> tuple[float, float, float, float]:
-	"""Return primer 3-prime end, DNA 3-prime end, and protein visibility."""
+def cycle_state(t: float, cycle: Cycle) -> tuple[float, float, float, float, float, float]:
+	"""Return one cycle's ends, protein opacity, arrival, and endpoint progress."""
 	# The active site reaches the template before it starts making the RNA.
 	primer_start = cycle.prime_start + .6
 	primer_left = cycle.primer_right - cycle.primer_width * rep.ease(
 		t, primer_start, cycle.prime_finish)
-	dna_left = primer_left - cycle.dna_width * rep.ease(t, cycle.dna_start, cycle.dna_finish)
+	dna_left = primer_left - cycle.dna_width * rep.ease(t, cycle.engage_finish, cycle.dna_finish)
 	primase = rep.ease(t, cycle.prime_start, cycle.prime_start + .6)
-	primase *= 1 - rep.ease(t, cycle.prime_finish, cycle.prime_finish + .55)
-	polymerase = rep.ease(t, cycle.polymerase_start, cycle.dna_start)
-	polymerase *= 1 - rep.ease(t, cycle.dna_finish, cycle.polymerase_finish)
-	return primer_left, dna_left, primase, polymerase
+	# DnaG clears the primer before Pol III begins its approach, so the handoff
+	# never leaves two translucent enzymes on the same small teaching site.
+	primase *= 1 - rep.ease(t, cycle.prime_finish, cycle.arrival_start)
+	arrival = rep.ease(t, cycle.arrival_start, cycle.arrival_finish)
+	polymerase = arrival * (1 - rep.ease(t, cycle.exit_finish - .3, cycle.exit_finish))
+	engaging = rep.ease(t, cycle.arrival_finish, cycle.engage_finish)
+	releasing = rep.ease(t, cycle.dna_finish, cycle.release_finish)
+	endpoint = engaging * (1 - releasing)
+	return primer_left, dna_left, primase, polymerase, arrival, endpoint
 
 
 #============================================
@@ -106,29 +113,47 @@ def template_and_leading(t: float, protein: rep.Protein) -> str:
 
 #============================================
 def fragment(t: float, protein: rep.Protein, cycle: Cycle) -> str:
-	"""Stage primase, one Pol III, and its fragment from one shared definition."""
-	primer_left, dna_left, primase, polymerase = cycle_state(t, cycle)
+	"""Stage primase and one complete illustrative Pol III cycle."""
+	primer_left, dna_left, primase, polymerase, arrival, endpoint = cycle_state(t, cycle)
 	primer_start = cycle.prime_start + .6
 	art = ''
-	if t >= primer_start and primer_left < cycle.primer_right - 2:
+	# The red primer remains part of its completed Okazaki fragment.  The contact
+	# cue and its 3-prime label end when Pol III arrives, not the molecule itself.
+	primer_drawn = primer_left < cycle.primer_right
+	if primer_drawn:
 		art += syn.strand(primer_left, cycle.primer_right, LAGGING, syn.RNA, 1, phase=GRID)
-	if t >= cycle.dna_start:
+	if t >= cycle.engage_finish:
 		art += syn.strand(dna_left, primer_left, LAGGING, syn.DNA, 1, phase=GRID)
 	land = rep.ease(t, cycle.prime_start, primer_start)
 	if primase > 0:
 		# DnaG approaches the exposed lagging template from below, leaving the
 		# leading strand unobscured until its active site reaches the RNA 3-prime end.
-		art += rep.place(protein('primase', 1), primer_left, LAGGING + 112 * (1 - land),
+		art += rep.place(protein('primase', land), primer_left, LAGGING + 112 * (1 - land),
 			.78, 0, primase)
-	if land > 0 and primer_left < cycle.primer_right - 2:
+	if t < cycle.arrival_start and land > 0 and primer_drawn:
 		art += contact_window(primer_left, cycle.primer_right - primer_left, primase, syn.RNA)
+		# The primer's usable terminus remains visible above its bound enzyme.
+		art += syn.end(primer_left, LAGGING - 44, 3, syn.RNA[0])
 	if polymerase > 0:
-		art += rep.place(protein('pol3', 1), dna_left, LAGGING, .84, 180, polymerase)
-		if t >= cycle.dna_start:
+		# 5FKU begins DNA-free at the same primer-phosphate pivot as 5FKV.
+		# Its registered endpoint interpolation becomes fully visible before the
+		# drawn DNA grows; reversing it only stages release, not a measured path.
+		# Keep the large Pol III drawing below the lagging strand while it enters
+		# and leaves. The modest diagonal keeps its opaque bounds above the caption
+		# and clear of DnaB at the fork.
+		departure = rep.ease(t, cycle.release_finish, cycle.exit_finish)
+		transit = 1 - arrival + departure
+		protein_x = dna_left + 92 * transit
+		protein_y = LAGGING + 84 * transit
+		art += rep.place(protein('pol3_cycle', progress=endpoint), protein_x, protein_y,
+			.84, 180, polymerase)
+		# The bound interval is the only interval that communicates DNA growth.
+		synthesizing = cycle.engage_finish <= t < cycle.dna_finish
+		if synthesizing:
 			art += contact_window(dna_left, primer_left - dna_left, polymerase, syn.DNA)
 			art += syn.growth(dna_left, LAGGING, -1)
-		art += f'<g opacity="{polymerase:.3f}">'
-		art += syn.arrow(dna_left + 95, dna_left + 18, 277, syn.DNA[0]) + '</g>'
+			art += f'<g opacity="{polymerase:.3f}">'
+			art += syn.arrow(dna_left + 95, dna_left + 18, 277, syn.DNA[0]) + '</g>'
 	return art
 
 
@@ -139,11 +164,15 @@ def polarity(t: float) -> str:
 		return ''
 	art = syn.end(56, UPPER - 12, 3, syn.BLUE[0])
 	art += syn.end(56, LOWER + 45, 5, syn.TEAL[0])
-	if t >= 10.45:
-		art += '<path d="M104 500v21h676v-21" fill="none" stroke="white" stroke-width="10"/>'
-		art += '<path d="M104 500v21h676v-21" fill="none" stroke="#38236f" stroke-width="4"/>'
-		art += rep.label('Two Okazaki fragments', 442, 560, 31, syn.INK)
+	if t >= SECOND.exit_finish:
+		art += '<path d="M104 500v21h666v-21" fill="none" stroke="white" stroke-width="10"/>'
+		art += '<path d="M104 500v21h666v-21" fill="none" stroke="#38236f" stroke-width="4"/>'
+		art += rep.label('Two Okazaki fragments', 437, 560, 31, syn.INK)
 		middle = (NICK_LEFT + NICK_RIGHT) / 2
+		# A narrow interruption across the daughter strand keeps the final nick
+		# visible before the gold callout identifies it.
+		art += f'<path d="M{middle:.1f} {LAGGING - 14:.1f}V{LAGGING + 14:.1f}" '
+		art += 'fill="none" stroke="white" stroke-width="12" stroke-linecap="round"/>'
 		art += f'<circle cx="{middle:.1f}" cy="{LAGGING:.1f}" r="5" fill="#f0bd47" '
 		art += 'stroke="white" stroke-width="5"/><circle '
 		art += f'cx="{middle:.1f}" cy="{LAGGING:.1f}" r="5" fill="none" '
@@ -159,11 +188,15 @@ def scene(t: float, protein: rep.Protein) -> str:
 	art += fragment(t, protein, SECOND)
 	art += polarity(t) + '</g>'
 	cues = [(0, 'One fork makes two new strands.'),
-		(.8, 'Primase makes an RNA primer.'),
-		(2.7, 'Pol III extends it 5&#8242; to 3&#8242;.'),
-		(6.1, 'Fork motion exposes another primer site.'),
-		(7.8, 'Pol III makes the next fragment away from the fork.'),
-		(10.5, 'One nick remains between two fragments.')]
+		(.7, 'Primase makes an RNA primer.'),
+		(2.0, 'Pol III arrives and engages the beta clamp.'),
+		(3.2, 'Pol III extends the primer 5&#8242; to 3&#8242;.'),
+		(5.2, 'Pol III lets go of this fragment.'),
+		(6.3, 'Fork motion exposes another primer site.'),
+		(7.7, 'Pol III arrives and engages the next beta clamp.'),
+		(8.9, 'Pol III makes the next fragment away from the fork.'),
+		(10.9, 'Pol III lets go of this fragment.'),
+		(11.8, 'One nick remains between two fragments.')]
 	art += rep.caption(t, cues)
 	return art
 
@@ -179,8 +212,11 @@ def frame(t: float, protein: rep.Protein) -> str:
 def document(body: str) -> str:
 	"""Provide a concise accessible description for the standalone animation."""
 	art = rep.document(body, 'Lagging-strand synthesis at a bacterial replication fork',
-		'Loaded helicase opens a moving fork. Primase and one recycling DNA polymerase III '
-		'make two RNA-primed Okazaki fragments away from the fork.')
+		'Loaded helicase opens a moving fork. Primase and one DNA polymerase III make two '
+		'RNA-primed Okazaki fragments away from the fork. The lagging polymerase uses an '
+		'illustrative registered interpolation from DNA-free 5FKU to DNA-bound 5FKV, then '
+		'reverses for release; it does not show a measured pathway, rates, or attached DNA '
+		'in the apo structure.')
 	return art
 
 
@@ -188,7 +224,9 @@ def document(body: str) -> str:
 def build(binary: pathlib.Path) -> None:
 	"""Render one scene definition as editable SVG and classroom delivery media."""
 	still = 9 * rep.FPS
-	stills = {still: 'second_cycle.svg', 11 * rep.FPS: 'fragments.svg'}
+	stills = {int(2.7 * rep.FPS): 'engaging_first.svg',
+		int(5.5 * rep.FPS): 'releasing_first.svg', still: 'second_cycle.svg',
+		11 * rep.FPS: 'fragments.svg'}
 	rep.build(binary, OUT, SECONDS, frame, document, stills, 'second_cycle.svg')
 
 

@@ -1,6 +1,6 @@
 # Opening a DNA replication fork
 
-[Watch the 14-second loop](../../docs/screenshots/replication_fork_demo.webp) or
+[Watch the 22-second loop](../../docs/screenshots/replication_fork_demo.webp) or
 [open the builder](../../builders/build_replication_fork.py).
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
@@ -13,17 +13,20 @@ continues from this fork through priming, synthesis and chromosome separation.
 
 ## What to watch
 
-First compare the wide major groove with the narrow minor groove.
-Where do the strands separate? Follow a turn of DNA ahead of the fork.
-What happens to its width when the purple enzyme grips both strands?
+First compare the wide major groove with the narrow minor groove. Hold at eight seconds
+for both enzymes. The overview uses 4ESV and 6RKS with schematic DNA; the close-up makes
+the purple gyrase mechanism legible.
+Suggested user pause times are 10.1, 12.3 and 15.1 seconds for breaks, passage and resealing.
 
 | Time | Follow the DNA |
 | --- | --- |
-| 0-2.5 s | All visible DNA stays paired as gold helicase reaches the left edge. |
-| 2.5-6 s | Helicase separates the strands. The bracket narrows as the turns crowd together. |
-| 6-8 s | Purple topoisomerase grips the paired DNA ahead. Look for both strands in the cutaway. |
-| 8-11 s | The bracket widens toward the dashed mark for the original width. Helicase keeps moving. |
-| 11-14 s | The spacing holds as the fork advances. The scene fades for replay. |
+| 0-2.5 s | All 51 samples show paired DNA. |
+| 2.5-7.5 s | DnaB opens the fork and crowds the turns ahead. Gyrase lands by 7.5 s. |
+| 8 s | Both enzymes hold in the poster pose. |
+| 10.1 s | Pause for the four-base staggered breaks. |
+| 12.3 s | Pause as an intact duplex segment passes through the gate. |
+| 15.1 s | Pause after both backbones reseal. |
+| 16-20.5 s | The overview returns and the crowded turns relax. |
 
 ## How the enzymes cooperate
 
@@ -34,7 +37,7 @@ template and travels 5&prime; to 3&prime;. The upper blue strand runs the other 
 The purple enzyme is DNA gyrase, a bacterial type II topoisomerase.
 
 **Opening the origin.** Negative supercoiling helps the strands separate at the origin.
-In *E. coli*, DnaA opens a short region and DnaC helps load DnaB onto exposed DNA.
+In *E. coli*, DnaA opens a short AT-rich region and DnaC helps load DnaB onto exposed DNA.
 The clip starts downstream of that opening. The gold enzyme enters the picture
 already loaded. Its entrance represents arrival at the visible DNA segment.
 The origin, loading proteins and opposite fork are offscreen. See
@@ -49,9 +52,24 @@ showed that topoisomerase IV can also support fork movement in *E. coli*.
 
 **What the timing means.** [Live-cell imaging](https://pmc.ncbi.nlm.nih.gov/articles/PMC6326794/)
 found gyrase enriched near active forks. The study measured proximity and binding
-duration. It did not establish synchronized loading with helicase. The staged delay gives
-students time to see extra twist build up before relief begins. One purple protein
-stands in for the activity of several gyrase molecules.
+duration. The staged delay gives students time to see extra twist build up before relief begins.
+One purple protein stands in for the activity of several gyrase molecules.
+
+**Reading the gate.** Gyrase is a type IIA topoisomerase. The close-up begins from the
+deposited purple 6RKS AB/CD core and uses authored DNA. It opens that core with a rigid
+hinge around a chosen exit-side anchor: AB rotates -13.5 degrees and CD +13.5 degrees.
+This is an explanatory opening, not a deposited open conformer or a measured pathway.
+The film cuts to the close-up before this opening begins and reseals the gate before
+unwinding resumes. It shows reversible four-base staggered breaks in both backbones. The
+upper blue strand runs 3&#8242; left to 5&#8242; right. The lower teal strand runs 5&#8242; left to
+3&#8242; right. The new 5&#8242; end of the upper strand is on the left fragment. The new 5&#8242; end
+of the lower strand is on the right fragment. The enzyme holds those two ends through its
+active-site tyrosines. An intact segment of the same DNA molecule passes through the
+transient gate. Both backbones reseal before the film returns to twist relief.
+[Gyrase structural work](https://pmc.ncbi.nlm.nih.gov/articles/PMC1347280/) and
+[strand-passage work](https://pmc.ncbi.nlm.nih.gov/articles/PMC17530/) support the mechanism.
+The [human Top1 companion](../replication/TYPE_IB.md) separately shows one nick, swivel and
+resealing.
 
 **Reading the grooves.** The two backbones of [B-DNA](https://pmc.ncbi.nlm.nih.gov/articles/PMC8465297/)
 leave unequal gaps around the helix. The opening marks span the wider and narrower
@@ -63,8 +81,8 @@ The marks fade before unwinding begins.
 writhe, where the whole duplex coils around itself. The diagram exaggerates only
 the twist. The bracket measures the drawn spacing of one turn. It cannot give the
 supercoiling density or the duration of an enzyme cycle. See [DNA topology and topoisomerases](https://pmc.ncbi.nlm.nih.gov/articles/PMC5418509/).
-The drawing omits DNA wrapping, cleavage, strand passage, resealing, single-strand
-binding proteins and DNA synthesis.
+The drawing omits DNA wrapping, single-strand binding proteins and DNA synthesis. The gate,
+cuts, passage and resealing are explanatory staging around one deposited protein pose.
 
 ## Rebuild
 
@@ -85,13 +103,18 @@ Find the following in `output/replication_fork/`.
 | --- | --- |
 | `animation.svg` | Self-contained browser animation at 10 fps with a still fallback |
 | `grooves.svg` | Editable opening view with both grooves labeled |
-| `fork.svg` | Editable drawing of both enzymes at eight seconds |
+| `fork.svg` | Editable overview of both enzymes held at eight seconds and selected for the poster |
+| `gyrase_breaks.svg` | Editable close-up with both staggered backbone breaks visible |
+| `gyrase_passage.svg` | Editable close-up with intact duplex passage through the gate |
+| `gyrase_resealed.svg` | Editable close-up after both backbones reseal |
 | `animation.mp4` | H.264 video on white at 20 fps for a slide |
 | `animation.webp`, `animation.gif` | Transparent quality-95 WebP and white-background GIF |
-| `poster.webp` | The opening frame before either enzyme arrives |
+| `poster.webp` | The selected `fork.svg` teaching pose at eight seconds |
 | `4ESV.svg`, `6RKS.svg` | Editable helicase and gyrase drawings in their bound orientations |
 | `4ESV.json`, `6RKS.json` | Native settings for the two bound poses |
-| `render.json`, `frames/` | Source and renderer hashes, timing and the 280 transparent frames |
+| `gyrase_gate-<progress>.cif` | CA-only 6RKS coordinates for each authored hinge progress |
+| `gyrase_gate-<progress>.json`, `.svg` | Native settings and editable drawing for that same progress |
+| `render.json`, `frames/` | Source and renderer hashes, motion record, timing and the 440 transparent frames |
 
 ## Where the shapes come from
 
@@ -110,16 +133,17 @@ paths are independent illustration choices. No measured trajectory connects them
   Assembly 1 supplies GyrA chains A and C and GyrB chains B and D. The central sugars
   of DNA fragments E-H locate the binding site. The diagram omits the fragments and
   drug. Only the modeled core appears. Neither protein has missing regions filled in.
+  The close-up's AB/CD hinge is authored around an exit-side anchor; 6RKS does not
+  provide an experimental open-gate endpoint.
 
 The [SVG library](../../protein_animator/svg.py) places the projected binding sites
 on a 1280 x 640 canvas. The builder draws a right-handed helix with one continuous
-path per backbone, changes which strand passes in front and leaves the duplex to the
-right of the binding region fixed. The diagram uses screen units. Labels show polarity along the
-displayed segment. The camera moves in on helicase, then pulls back for gyrase.
-The duplex narrows near gyrase. Once the core docks at 7.5 seconds, two cutaways
-reveal the strands under a central bridge. These windows are an illustration aid.
+path per backbone in the overview. The close-up adds the staged type IIA gate, with a
+continuous transported duplex segment. The diagram uses screen units. Labels show polarity
+along the displayed segment. The camera holds the overview at eight seconds, moves into the
+gyrase mechanism from eight through sixteen seconds, then returns to the relaxed overview.
 
-## Initial structural checks
+## Evidence and limits
 
 - **Source selection.** Both records report unmutated proteins. The six DnaB chains
   supply 2,552 alpha carbons. The four gyrase chains supply 1,416. The deposits list
@@ -128,10 +152,17 @@ reveal the strands under a central bridge. These windows are an illustration aid
   against the original coordinates with hidden disks retained for this check.
   Differences were under 0.001 SVG unit after rounding. Both camera rotations have
   determinant +1. All visible circles in the editable still mapped back to their chains.
-- **Appearance.** Checked the labeled grooves at the paired start, helicase contact, cutaway and relief.
-  One turn spans 182 drawing units at rest, about 123 at peak compression and 182
-  after relief. The bracket measures the drawn helix outside the cutaway.
-- **Timing.** All 51 samples through 2.5 seconds have identical DNA geometry.
+- **Motion provenance.** `fork.svg` is the 8.0-second poster pose. The film cuts before
+  the authored 6RKS hinge opens and returns only after resealing. Suggested user pause times
+  are 10.1 seconds for breaks, 12.3 seconds for passage and 15.1 seconds for resealing.
+  `render.json` records the fixed pivot, axis, signed rotations and every per-progress CIF,
+  JSON and SVG handoff. These files document a reproducible illustration, not an open
+  gyrase conformer or kinetic measurement.
+
+The series [VERIFICATION.md](../replication/VERIFICATION.md) records coordinate, visual,
+encoded-media, playback and sampled-reproduction evidence. Its
+[browser and native-media results](../replication/VERIFICATION.md#applications) supplement that
+record. Uninterrupted windowed Impress playback remains unverified.
 
 The [seven-step teaching guide](../replication/README.md) carries the current series
 context and delivery instructions.

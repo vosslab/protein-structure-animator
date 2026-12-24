@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the seven bacterial DNA replication chapters in sequence."""
+"""Render seven bacterial DNA replication chapters and a human Top1 companion."""
 
 import json
 import pathlib
@@ -20,6 +20,12 @@ CLIPS = (
 	('maturation', 'Replacing primers and sealing nicks'),
 	('termination', 'Converging forks and separating chromosomes'),
 )
+
+COMPANIONS = (
+	('top1', 'Human Top1 nick-and-relaxation comparison'),
+)
+
+ANIMATIONS = CLIPS + COMPANIONS
 
 
 #============================================
@@ -109,7 +115,7 @@ def continuous_frames(schedule: list[tuple[str, str, int, int]], fps: int,
 def encode_continuous(frames: pathlib.Path, count: int, fps: int, starts: list[float],
 	metadata: pathlib.Path, target: pathlib.Path) -> None:
 	"""Encode transparent source frames over white as a chaptered classroom MP4."""
-	width, height = 1280, 640
+	width, height = replication.WIDTH, replication.HEIGHT
 	force_keyframes = ','.join(f'{start:.3f}' for start in starts)
 	command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-framerate', str(fps),
 		'-i', str(frames / 'frame_%04d.png'), '-f', 'lavfi', '-i',
@@ -147,7 +153,7 @@ def combine() -> pathlib.Path:
 #============================================
 def render(binary: pathlib.Path) -> pathlib.Path:
 	"""Run every chapter from a fresh process before combining its delivery media."""
-	for name, _ in CLIPS:
+	for name, _ in ANIMATIONS:
 		builder = native.ROOT / 'builders' / f'build_replication_{name}.py'
 		if not builder.is_file():
 			raise ValueError(f'Missing replication chapter builder: {builder}')

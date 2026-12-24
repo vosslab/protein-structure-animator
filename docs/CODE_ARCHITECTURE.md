@@ -67,21 +67,44 @@ Myoglobin, crambin and triose phosphate isomerase use the same method.
 
 ## Composing the replication animations
 
-The seven builders in [builders/](../builders/) stage origin, fork, priming, leading,
-lagging, maturation and termination. Each owns its lesson sequence and selects editable stills.
+The seven bacterial builders in [builders/](../builders/) stage origin, fork, priming, leading,
+lagging, maturation and termination. [type_ii_gate.py](../protein_animator/type_ii_gate.py)
+draws staggered cuts in both DNA backbones, keeps bases on their moving fragments, passes a
+duplex through the cuts and reseals them for both *E. coli* gyrase and Topo IV.
+[gyrase.py](../protein_animator/gyrase.py) supplies the fork's eight-second cutaway before its
+overview shows strain relaxation. The termination builder maps that shared gate motion onto its
+shorter local time. The separate
+[build_replication_top1.py](../builders/build_replication_top1.py) companion stages a human
+type IB nick, controlled swivel and resealing from 1A31. Each builder owns its lesson sequence
+and selects editable stills.
 [replication_proteins.py](../protein_animator/replication_proteins.py) maps a short role name to
 reviewed author chains, an optional asymmetric-unit choice, colors, pivot and camera. This keeps a
 reused protein registered consistently without merging the lessons into one builder.
 
+[motion_sites.py](../protein_animator/motion_sites.py) selects first-model polymer C-alpha sites,
+resolves alternate conformers and matches paired deposits by author chain, label sequence ID and
+component ID. [motion.py](../protein_animator/motion.py) uses declared anchors for proper Kabsch
+registration and prepares either paired endpoints or an authored hinge. For a pair,
+[morph.py](../protein_animator/morph.py) interpolates per-chain or declared domain rotations, then
+relaxes adjacent distances and new short contacts. The catalog contains five pairs: 4MZ9 to 1EYG,
+8VAL to 8VAQ, 6QEL to 6QEM, 5FKU to 5FKV and 8OO6 to 8OOY. Its three authored hinges are human
+Top1 1A31, gyrase 6RKS and Topo IV 4I3H. Intermediate pair coordinates and hinge timing remain
+illustrative rather than measured trajectories.
+
 [synthesis.py](../protein_animator/synthesis.py) draws directional DNA and RNA rails, termini,
 growth marks and the moving fork. [replication.py](../protein_animator/replication.py) places the
-native SVG poses, composes 20 fps PNG frames, writes the 10 fps vector loop and records source,
-renderer, role and concrete-pose provenance in `render.json`. It blocks editable still names that
-would overwrite a native pose and gives the selected still to the SVG fallback and README preview.
+native SVG poses, uses shared WIDTH and HEIGHT for a 1280 by 640 canvas and shared FPS of 20 for
+PNG frames and the bacterial film, writes the 10 fps vector loop and records source, renderer,
+role and concrete-pose provenance in `render.json`. It also writes immutable-input-derived,
+CA-only `.cif` samples for coordinate motion and records each sample's hash and frame use there.
+It blocks editable still names that would overwrite a native pose and gives the selected still to
+the SVG fallback and README preview.
 
-[examples/replication/render.py](../examples/replication/render.py) launches all seven builders in
-fresh Python processes. It creates the 104-second chaptered MP4 from the PNG sequences, holding each
-completed scene through the loop replay second before the cut to the following chapter.
+[examples/replication/render.py](../examples/replication/render.py) launches the seven bacterial
+`CLIPS` and the type IB `COMPANIONS` serially in fresh Python processes. It creates the
+112-second, 2,240-frame chaptered MP4 from the bacterial PNG sequences, holding each completed
+scene through the loop replay second before the cut to the following chapter. The 18-second,
+360-frame type IB companion remains outside that film.
 
 ## Other animation paths
 
@@ -106,8 +129,8 @@ frames. These checks address different questions from a visual inspection or sli
 
 The [showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
 records structural selections, visual corrections, decoding, browser and Impress playback
-and a complete rebuild. The [fork verification](../examples/replication_fork/README.md#verification-on-2026-12-23)
-also covers SVG projections and vector playback. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
+and a complete rebuild. The [replication series verification](../examples/replication/VERIFICATION.md)
+records the series evidence. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
 for the evidence to collect when adapting a builder.
 
 ## Extension points

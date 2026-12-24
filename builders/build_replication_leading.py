@@ -18,22 +18,32 @@ PRIMER_START, JUNCTION = 238, 490
 
 
 #============================================
-def clamp_ring(x: float, y: float, closed: float) -> str:
-	"""Draw the authored beta ring, leaving a readable gate when it is open."""
-	radius = 84
-	gap = 70 * (1 - closed)
-	visible = math.tau * radius - gap
-	art = '<g>'
-	art += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius}" fill="none"'
-	art += ' stroke="white" stroke-width="35"/>'
-	art += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius}" fill="none"'
-	art += ' stroke="#71380a" stroke-width="27" stroke-linecap="round"'
-	art += f' stroke-dasharray="{visible:.2f} {gap:.2f}" transform="rotate(-90 {x:.1f} {y:.1f})"/>'
-	art += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{radius}" fill="none"'
-	art += ' stroke="#f5b52e" stroke-width="20" stroke-linecap="round"'
-	art += f' stroke-dasharray="{visible:.2f} {gap:.2f}" transform="rotate(-90 {x:.1f} {y:.1f})"/>'
-	art += '</g>'
-	return art
+def clamp_half(path: str, dark: str, light: str) -> str:
+	"""Draw one editable clamp half with a classroom-scale edge and highlight."""
+	art = '<g fill="none" stroke-linecap="round">'
+	art += f'<path d="{path}" stroke="white" stroke-width="39"/>'
+	art += f'<path d="{path}" stroke="{dark}" stroke-width="30"/>'
+	art += f'<path d="{path}" stroke="{light}" stroke-width="20"/>'
+	return art + '</g>'
+
+
+#============================================
+def clamp_gate(x: float, y: float, closed: float) -> tuple[str, str]:
+	"""Return the gold back half and orange foreground half of the clamp gate."""
+	radius = 110
+	# The endpoints start 45 degrees to either side of the top opening and meet at
+	# one bottom hinge.  They converge at the top when the authored gate closes.
+	angle = math.radians(45 * (1 - closed))
+	left_x = x - radius * math.sin(angle)
+	left_y = y - radius * math.cos(angle)
+	right_x = x + radius * math.sin(angle)
+	right_y = y - radius * math.cos(angle)
+	hinge_y = y + radius
+	left_path = f'M{left_x:.1f} {left_y:.1f}A{radius} {radius} 0 0 0 {x:.1f} {hinge_y:.1f}'
+	right_path = f'M{x:.1f} {hinge_y:.1f}A{radius} {radius} 0 0 0 {right_x:.1f} {right_y:.1f}'
+	back = clamp_half(left_path, '#7a5a05', '#f4ca3f')
+	front = clamp_half(right_path, '#a64010', '#f07b32')
+	return back, front
 
 
 #============================================
@@ -43,17 +53,10 @@ def growth_tip(t: float) -> float:
 
 
 #============================================
-def substrate_alpha(t: float) -> float:
-	"""Crossfade one consistent leading-strand substrate between teaching views."""
-	return 1 - rep.ease(t, 1.35, 1.8) + rep.ease(t, 6.05, 6.55)
-
-
-#============================================
 def leading_dna(t: float) -> str:
 	"""Keep the primer junction fixed while its 3-prime DNA end advances rightward."""
 	end = growth_tip(t)
-	alpha = substrate_alpha(t)
-	art = f'<g opacity="{alpha:.3f}">'
+	art = '<g>'
 	art += syn.strand(LEFT, RIGHT, TEMPLATE_Y, syn.BLUE, 1)
 	art += syn.strand(PRIMER_START, JUNCTION, DAUGHTER_Y, syn.RNA, -1)
 	art += syn.strand(JUNCTION, end, DAUGHTER_Y, syn.DNA, -1)
@@ -61,7 +64,7 @@ def leading_dna(t: float) -> str:
 	art += syn.end(RIGHT + 30, TEMPLATE_Y + 11, 5, syn.BLUE[0])
 	art += syn.end(PRIMER_START - 28, DAUGHTER_Y + 12, 5, syn.RNA[0])
 	art += syn.end(end + 29, DAUGHTER_Y + 12, 3, syn.DNA[0])
-	if t < 6.6:
+	if t < 1.8:
 		art += rep.label('RNA primer', 358, 410, 28, syn.RNA[0])
 	return art + '</g>'
 
@@ -69,8 +72,7 @@ def leading_dna(t: float) -> str:
 #============================================
 def context(t: float) -> str:
 	"""Label only the substrate features that make the next protein action readable."""
-	alpha = substrate_alpha(t)
-	art = f'<g opacity="{alpha:.3f}">'
+	art = '<g>'
 	art += rep.label('Leading-strand template', 640, 147, 34, syn.BLUE[0])
 	art += rep.label('Fork ahead', 1081, 204, 26, syn.INK)
 	art += syn.arrow(1017, 1150, 220, syn.INK)
@@ -80,51 +82,47 @@ def context(t: float) -> str:
 
 
 #============================================
-def junction(x: float, y: float, closed: float) -> str:
-	"""Draw a primed junction with a ring visibly threaded around the DNA."""
-	art = clamp_ring(x, y, closed)
-	# The template and RNA are intentionally the only daughter material during loading.
-	art += syn.strand(x - 205, x + 182, y - 32, syn.BLUE, 1)
-	art += syn.strand(x - 154, x, y + 32, syn.RNA, -1)
-	# The right ring segment sits in front, making the strand path through the ring clear.
-	art += '<g clip-path="url(#junction-ring-front)">' + clamp_ring(x, y, closed) + '</g>'
+def junction(x: float, y: float, closed: float, entry: float) -> str:
+	"""Move a primed junction through the explicitly layered clamp halves."""
+	back, front = clamp_gate(x, y, closed)
+	art = back
+	blue_y = y - 35 - 138 * (1 - entry)
+	rna_y = blue_y + 64
+	art += syn.strand(x - 188, x + 188, blue_y, syn.BLUE, 1)
+	art += syn.strand(x - 142, x + 6, rna_y, syn.RNA, -1)
+	art += front
 	return art
 
 
 #============================================
 def loading_closeup(t: float, protein: rep.Protein) -> str:
-	"""Compare native loader states beside one deliberately simplified junction."""
-	open_alpha = rep.ease(t, 1.8, 2.25) - rep.ease(t, 3.85, 4.5)
-	closed_alpha = rep.ease(t, 3.65, 4.35) - rep.ease(t, 5.45, 5.95)
-	panel_alpha = max(open_alpha, closed_alpha)
-	close = rep.ease(t, 3.45, 5.0)
-	art = ''
-	if open_alpha:
-		art += rep.place(protein('loader_open', 1), 340, 314, 1.42, opacity=open_alpha)
-	if closed_alpha:
-		art += rep.place(protein('loader_closed', 1), 340, 314, 1.42, opacity=closed_alpha)
-	art += f'<g opacity="{panel_alpha:.3f}">'
-	art += rep.label('Clamp loader', 340, 78, 36, '#183b73')
-	art += rep.label('&#946; clamp', 932, 78, 36, '#934700')
-	art += junction(932, 316, close)
-	if close < .5:
-		art += f'<g opacity="{1 - 2 * close:.3f}">'
-		art += rep.label('open gate', 932, 450, 29, '#934700') + '</g>'
-	if close >= .5:
-		art += f'<g opacity="{2 * close - 1:.3f}">'
-		art += rep.label('closes around primer', 932, 450, 27, '#934700') + '</g>'
-	return art + '</g>'
+	"""Pair one registered clamp-loader motion with an authored threading gate."""
+	# 8VAL is already open. The deposited endpoint interpolation and drawn gate
+	# close together from 3.3 to 5.0 seconds, then hold before the handoff cut.
+	close = rep.ease(t, 3.3, 5.0)
+	entry = rep.ease(t, 2.05, 3.20)
+	art = rep.place(protein('clamp_load', progress=close), 325, 305, 1.30)
+	art += rep.label('Clamp loader', 325, 74, 36, '#183b73')
+	art += rep.label('&#946; clamp gate', 932, 74, 36, '#934700')
+	art += junction(932, 316, close, entry)
+	if t < 3.3:
+		art += rep.label('Open', 932, 497, 42, '#934700')
+	elif t < 5.0:
+		art += rep.label('Closing', 932, 497, 42, '#934700')
+	else:
+		art += rep.label('Closed', 932, 497, 42, '#934700')
+	return art
 
 
 #============================================
 def elongation(t: float, protein: rep.Protein) -> str:
 	"""Hand the same primer junction from beta to a moving Pol III complex."""
 	end = growth_tip(t)
-	clamp_alpha = rep.ease(t, 6.15, 6.65)
+	art = ''
+	clamp_alpha = 1 if 6.05 <= t < 7.9 else 0
 	polymerase_alpha = rep.ease(t, 7.2, 7.9)
 	if polymerase_alpha == 1:
 		clamp_alpha = 0
-	art = ''
 	if clamp_alpha:
 		art += rep.place(protein('clamp', 1), JUNCTION, DAUGHTER_Y, 1.02,
 			opacity=clamp_alpha)
@@ -144,11 +142,14 @@ def elongation(t: float, protein: rep.Protein) -> str:
 #============================================
 def scene(t: float, protein: rep.Protein) -> str:
 	"""Stage clamp loading, the Pol III handoff, and processive synthesis."""
-	art = leading_dna(t) + context(t)
-	art += loading_closeup(t, protein) + elongation(t, protein)
+	if 1.8 <= t < 6.05:
+		art = loading_closeup(t, protein)
+	else:
+		art = leading_dna(t) + context(t) + elongation(t, protein)
 	cues = [(0, 'A primer supplies a free 3&#8242; end.'),
-		(2, 'The loader holds the beta clamp open.'),
-		(3.6, 'The beta clamp closes around the primer.'),
+		(1.8, 'The loader guides primed DNA into the open clamp.'),
+		(3.3, 'The beta clamp closes around the DNA.'),
+		(6.05, 'The loader leaves the clamp on the DNA.'),
 		(7.2, 'Pol III docks at the clamp.'),
 		(8.4, 'Pol III extends DNA from 5&#8242; to 3&#8242;.')]
 	return art + rep.caption(t, cues)
@@ -164,11 +165,11 @@ def frame(t: float, protein: rep.Protein) -> str:
 #============================================
 def document(body: str) -> str:
 	"""Build the accessible fixed-size SVG document for this clip."""
-	definitions = '<clipPath id="junction-ring-front"><rect x="932" y="214"'
-	definitions += ' width="110" height="204"/></clipPath>'
 	art = rep.document(body, 'Loading a beta clamp on the leading strand',
-		'An E. coli clamp loader closes a beta clamp around a primed leading template. '
-		'DNA polymerase III docks and extends the new strand toward the fork.', definitions)
+		'An 8VAL-to-8VAQ deposited endpoint interpolation illustrates clamp-loader closure. '
+		'It is not a measured pathway or timing. The adjacent two-arc gate, threaded primer, '
+		'and timing are authored schematic staging. DNA polymerase III then docks and extends '
+		'the new strand toward the fork.')
 	return art
 
 
@@ -176,8 +177,9 @@ def document(body: str) -> str:
 def build(binary: pathlib.Path) -> None:
 	"""Render the leading-strand teaching loop and two editable moments."""
 	still = int(5.4 * rep.FPS)
-	stills = {still: 'clamp_loaded.svg', 11 * rep.FPS: 'polymerase_extending.svg'}
-	rep.build(binary, OUT, SECONDS, frame, document, stills, 'polymerase_extending.svg')
+	stills = {int(2.7 * rep.FPS): 'clamp_open.svg', still: 'clamp_loaded.svg',
+		11 * rep.FPS: 'polymerase_extending.svg'}
+	rep.build(binary, OUT, SECONDS, frame, document, stills, 'clamp_loaded.svg')
 
 
 if __name__ == '__main__':

@@ -1,85 +1,45 @@
-# Replication animation series ledger
+# Replication animation series
 
 ## Outcome
 
-Deliver seven connected, protein-centered DNA replication animations. The working
-sequence starts with origin loading and ends with unlinked daughter chromosomes.
-The chapter order is the team's interpretation of the request and is implemented
-in [render.py](../../../examples/replication/render.py).
+Delivered seven connected protein-centered bacterial replication animations and a separate human
+Top1 comparison. The bacterial chapters formed a 112-second film. The Top1 comparison was an
+18-second companion. Delivery included README preview loops, reduced-motion posters, individual
+media, editable stills, and the chaptered bacterial film.
 
-1. Origin opening and helicase loading
-2. Helicase and gyrase at a fork
-3. Single-strand protection and RNA priming
-4. Clamp loading and leading-strand synthesis
-5. Lagging-strand synthesis and Okazaki fragments
-6. Primer replacement and ligation
-7. Fork convergence and chromosome separation
+## Recorded progress
 
-Each chapter has one builder, editable stills, a standalone SVG loop, MP4, WebP,
-GIF, README assets, an input-to-media record, and supporting teaching notes.
+Construction completed. The final 22-second fork was rebuilt after the measured visibility check
+found four faint off-canvas polarity labels. The repair faded labels by projected margin.
 
-## Settled implementation
+The bacterial film held each chapter completion. The standalone fork returned to its opening state
+during its final second. Native protein poses remained independent from the drawn DNA mechanism,
+which showed the nick or break before relief.
 
-### Shared contract
+The fork sequence kept paired DNA through 2.5 seconds, unwound through 8 seconds, showed the
+gyrase cutaway from 8 through 16 seconds, then showed relief through 20.5 seconds. The suggested
+fork pause points were 10.1, 12.3, and 15.1 seconds.
 
-D1 is approved. [replication.py](../../../protein_animator/replication.py) owns
-native-pose export, source and renderer hashing, still selection, replay timing,
-and delivery. [replication_proteins.py](../../../protein_animator/replication_proteins.py)
-owns one named pose for each selected structure, including author chains, an
-optional deposited assembly, pivot, camera, colors, and drawing radius.
-[synthesis.py](../../../protein_animator/synthesis.py) owns reusable DNA and RNA
-geometry. Each [builder](../../../builders/) owns its chapter's lesson and timing.
+## Evidence record
 
-The standalone loops fade through a one-second replay seam. The chaptered movie
-holds each final completed frame through that second, then cuts to the next
-chapter. It is made directly from PNG frames by
-[render.py](../../../examples/replication/render.py), which adds seekable chapters.
+[VERIFICATION.md](../../../examples/replication/VERIFICATION.md) records the completed checks and
+their limits.
 
-### Structure preparation
+| Evidence | Recorded result |
+| --- | --- |
+| Scientific interpretation | Authored teaching stages and their limits are recorded separately from deposited-protein claims |
+| Coordinate fidelity | Projection checks cover 69 native poses and preserve a positive camera determinant |
+| Visual quality | Delivery and reduced-size review cover protein poses, DNA cues, labels, and final states |
+| Decoding | Loops, previews, stills, individual MP4s, and the bacterial film have recorded dimensions, timing, alpha, and decode checks |
+| Application playback | Chrome found moving pixels in WebP, GIF, and MP4 delivery. Chromium separately tested eight SVG loop restarts and text bounds. LibreOffice native MacAVF media-service checks passed for all nine MP4 videos |
+| Fresh-process reproduction | A fresh-process rebuild matched 120 sampled frames, including editable poses and loop seams |
 
-The source manifest retains the original five first-chapter deposits and adds
-eight distinct RCSB inputs for chapters 3 through 7. All current input hashes
-match [inputs.sha256](../../../examples/showcase/inputs.sha256). The detailed
-selection, omissions, constructs, and authored-staging boundary are recorded in
-[STRUCTURES.md](../../../examples/replication/STRUCTURES.md).
+The isolated windowed Impress test closed before a complete loop could be verified. Uninterrupted
+windowed Impress playback was not verified. The native media-service result remained separate from
+that limitation.
 
-### Design observations
+## Closeout
 
-- The shared still-name guard exposed an SSB still filename that would have
-  overwritten the native SSB SVG. The still is now named `ssb_bound.svg`.
-- Pilot views exposed early primase and polymerase registration problems. The
-  builders now attach them to the relevant template or growing 3-prime end.
-- A two-chapter movie experiment produced one H.264 video stream with an exact
-  18-second origin boundary. It also confirmed that holding the completed state
-  prevents a loop restart from flashing before the next chapter.
-
-## Workstream status
-
-| Workstream | State | Evidence and next action | Owner |
-| --- | --- | --- | --- |
-| Seven builders | implemented, visual revisions active | All seven builders exist. Recent pilot sheets identified final composition fixes in chapters 3 through 7. Re-run the affected pilot sheets after those edits. | manager and builder owners |
-| Protein sources | prepared, source review active | Eight new source hashes match the manifest. Source selection review is correcting any remaining wording in [STRUCTURES.md](../../../examples/replication/STRUCTURES.md). | source reviewer |
-| Shared drawing and export | implemented, quality review active | Core specification review accepts the contract. Quality review is checking geometry and export details before the full build. | core reviewers |
-| README and teaching notes | drafted, link targets active | The README gallery and chapter guide are being completed against generated preview assets. | documentation owners |
-| Chaptered movie | implemented, final encode pending | The two-chapter experiment passed. Encode all seven chapters after the final 2,080-frame build. | manager |
-| Delivery verification | pending final media | Run XML, projection, hash, decode, browser restart, and isolated Impress replay checks after the final render. | manager |
-| Integration review | pending final media | Use a fresh reviewer after individual quality checks and delivery evidence are complete. | manager |
-
-## Remaining acceptance work
-
-- Render all seven builders serially in fresh processes and retain their source,
-  renderer, native-pose, and still records.
-- Generate seven checked-in README preview pairs and inspect them at teaching size.
-- Build and decode the seven-chapter movie, including its chapter boundaries.
-- Run the ignored browser and isolated LibreOffice restart checks on final media.
-- Resolve remaining source-review and documentation wording corrections.
-- Run the repository suite, final link checks, and a fresh integration review.
-- Record final evidence and unresolved limits in the delivery record. The manager
-  owns that closeout work.
-
-## Evidence boundaries
-
-Scientific interpretation, coordinate handoff, visual acceptance, media
-decodability, application playback, and fresh-process reproduction remain
-separate evidence. No workstream is complete until its applicable evidence has
-been rerun on the final media.
+Scientific, visual-quality, code, and integration reviews approved the result. The fresh overall
+integration review found no material findings. The final full suite recorded 1,834 passed.
+Pyflakes was clean and 41 internal anchors were checked.

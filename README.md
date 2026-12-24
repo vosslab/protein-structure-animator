@@ -4,12 +4,13 @@ Biology instructors can turn published molecular structures into looping animati
 Watch a replication fork open, trace the base pairs in DNA or look inside a turning molecular motor.
 
 The seven-part replication story follows [origin opening](#opening-the-replication-origin),
-[fork opening](#opening-a-dna-replication-fork), [priming](#protecting-strands-and-making-primers),
+[fork opening](#opening-a-dna-replication-fork),
+[priming](#protecting-strands-and-making-primers),
 [leading-strand synthesis](#loading-a-clamp-and-extending-the-leading-strand),
 [Okazaki fragments](#making-okazaki-fragments), [maturation](#replacing-primers-and-sealing-nicks),
 and [chromosome separation](#converging-forks-and-separating-chromosomes).
-Watch the [104-second chaptered film and rebuild the series](
-examples/replication/README.md#watch-as-one-story).
+See the [112-second series timeline and build command](examples/replication/README.md#watch-as-one-story).
+For a separate [human Top1 comparison](#human-top1-comparison), watch a single backbone nick as the duplex relaxes.
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
 
@@ -40,17 +41,19 @@ How can helicase keep opening DNA when each turn adds strain ahead of the fork?
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_fork_poster.webp">
     <img src="docs/screenshots/replication_fork_demo.webp" width="896"
-      alt="Wide major and narrow minor grooves alternate along DNA. Gold helicase separates DNA as purple topoisomerase relieves extra twist ahead. The bracket narrows and widens while the fork advances.">
+      alt="Wide major and narrow minor grooves alternate along DNA. Gold helicase separates DNA as purple DNA gyrase makes two staggered transient backbone cuts, holds the DNA ends, passes a second duplex through the gate, and reseals it to relieve extra twist ahead.">
   </picture>
 </a>
 
-Watch where the strands separate behind gold helicase. As the fork advances, the turns
-ahead crowd together. When purple topoisomerase grips the paired DNA, the turns spread
-back out. Compare the solid bracket with the dashed mark for the original turn width.
+Watch the strands separate behind gold helicase as turns crowd ahead. Find purple gyrase on the
+duplex at 8 seconds, its two cuts at 10.1 seconds, an intact segment of the same DNA passing
+through at 12.3 seconds, and both backbones rejoined by 15.1 seconds. Use the solid and dashed
+turn widths as a relief cue.
 
 [Build the animated SVG and slide video](examples/replication_fork/README.md) |
 [See the builder](builders/build_replication_fork.py) |
-[View both enzymes in a still](docs/screenshots/replication_fork_poster.webp)
+[View both enzymes bound before the cuts](docs/screenshots/replication_fork_poster.webp) |
+[Compare the human Top1 single-nick mechanism](#human-top1-comparison)
 
 ## Protecting strands and making primers
 
@@ -146,6 +149,29 @@ through, resolving a link between the completed daughter chromosomes.
 [Teaching guide](examples/replication/README.md#converging-forks-and-separating-chromosomes) |
 [See the builder](builders/build_replication_termination.py) |
 [See duplex passage through Topo IV](docs/screenshots/replication_termination_poster.webp)
+
+## Human Top1 comparison
+
+Which DNA backbone stays intact while Top1 relaxes the paired duplex?
+
+<a href="docs/screenshots/replication_top1_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_top1_poster.webp">
+    <img src="docs/screenshots/replication_top1_demo.webp" width="896"
+      alt="Human Top1 makes a single nick in the teal backbone. The free end swivels around the intact blue strand. Top1 then reseals the nick.">
+  </picture>
+</a>
+
+Human type IB topoisomerase I (Top1) nicks the teal backbone and holds its 3&#8242; phosphate. The
+free 5&#8242; end swivels around the continuous blue strand. All bases stay paired. Top1 seals the nick
+after the DNA relaxes. Bacterial gyrase makes two staggered cuts, one in each backbone.
+
+Pause at 5 seconds to find the nick, follow the free end at 9 seconds and check the sealed strand at
+15 seconds.
+
+[Top1 builder](builders/build_replication_top1.py) |
+[Type IB teaching notes](examples/replication/TYPE_IB.md) |
+[See Top1 at the nick](docs/screenshots/replication_top1_poster.webp)
 
 ## Twelve structures in motion
 

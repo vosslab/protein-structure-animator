@@ -16,11 +16,12 @@ supply `--count` and `--fps` automatically.
 | --- | --- | --- | --- |
 | [Replication origin](../../examples/replication_origin/README.md) slide media | 360 | 20 | 18 seconds |
 | Replication origin animated SVG and README preview | 180 samples | 10 | 18 seconds |
-| [Replication fork](../../examples/replication_fork/README.md) slide media | 280 | 20 | 14 seconds |
-| Replication fork animated SVG and README preview | 140 samples | 10 | 14 seconds |
+| [Replication fork](../../examples/replication_fork/README.md) slide media | 440 | 20 | 22 seconds |
+| Replication fork animated SVG and README preview | 220 samples | 10 | 22 seconds |
 | Replication priming, leading, lagging or maturation | 280 each | 20 | 14 seconds each |
 | Replication termination | 320 | 20 | 16 seconds |
-| Replication series film | 2,080 | 20 | 104 seconds |
+| Human Top1 type IB companion | 360 | 20 | 18 seconds |
+| Replication series film | 2,240 | 20 | 112 seconds |
 | ATP synthase, hexokinase or short GroEL | 125 | 25 | 5 seconds |
 | Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
 | Hemoglobin in `output/quaternary/2HHB/` | 150 | 10 | 15 seconds |
@@ -89,12 +90,15 @@ every frame. The other eleven use every second frame. This preserves each loop's
 duration at 8 or 10 fps. A selected frame shows
 the feature in the reduced-motion view, even when the first frame hides it.
 
-The seven [replication previews](../../README.md#opening-the-replication-origin) keep the full
-diagrams at 896 x 448 pixels. They sample every second frame. Their selected stills are the
-reduced-motion images. WebP may combine identical frames and retain their total display time.
+The eight [replication previews](../../README.md#opening-the-replication-origin) include seven
+bacterial chapters and a separate human Top1 comparison. They keep the full diagrams at 896 x 448
+pixels and sample every second frame. Their selected stills are the reduced-motion images. WebP
+may combine identical frames and retain their total display time. The
+[replication series verification](../../examples/replication/VERIFICATION.md) records the series
+evidence.
 
 The [classroom gallery](../../examples/showcase/README.md) plays the full MP4s. Keep each
-showcase file under 20 MiB. The [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)
+README delivery file under 20 MiB. The [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)
 records the media and playback checks.
 
 Keep the input frames and native sessions until delivery and reproduction checks pass.

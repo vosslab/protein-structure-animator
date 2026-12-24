@@ -6,6 +6,8 @@ Choose other tools according to the representation and the motion you want to te
 | Goal | Tool guide | Example |
 | --- | --- | --- |
 | Combine drawn DNA with reviewed protein poses | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication series](../examples/replication/README.md) |
+| Teach type II backbone passage or type IB nick-and-swivel | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication mechanisms](../examples/replication/README.md) |
+| Illustrate registered endpoint or authored hinge motion | [USAGE.md](USAGE.md#build-the-replication-series) | [Replication series](../examples/replication/README.md) |
 | Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Twelve structures in motion](../README.md#twelve-structures-in-motion) |
 | Show a complete assembly at two speeds | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [groel_rotation/README.md](../examples/groel_rotation/README.md) |
 | Turn a rotor inside a stationary cutaway | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md) |
@@ -18,14 +20,17 @@ Mol* provides smooth surfaces and editable browser views. The examples use each 
 native settings. [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) describes the functions
 shared by the classroom builders and GroEL.
 
+The replication coordinate-motion helper uses SciPy for proper rotations, interpolation and
+neighbor searches. Its requirement is `scipy>=1.11`; 1.18.1 is the tested version observation.
+
 ## Verification records
 
 See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for what to check before teaching
 with a clip. Each example records its own scientific interpretation and limits.
 
-- [Replication series](../examples/replication/README.md) identifies the seven lessons and links
-  the structure record. Run the evidence checks in [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
-  after a fresh delivery build.
+- [Replication series](../examples/replication/README.md) identifies seven bacterial lessons and
+  the separate type IB companion. It links the structure record. Run the evidence checks in
+  [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) after a fresh delivery build.
 - [examples/showcase/README.md](../examples/showcase/README.md#verification-on-2026-12-23)
   records selections, visibility, decoding, browser and Impress playback and sampled fresh renders.
 - [oxillustrate_integration.md](active_plans/workstreams/oxillustrate_integration.md)

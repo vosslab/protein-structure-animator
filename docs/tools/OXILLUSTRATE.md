@@ -37,6 +37,11 @@ with an input mmCIF, a scene JSON and an `.svg` output path. Ambient lighting an
 hierarchical outlines are part of the vector artwork. See the
 [build command](../INSTALL.md#svg-tools-for-the-replication-series).
 
+The fork's type II gyrase close view draws two transient staggered backbone breaks,
+passage of a second duplex and resealing. The [type IB companion](../../examples/replication/TYPE_IB.md)
+draws one Top1 nick from 1A31 with the opposite backbone intact, then controlled swivel,
+relaxation and resealing. These DNA changes are explanatory art around reviewed protein poses.
+
 The export trims the SVG viewBox while leaving the circle coordinates in the full
 canvas. [svg.py](../../protein_animator/svg.py) uses those positions to keep the
 binding site fixed as an enzyme tilts. It assigns separate gradient IDs to the

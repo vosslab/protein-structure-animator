@@ -44,7 +44,7 @@ def initiator(t: float, protein: rep.Protein) -> str:
 	art += f'<g transform="translate({x:.1f} {y:.1f}) '
 	art += f'rotate({22 * (1 - land):.2f}) scale({1.04 + .48 * land:.3f})">' + protein('3R8F', 1) + '</g>'
 	art += f'<path d="M{x + 182:.1f} 111L{x + 48:.1f} {y - 44:.1f}" stroke="#285831" stroke-width="4"/>'
-	art += rep.label('Initiator', x + 199, 92, 39, '#21662f') + '</g>'
+	art += rep.label('DnaA initiator', x + 199, 92, 39, '#21662f') + '</g>'
 	return art
 
 
@@ -60,22 +60,19 @@ def ring(gap: float, front: bool) -> str:
 
 
 def loading(t: float, protein: rep.Protein) -> str:
-	"""Pair the two experimental complexes with a diagram of strand entry."""
-	gap = 1.16 * (rep.ease(t, 5.95, 7.55) - rep.ease(t, 9.1, 10.1))
-	thread = rep.ease(t, 7.8, 9.1)
-	closed = rep.ease(t, 9.1, 9.8)
-	scale = 1.48 + .18 * rep.ease(t, 5.4, 10.6)
-	art = rep.label('Helicase', 218, 66, 41, GOLD)
-	art += rep.label('Loader', 512, 66, 41, CORAL)
-	art += rep.label('Strand entry', 966, 66, 37, INK)
+	"""Pair one registered helicase-loader motion with a strand-entry diagram."""
+	# 6QEL already presents an open DnaB ring. The deposited endpoints are
+	# interpolated only during the shared 8.1--10.0 second closure beat.
+	closed = rep.ease(t, 8.1, 10.0)
+	gap = 1.16 * (1 - closed)
+	# The strand is fully inside the authored gate before either ring begins closing.
+	thread = rep.ease(t, 6.5, 7.9)
+	art = rep.label('DnaB helicase', 206, 69, 34, GOLD)
+	art += rep.label('DnaC loader', 467, 69, 34, CORAL)
+	art += rep.label('Strand entry', 956, 69, 35, INK)
 	art += '<path d="M661 53V516" stroke="#9db2c3" stroke-width="3"/>'
-	art += '<path d="M218 83v74M512 83L465 186" stroke="#637686" stroke-width="4"/>'
-	art += f'<g transform="translate(295 315) scale({scale:.4f})">'
-	# Both poses show whole complexes, including the loader arms on DnaB.
-	for code, alpha in (('6QEL', 1 - closed), ('6QEM', closed)):
-		if alpha:
-			art += f'<g opacity="{alpha:.3f}">' + protein(code, 1) + '</g>'
-	art += '</g>'
+	art += '<path d="M247 86L286 211M488 86L503 261" stroke="#637686" stroke-width="4"/>'
+	art += rep.place(protein('helicase_load', progress=closed), 345, 320, 1.45)
 	art += '<g transform="translate(919 340) scale(2.23)">'
 	art += ring(gap, False)
 	# Keep the template continuous through the central opening.
@@ -98,56 +95,53 @@ def scene(t: float, protein: rep.Protein) -> str:
 	advance = rep.ease(t, 12.25, 15.6)
 	width = 222 * rep.ease(t, 2.9, 5.3) + 156 * advance
 	zoom = rep.ease(t, 14.6, 16.8)
-	# Leave a short clear beat between the overview and the molecular loading view.
-	# It keeps the origin label from competing with the protein close-up.
-	detail = rep.ease(t, 5.6, 5.95) * (1 - rep.ease(t, 10.4, 10.75))
-	overview = (1 - rep.ease(t, 5.3, 5.6)) + rep.ease(t, 10.75, 11.05)
-	art = loading(t, protein) if detail else ''
-	if detail:
-		art = f'<g opacity="{detail:.3f}">' + art + '</g>'
-	art += f'<g opacity="{overview:.3f}" transform="translate(640 {290 - 35 * zoom:.1f}) scale({1 + .35 * zoom:.4f})'
-	art += f' translate({-640 - 320 * zoom:.2f} -290)">'
-	if overview:
+	# Each frame resolves either the overview proteins or the single close-up
+	# protein, never an invisible remnant from the other stage.
+	if 5.6 <= t < 10.95:
+		art = loading(t, protein)
+	else:
+		art = f'<g transform="translate(640 {290 - 35 * zoom:.1f}) scale({1 + .35 * zoom:.4f})'
+		art += f' translate({-640 - 320 * zoom:.2f} -290)">'
 		art += bubble(width)
-	if t < 5.95:
-		art += f'<g opacity="{1 - rep.ease(t, .8, 1.65):.3f}">'
-		art += '<path d="M388 207v-25h570v25" fill="none" stroke="#355675" stroke-width="5"/>'
-		art += rep.label('Origin of replication', MID, 150, 36, INK) + '</g>'
-		art += initiator(t, protein)
-	if t > 10.4:
-		release = rep.ease(t, 11.45, 12.25)
-		x = width - 114 + 38 * advance
-		y = rep.FORK_RADIUS + 74 * rep.ease(width - x, 0, 110)
-		for direction in (-1, 1):
-			angle = 180 if direction < 0 else 0
-			art += f'<g transform="translate({MID + direction * x:.1f} '
-			art += f'{rep.CY + direction * y:.1f}) rotate({angle})">'
-			if release < 1:
-				art += f'<g opacity="{1 - release:.3f}" transform="scale(.86)">' + protein('6QEM', 1) + '</g>'
-			if release:
-				art += f'<g opacity="{release:.3f}" transform="scale(.93)">' + protein('4ESV', 1) + '</g>'
+		if t < 5.6:
+			art += f'<g opacity="{1 - rep.ease(t, .8, 1.65):.3f}">'
+			art += '<path d="M388 207v-25h570v25" fill="none" stroke="#355675" stroke-width="5"/>'
+			art += rep.label('Origin of replication', MID, 150, 36, INK) + '</g>'
+			art += initiator(t, protein)
+		if t >= 10.95:
+			release = rep.ease(t, 11.45, 12.25)
+			x = width - 114 + 38 * advance
+			y = rep.FORK_RADIUS + 74 * rep.ease(width - x, 0, 110)
+			for direction in (-1, 1):
+				angle = 180 if direction < 0 else 0
+				art += f'<g transform="translate({MID + direction * x:.1f} '
+				art += f'{rep.CY + direction * y:.1f}) rotate({angle})">'
+				art += '<g transform="scale(.87)">' + protein('loaded_motor', 1)
+				art += rep.place(protein('bound_loader', 1), 4 * release, 34 * release,
+					1, 12 * release, 1 - release) + '</g>'
+				art += '</g>'
+		if t > 11.5:
+			alpha = rep.ease(t, 12.25, 12.75) - rep.ease(t, 14.6, 15.3)
+			art += f'<g opacity="{alpha:.3f}">'
+			for sign in (-1, 1):
+				art += f'<path transform="translate({MID + sign * (width - 164):.1f} 290) scale({sign} 1)"'
+				art += ' d="M-55 0H55M36 -17L55 0 36 17" fill="none" stroke="#284967"'
+				art += ' stroke-linecap="round" stroke-width="8"/>'
 			art += '</g>'
-	if t > 11.5:
-		alpha = rep.ease(t, 12.25, 12.75) - rep.ease(t, 14.6, 15.3)
-		art += f'<g opacity="{alpha:.3f}">'
-		for sign in (-1, 1):
-			art += f'<path transform="translate({MID + sign * (width - 164):.1f} 290) scale({sign} 1)"'
-			art += ' d="M-55 0H55M36 -17L55 0 36 17" fill="none" stroke="#284967"'
-			art += ' stroke-linecap="round" stroke-width="8"/>'
 		art += '</g>'
-	art += '</g>'
 	if zoom:
 		art += f'<g opacity="{zoom:.3f}">' + rep.label('Right-hand fork', 790, 82, 36, INK) + '</g>'
 	captions = [(0, 'Where does copying begin in E. coli?'),
 		(1.6, 'DnaA initiators bind at the origin.'),
 		(3.6, 'DnaA opens a short AT-rich stretch.'),
-		(5.6, 'The DnaC loader opens the DnaB helicase ring.'),
-		(7.8, 'One strand slips inside. The ring closes.'),
-		(10.7, 'Two rings on opposite strands. The loaders leave.'),
+		(5.6, 'DnaC holds the DnaB ring open.'),
+		(6.65, 'One strand enters the ring.'),
+		(8.1, 'DnaB closes around the strand.'),
+		(10.95, 'DnaC releases a helicase on each strand.'),
 		(12.3, 'Two helicases move apart, enlarging the bubble.'),
 		(15, 'What happens to the DNA ahead of this fork?')]
 	caption = next(line for start, line in reversed(captions) if t >= start)
-	return art + rep.label(caption, MID, 606, 38, '#152d45')
+	return art + rep.label(caption, MID, 606, 42, '#152d45')
 
 
 def frame(t: float, protein: rep.Protein) -> str:
@@ -156,14 +150,16 @@ def frame(t: float, protein: rep.Protein) -> str:
 
 def document(body: str) -> str:
 	art = rep.document(body, 'Opening the E. coli replication origin',
-		'Initiators open a bubble. Loaders help two helicases encircle opposite strands. '
-		'The helicases move apart to form two forks.')
+		'DnaA initiators open a bubble. A deposited 6QEL-to-6QEM endpoint interpolation '
+		'illustrates DnaC-assisted DnaB closure; it is not a measured pathway or timing. '
+		'The adjacent strand-entry gate and its timing are authored schematic staging.')
 	return art
 
 
 def build(binary: pathlib.Path) -> None:
 	still = 10 * rep.FPS
-	rep.build(binary, OUT, SECONDS, frame, document, {still: 'loading.svg'}, 'loading.svg')
+	stills = {7 * rep.FPS: 'loading_open.svg', still: 'loading.svg'}
+	rep.build(binary, OUT, SECONDS, frame, document, stills, 'loading.svg')
 
 
 if __name__ == '__main__':

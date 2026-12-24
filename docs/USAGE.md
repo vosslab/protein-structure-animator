@@ -46,13 +46,17 @@ Use the [SVG tools](INSTALL.md#svg-tools-for-the-replication-series) and the rev
 source source_me.sh && python3 -m examples.replication.render --illustrate "$illustrate"
 ```
 
-The command builds seven 20 fps loops and `output/replication/replication.mp4`, a 104-second
-chaptered H.264 film. Each chapter folder contains its animated SVG, MP4, WebP, GIF, poster,
-editable stills, native pose SVGs and `render.json`. The replication poster uses the same selected
-teaching frame as its SVG fallback. Run an individual builder when revising one lesson. The
-[replication teaching guide](../examples/replication/README.md) gives the sequence,
-teaching prompts and structural limits. [STRUCTURES.md](../examples/replication/STRUCTURES.md)
-records the selected deposits and omissions.
+The command builds seven bacterial 20 fps loops, the separate 20 fps type IB companion and
+`output/replication/replication.mp4`, a 112-second chaptered H.264 film. The seven bacterial
+chapters make the film. `output/replication_top1/` holds the 18-second type IB companion.
+Each delivery folder contains its animated SVG, MP4, WebP, GIF, poster, editable stills, native
+pose SVGs and `render.json`. Coordinate-motion chapters also contain generated C-alpha `.cif`
+samples. `render.json` records the original source hashes, registration or hinge settings, and the
+sample hashes and frame use; it does not replace the native inputs. The replication poster uses the
+same selected teaching frame as its SVG fallback. Run an individual builder when revising one lesson. The
+[replication teaching guide](../examples/replication/README.md) gives the sequence, teaching
+prompts and structural limits. [STRUCTURES.md](../examples/replication/STRUCTURES.md) records the
+selected deposits and omissions.
 
 ## Compare several molecules
 

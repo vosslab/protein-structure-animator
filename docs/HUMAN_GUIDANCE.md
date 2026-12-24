@@ -19,6 +19,10 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - I find Blender powerful, but it can be unstable enough to require a reboot on my Mac.
 - Never pin dependency versions. Use current releases and open-ended `>=` minimums.
 
+- I want agent-created `__pycache__` directories visible to Git, so cache evidence remains
+  detectable.
+- I want each independent task assigned to a fresh subagent so it begins without stale context.
+
 - For the README motion preview, use animated WebP instead of GIF.
 - I want actual transparency in animated WebP, with tighter framing around each protein.
 - I prefer WebP at quality 95 (`-q 95`) over lossless WebP. Quality 90 is fine too.
@@ -69,3 +73,6 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
   interfaces. Try small experiments and compare results before settling on a design.
 - Complete all seven replication animations in this repository. Make proteins the stars of the
   animations and leave the lecture slides out of scope.
+- I want another refinement pass on the videos. Consider molecular motions that make the protein
+  structures themselves move, using MolMovDB as a possible reference rather than a required server.
+- For topoisomerase teaching, show the nick or backbone break, then show relaxation.

@@ -8,7 +8,8 @@ for rendering.
 
 Use a Git checkout with Git on the path. [source_me.sh](../source_me.sh) sources
 `~/.bashrc` and locates the checkout root to make [protein_animator/](../protein_animator/)
-importable. Install NumPy, Biopython and Pillow in your Python 3 environment.
+importable. Install NumPy, Biopython, Pillow and SciPy in your Python 3 environment. The motion
+helpers require `scipy>=1.11`; SciPy 1.18.1 is the tested observation, not a pin.
 
 ```bash
 source source_me.sh && python3 -m pip install -r pip_requirements.txt
@@ -54,7 +55,7 @@ rsvg-convert --version
 Both downloaders keep original structures in `output/inputs/` and check SHA-256 hashes.
 The commands serve different examples.
 
-- For the twelve gallery builders and the seven replication chapters, run
+- For the twelve gallery builders, seven bacterial replication chapters and type IB companion, run
   `bash examples/showcase/download_inputs.sh`.
   It fetches missing files and checks every entry in
   [inputs.sha256](../examples/showcase/inputs.sha256). Continue to [USAGE.md](USAGE.md).
@@ -64,6 +65,12 @@ The commands serve different examples.
 
 If a hash differs, preserve the file and review the deposit and selected atoms before
 changing the recorded hash.
+
+The classroom [inputs.sha256](../examples/showcase/inputs.sha256) manifest lists 12 gallery
+inputs and 18 replication inputs, including paired endpoints and the Top1 comparison, for a total
+of 30. Generated C-alpha motion samples are written only under `output/` and do not modify these
+original inputs.
+[input_hashes.sha256](../examples/input_hashes.sha256) separately lists seven original inputs.
 
 ## Optional Mol* and ChimeraX setup
 

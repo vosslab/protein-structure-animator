@@ -80,7 +80,7 @@ def save_pair(work: pathlib.Path, frames: list[PIL.Image.Image], durations: list
 #============================================
 def classroom_previews(work: pathlib.Path) -> None:
 	"""Preserve the builders' union crops and choose a useful still from each loop."""
-	for short_name, _ in examples.replication.render.CLIPS:
+	for short_name, _ in examples.replication.render.ANIMATIONS:
 		name = 'replication_' + short_name
 		classroom_preview(work, name, name, None)
 	for folder, name, still in (
