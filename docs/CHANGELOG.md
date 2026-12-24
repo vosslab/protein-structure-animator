@@ -4,6 +4,10 @@
 
 ### Additions and New Features
 
+- Open a bacterial replication fork with schematic DNA, DnaB helicase and a gyrase core.
+  Use native Rust SVG poses for a standalone vector loop, an editable still and slide media.
+  Add the [animation](../README.md#opening-a-dna-replication-fork) and reduced-motion
+  preview to the README.
 - Show twelve classroom loops with reduced-motion stills and builder links in the README.
   Add a filterable local gallery and a side-by-side comparison of two assemblies.
 - Use adaptive outlines, identify paired bases and disulfides, and fade proteins to

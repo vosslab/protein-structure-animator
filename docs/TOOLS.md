@@ -5,6 +5,7 @@ Choose other tools according to the representation and the motion you want to te
 
 | Goal | Tool guide | Example |
 | --- | --- | --- |
+| Combine drawn DNA with two protein structures | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication fork](../examples/replication_fork/README.md) |
 | Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Twelve structures in motion](../README.md#twelve-structures-in-motion) |
 | Show a complete assembly at two speeds | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [groel_rotation/README.md](../examples/groel_rotation/README.md) |
 | Turn a rotor inside a stationary cutaway | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [atp_synthase_motor/README.md](../examples/atp_synthase_motor/README.md) |

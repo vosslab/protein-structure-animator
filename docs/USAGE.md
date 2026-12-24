@@ -1,8 +1,9 @@
 # Building teaching animations
 
-Watch the [twelve examples](../README.md#twelve-structures-in-motion) directly in the README.
-To render them, start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root and set `illustrate`
-to your native executable. The commands below assume the classroom inputs are in
+Watch the [replication fork](../README.md#opening-a-dna-replication-fork) and
+[twelve structure views](../README.md#twelve-structures-in-motion) in the README.
+Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root. The commands below
+assume the classroom inputs are in
 `output/inputs/`. Run `bash examples/showcase/download_inputs.sh` to fetch missing files.
 
 ## Render one animation
@@ -29,7 +30,7 @@ In LibreOffice Impress, insert one MP4 per slide. Only the first movie played wh
 put all twelve on one slide. Use the [browser gallery](#compare-several-molecules) for
 side-by-side motion. See the [playback notes](tools/MEDIA.md#check-each-delivery-separately).
 
-[examples/showcase/README.md](../examples/showcase/README.md) pairs every builder with its
+[examples/showcase/README.md](../examples/showcase/README.md) pairs each gallery builder with its
 PDB ID. Substitute the script you want. Hemoglobin and collagen write to
 `output/quaternary/2HHB/` and `output/quaternary/1BKV/`. The other ten use
 `output/showcase/<ID>/`. Rebuilding a clip replaces its generated media. A shorter
@@ -37,6 +38,19 @@ rebuild removes surplus numbered frames and scene files from the previous render
 
 If the input or renderer changes during frame rendering, the builder stops before
 encoding. Rerun that builder once both files are stable.
+
+## Open a replication fork
+
+Use the [SVG tools](INSTALL.md#svg-tools-for-the-replication-fork) and the same classroom inputs.
+
+```bash
+source source_me.sh && python3 builders/build_replication_fork.py --protein-svg "$protein_svg"
+```
+
+In `output/replication_fork/`, open `animation.svg` in a browser or insert
+`animation.mp4` into a slide. The editable `fork.svg` shows both enzymes at eight
+seconds. The [teaching notes](../examples/replication_fork/README.md) describe the
+schematic DNA, enzyme selections and movement.
 
 ## Compare several molecules
 

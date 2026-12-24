@@ -21,9 +21,11 @@
 - [examples/showcase/](../examples/showcase/) holds the downloader, hashes, collection
   command and twelve-card gallery. [examples/quaternary/](../examples/quaternary/) holds
   a second page for comparing hemoglobin with a collagen-like peptide.
+- [examples/replication_fork/](../examples/replication_fork/) explains the two structural
+  sources and the drawn DNA in the [fork builder](../builders/build_replication_fork.py).
 - [examples/groel_rotation/](../examples/groel_rotation/) contains the short and course
   rotations. Its [oxillustrate.json](../examples/groel_rotation/oxillustrate.json) also
-  supplies the starting scene for the classroom builders.
+  supplies the starting scene for the twelve gallery builders.
 - [examples/atp_synthase_motor/](../examples/atp_synthase_motor/),
   [examples/hexokinase_closure/](../examples/hexokinase_closure/) and
   [examples/appearance_3n0g/](../examples/appearance_3n0g/) each keep their own preparation
@@ -39,12 +41,13 @@ to their locations. Keep the two output directories side by side when copying th
 | --- | --- |
 | `inputs/` | Original RCSB mmCIF downloads, including expanded assemblies where requested |
 | `showcase/index.html` | All twelve animations |
+| `replication_fork/` | Animated and still SVGs, enzyme scene settings, frames, slide media and render record |
 | `showcase/<ID>/` | Ten individual builds, each with a generated `selected.cif` |
 | `quaternary/index.html` | Two-structure comparison |
 | `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |
 | `biochem_groel/` | Separate 20-second course rotation |
 
-Each classroom build contains `frames/`, `scenes/`, `render.json`, `poster.webp`,
+Each of the twelve gallery builds contains `frames/`, `scenes/`, `render.json`, `poster.webp`,
 `animation.mp4`, `animation.webp` and `animation.gif`. The [README showcase](../README.md#twelve-structures-in-motion)
 loads its loops and reduced-motion stills from [screenshots/](screenshots/).
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py) refreshes these assets

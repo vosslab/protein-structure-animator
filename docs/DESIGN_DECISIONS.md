@@ -22,6 +22,21 @@ authoritative code or contract document, rather than a person.
 **Owner.** <the authoritative code or contract doc>
 ```
 
+### A schematic replication fork with native SVG proteins
+
+**Decision.** Draw the parental DNA and use the Rust `protein_svg` exporter for each
+enzyme pose. Place each pose by its DNA binding site on a single fixed canvas.
+
+**Why.** A drawn helix makes the change in twist legible. The deposited coordinates give
+the enzymes their distinct shapes. Reusing the SVG poses keeps the vector loop under 20 MiB.
+
+**Consequence.** The protein scales and timing serve the diagram. Identify the structural
+sources, omissions and staged motion beside the example. Keep the fork separate from the
+twelve single-structure gallery clips.
+
+**Owner.** [Fork builder](../builders/build_replication_fork.py) and
+[example notes](../examples/replication_fork/README.md).
+
 ### Fixed-aspect README motion previews
 
 **Decision.** Embed continuous WebP loops in the [README](../README.md) with one fixed aspect

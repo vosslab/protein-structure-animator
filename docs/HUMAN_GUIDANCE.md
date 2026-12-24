@@ -50,3 +50,5 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 - Keep the design simple. Add options, abstractions and permanent tests only for demonstrated
   needs. Keep one-time verification separate and use the permanent test checklist in
   [PYTEST_STYLE.md](PYTEST_STYLE.md).
+- I want schematic DNA with helicase and topoisomerase coming in to show the first stage
+  of DNA replication. I prefer the Rust renderer's SVG output to its raster output.

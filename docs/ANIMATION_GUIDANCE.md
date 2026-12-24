@@ -12,6 +12,10 @@ and timing in one script in [builders/](../builders/). Shared functions live in
 [input_hashes.sha256](../examples/input_hashes.sha256). See
 [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) for how builders call the library.
 
+For an illustrated process, see the [replication fork](../examples/replication_fork/README.md).
+It combines two native Rust SVG projections with drawn DNA. Identify which geometry comes
+from a deposit, what was drawn and which interactions the animation leaves out.
+
 Use the native Rust CLI from sibling `goodsell-oxillustrate-rs` as the canonical renderer and visual
 gold standard for Goodsell figures and animations. See [OXILLUSTRATE.md](tools/OXILLUSTRATE.md).
 Mol* remains the route for smooth surfaces and interactive views. Preserve hexokinase's scientific
@@ -20,7 +24,8 @@ preparation and motion when adding transparent delivery. The initial Rust integr
 Adoption is a human decision, while rendered quality, fidelity and delivery remain separately checked.
 Expose an upstream gap with a bounded reproducer rather than silently switching renderer.
 Use current source as the authority for native framing semantics; retain one rotation origin,
-scale and depth-safe framing across frames. Native Rust output always trims. Reconstruct a fixed
+scale and depth-safe framing across frames. For SVG, keep the original projected positions
+when removing the trimmed viewBox. For native PNGs, reconstruct a fixed
 RGBA canvas from native crop-origin metadata; never independently recenter trimmed frames or
 restore the obsolete `trim:false` scene key. Preserve native alpha rather than inferring it from
 white pixels. Use one whole-motion union crop, including outlines and labels, with fixed padding

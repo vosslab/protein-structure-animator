@@ -31,15 +31,30 @@ illustrate="$renderer_dir/target/release/illustrate"
 ```
 
 If you already have the executable, set `illustrate` to its path and skip the build.
-Look for `--metadata` in the help output. The builders use it to put each trimmed image
+Look for `--metadata` in the help output. The gallery builders use it to put each trimmed image
 back on a fixed canvas. See [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) for the scene format.
+
+### SVG tools for the replication fork
+
+The [fork](../examples/replication_fork/README.md) uses the Rust checkout's
+`protein_svg` example and [librsvg](https://gnome.pages.gitlab.gnome.org/librsvg/).
+Install `rsvg-convert` on your path. On macOS, `brew install librsvg` provides the command.
+Install [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)
+for the illustrated labels. SVG readers can fall back to their own sans-serif font.
+
+```bash
+cargo build --release --locked --example protein_svg --manifest-path "$renderer_dir/Cargo.toml"
+protein_svg="$renderer_dir/target/release/examples/protein_svg"
+"$protein_svg" --help
+rsvg-convert --version
+```
 
 ## Choose the input set
 
 Both downloaders keep original structures in `output/inputs/` and check SHA-256 hashes.
 The commands serve different examples.
 
-- For the twelve classroom builders, run `bash examples/showcase/download_inputs.sh`.
+- For the twelve gallery builders and the fork, run `bash examples/showcase/download_inputs.sh`.
   It fetches missing files and checks every entry in
   [inputs.sha256](../examples/showcase/inputs.sha256). Continue to [USAGE.md](USAGE.md).
 - For GroEL, ATP synthase, hexokinase or 3N0G, run `bash examples/download_inputs.sh`

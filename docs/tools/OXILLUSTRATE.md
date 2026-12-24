@@ -18,7 +18,7 @@ For the classroom inputs, run one builder from the project root.
 source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
-The classroom builders require `--illustrate`. They use the Rust renderer's default
+The twelve gallery builders require `--illustrate`. They use the Rust renderer's default
 outlines. The 2026-12-23 build uses adaptive outlines that adjust to the size of
 the projected spheres. To see the effect, compare the edges around the trypsin pocket
 in the [README](../../README.md#look-inside-a-pocket).
@@ -28,6 +28,19 @@ renders the highlighted atoms alone, using the same camera. [USAGE.md](../USAGE.
 describes the outputs.
 [CODE_ARCHITECTURE.md](../CODE_ARCHITECTURE.md) explains the common camera, crop and
 coordinate checks.
+
+## Vector illustrations
+
+The [replication fork](../../examples/replication_fork/README.md) calls the Rust
+`protein_svg` example with an input mmCIF and scene JSON. Its ambient lighting and
+hierarchical outlines are part of the vector artwork. See the
+[build command](../INSTALL.md#svg-tools-for-the-replication-fork).
+
+The export trims the SVG viewBox while leaving the circle coordinates in the full
+canvas. [svg.py](../../protein_animator/svg.py) uses those positions to keep the
+binding site fixed as an enzyme tilts. It assigns separate gradient IDs to the
+proteins before combining the drawings. Only the final slide frames need
+`rsvg-convert`.
 
 ## Original examples
 

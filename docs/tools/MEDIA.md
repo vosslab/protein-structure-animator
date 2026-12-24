@@ -14,6 +14,8 @@ supply `--count` and `--fps` automatically.
 
 | Sequence | Frames | Frames per second | Duration |
 | --- | --- | --- | --- |
+| [Replication fork](../../examples/replication_fork/README.md) slide media | 280 | 20 | 14 seconds |
+| Replication fork animated SVG and README preview | 140 | 10 | 14 seconds |
 | ATP synthase, hexokinase or short GroEL | 125 | 25 | 5 seconds |
 | Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
 | Hemoglobin in `output/quaternary/2HHB/` | 150 | 10 | 15 seconds |
@@ -60,7 +62,8 @@ acceptance checks; a synthetic codec pass does not establish them.
 
 ## Refresh the README loops
 
-Run the [classroom build](../USAGE.md#compare-several-molecules) first. With `cwebp` on
+Run the [classroom build](../USAGE.md#compare-several-molecules) or the separate
+[fork builder](../USAGE.md#open-a-replication-fork) first. With `cwebp` on
 your path, run the capture helper at the checkout root.
 
 ```bash
@@ -74,6 +77,10 @@ use the builders' existing crops, scaled to fit within 192 x 192 pixels. Hemoglo
 every frame. The other eleven use every second frame. This preserves each loop's
 duration at 8 or 10 fps. A selected frame shows
 the feature in the reduced-motion view, even when the first frame hides it.
+
+The [fork preview](../../README.md#opening-a-dna-replication-fork) keeps the full
+diagram at 896 x 448 pixels. It samples every second frame. Its reduced-motion image
+shows both enzymes at eight seconds.
 
 The [classroom gallery](../../examples/showcase/README.md) plays the full MP4s. Keep each
 showcase file under 20 MiB. The [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)

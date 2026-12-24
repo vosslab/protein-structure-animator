@@ -1,15 +1,33 @@
 # protein-structure-animator
 
 Biology instructors can turn published molecular structures into looping animations for slides.
-A moving band of color traces the base pairs in DNA. A cutaway reveals the turning shaft
-of a molecular motor.
+Watch a replication fork open, trace the base pairs in DNA or look inside a turning molecular motor.
+
+<!-- screenshots:begin (managed by screenshot-docs) -->
+
+## Opening a DNA replication fork
+
+Watch the bracket above the DNA. How does the width of one turn change as helicase advances?
+
+<a href="docs/screenshots/replication_fork_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_fork_poster.webp">
+    <img src="docs/screenshots/replication_fork_demo.webp" width="896"
+      alt="Gold helicase opens the strands to the right. Purple topoisomerase relieves extra twist ahead.">
+  </picture>
+</a>
+
+This 14-second schematic combines Rust SVG views of two bacterial enzymes with drawn DNA.
+The bracket narrows as twist builds up and widens as topoisomerase relieves it.
+
+[Build the animated SVG and slide video](examples/replication_fork/README.md) |
+[See the builder](builders/build_replication_fork.py) |
+[View both enzymes in a still](docs/screenshots/replication_fork_poster.webp)
 
 ## Twelve structures in motion
 
 Select a name to see its builder or a molecule to open its loop.
 [Render trypsin](#quick-start) or [browse the stills](docs/screenshots/showcase_overview.webp).
-
-<!-- screenshots:begin (managed by screenshot-docs) -->
 
 ### Follow DNA and RNA
 
@@ -293,7 +311,7 @@ a separate checkout of `goodsell-oxillustrate-rs`. Building the renderer require
 See [docs/INSTALL.md](docs/INSTALL.md) for setup or to use an existing executable.
 
 Run from the repository root in Bash. Set `renderer_dir` to the location of the Rust checkout.
-The download script fetches missing structures for all twelve builders and checks their hashes.
+The download script fetches missing structures for the gallery and fork, then checks their hashes.
 
 ```bash
 renderer_dir=../RUST/goodsell-oxillustrate-rs
@@ -311,7 +329,7 @@ Use `poster.webp` for a transparent still.
 
 ## Build the classroom gallery
 
-Each script in [builders/](builders/) chooses one molecule's atoms, colors and motion.
+Each [gallery builder](builders/) chooses one molecule's atoms, colors and motion.
 The shared library in [protein_animator/](protein_animator/) handles framing, rendering
 and encoding. In the same Bash session, run all twelve in sequence.
 

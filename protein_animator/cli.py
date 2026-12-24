@@ -4,10 +4,10 @@ import argparse
 import pathlib
 
 
-def renderer(description: str) -> pathlib.Path:
+def renderer(description: str, option: str = '--illustrate') -> pathlib.Path:
 	parser = argparse.ArgumentParser(description=description)
-	parser.add_argument('--illustrate', type=pathlib.Path, required=True)
-	binary = parser.parse_args().illustrate.resolve()
+	parser.add_argument(option, dest='binary', type=pathlib.Path, required=True)
+	binary = parser.parse_args().binary.resolve()
 	if not binary.is_file():
 		parser.error(f'Cannot find the native renderer at {binary}')
 	return binary

@@ -80,6 +80,7 @@ def save_pair(work: pathlib.Path, frames: list[PIL.Image.Image], durations: list
 def classroom_previews(work: pathlib.Path) -> None:
 	"""Preserve the builders' union crops and choose a useful still from each loop."""
 	for folder, name, still in (
+		("replication_fork", "replication_fork", 80),
 		("quaternary/2HHB", "hemoglobin", 38),
 		("quaternary/1BKV", "collagen", 75),
 		("showcase/1TIM", "isomerase", 14),
@@ -99,10 +100,11 @@ def classroom_previews(work: pathlib.Path) -> None:
 			continue
 		render = json.loads(record.read_text())
 		step = 1 if render["fps"] == 10 else 2
+		size = (896, 448) if name == "replication_fork" else (192, 192)
 		frames = []
 		for i in range(0, render["frames"], step):
 			with PIL.Image.open(directory / "frames" / f"frame_{i:03d}.png") as image:
-				image.thumbnail((192, 192), PIL.Image.Resampling.BICUBIC)
+				image.thumbnail(size, PIL.Image.Resampling.BICUBIC)
 				frames.append(image.copy())
 		durations = [1000 * step // render["fps"]] * len(frames)
 		save_pair(work, frames, durations, name + "_demo.webp", name + "_poster.webp", still)

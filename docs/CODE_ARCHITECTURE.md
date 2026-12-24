@@ -3,7 +3,7 @@
 ## Overview
 
 Each classroom animation has a runnable script in [builders/](../builders/). The script
-chooses a structure, colors and motion. The Python library in
+chooses the structures, colors and motion. The Python library in
 [protein_animator/](../protein_animator/) handles work the builders share. The library
 does not import builders. A single clip and the full gallery use the same `build(binary)`
 function for each molecule.
@@ -12,7 +12,7 @@ function for each molecule.
 
 - [source_me.sh](../source_me.sh) puts the checkout root on `PYTHONPATH` so a directly
   invoked script can import the library. [cli.py](../protein_animator/cli.py) resolves
-  the required `--illustrate` executable.
+  `--illustrate` for gallery renders or `--protein-svg` for the replication fork.
 - [examples/showcase/render.py](../examples/showcase/render.py) calls the twelve builders
   in order, then copies the two HTML pages into their output directories. The pages play
   local MP4s. A single builder produces its own media without assembling either page.
@@ -21,6 +21,8 @@ function for each molecule.
   native JSON scenes and invokes the external Rust renderer for each view.
 - [native.py](../protein_animator/native.py) supplies NumPy rotation and framing math,
   SHA-256 hashing and Pillow canvas restoration. Both GroEL scripts also use it.
+- [svg.py](../protein_animator/svg.py) places native SVG proteins by a molecular pivot,
+  builds a vector loop and passes complete illustrations to `rsvg-convert`.
 - [delivery.py](../protein_animator/delivery.py) runs [tools/encode_loop.py](../tools/encode_loop.py)
   as a command. The encoder checks the PNG sequence, calls FFmpeg and saves the poster.
   This keeps the encoder usable on its own, as described in
@@ -61,6 +63,19 @@ barrel. The second shows just residues 57-74. Both use the same origin, angle an
 [views.py](../protein_animator/views.py) restores each layer to the native canvas before
 blending with premultiplied alpha. This keeps the segment in place while the barrel fades.
 Myoglobin, crambin and triose phosphate isomerase use the same method.
+
+## Composing the replication fork
+
+[build_replication_fork.py](../builders/build_replication_fork.py) uses two original
+mmCIF files. The Rust `protein_svg` example renders a new pose when an enzyme tilts.
+The SVG library keeps each binding site at the origin of its group and gives its
+gradients unique names. The builder can then move the group along the DNA without
+rendering the same protein again.
+
+One function draws each moment of the [fork](../examples/replication_fork/README.md).
+The animated SVG references stored poses at 10 fps. The slide formats use PNGs rendered
+from the same drawings at 20 fps and the usual encoder. The two enzymes have independent
+illustration scales.
 
 ## Other animation paths
 
