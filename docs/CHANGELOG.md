@@ -10,13 +10,25 @@
   preview to the README.
 - Show twelve classroom loops with reduced-motion stills and builder links in the README.
   Add a filterable local gallery and a side-by-side comparison of two assemblies.
-- Use adaptive outlines, identify paired bases and disulfides, and fade proteins to
-  reveal heme, the center of GFP and a subunit interface.
+- Highlight paired bases and disulfides. Fade proteins to reveal heme, the center
+  of GFP and a subunit interface.
 - Give each structure a builder. Share framing, coloring, compositing and validation in
   `protein_animator`. Keep the encoder standalone and let callers set frame count and rate.
 
 ### Fixes and Maintenance
 
+- Show overlapping enzyme arrivals and continuous fork movement during stress relief.
+  Distinguish activity at the same time from synchronized binding in the
+  [teaching notes](../examples/replication_fork/README.md#how-the-enzymes-cooperate).
+  Use the course labels Helicase and Topoisomerase.
+- Use the main Rust `illustrate` command for SVG export and keep both editable enzyme
+  drawings. All classroom builders now take the same `--illustrate` argument.
+- Rebuild the twelve gallery loops with the renderer's vector shading and hierarchical
+  outlines. Refresh the README loops, reduced-motion stills and gallery illustrations.
+- Encode full-size WebP loops and posters at quality 95. Use quality 90 in the README
+  helper, reducing the thirteen new loops from 20.67 to 17.56 MiB combined.
+  Check decoded alpha independently of compressed color. Save posters directly with
+  Pillow, removing the capture helper's separate `cwebp` dependency.
 - Refresh the README images without rewriting captions. Sample hemoglobin's 15-second
   turn at 10 fps to stay under 20 MiB. On shorter rebuilds, remove surplus frames and
   scenes from the previous render before encoding.
@@ -34,6 +46,14 @@
 - Refresh the npm lockfile, replace template package metadata and fix the clean script path.
   The dependency update, audit, clean install and codebase checks pass.
 - Synchronized shared style guides, tests, and repository support files from the starter template.
+
+### Decisions and Failures
+
+- The continuous fork animation took 24.7 MiB with lossless color. At quality 95,
+  the final WebP uses 17.8 MiB at 1280 x 640 and 20 fps.
+- In the replication fork, a crossfade made the first and last captions overlap.
+  Fade through transparency for replay. Keep SVG gradients outside the moving protein
+  groups to reduce redraw work in Firefox. Delay the direction arrow until it fits.
 
 ## 2026-12-22
 

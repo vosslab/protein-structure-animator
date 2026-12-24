@@ -12,7 +12,7 @@ function for each molecule.
 
 - [source_me.sh](../source_me.sh) puts the checkout root on `PYTHONPATH` so a directly
   invoked script can import the library. [cli.py](../protein_animator/cli.py) resolves
-  `--illustrate` for gallery renders or `--protein-svg` for the replication fork.
+  `--illustrate` for every builder.
 - [examples/showcase/render.py](../examples/showcase/render.py) calls the twelve builders
   in order, then copies the two HTML pages into their output directories. The pages play
   local MP4s. A single builder produces its own media without assembling either page.
@@ -43,7 +43,8 @@ function for each molecule.
 4. The library starts from [oxillustrate.json](../examples/groel_rotation/oxillustrate.json).
    It sets a transparent background, atom rules, orientation and framing. Each rotation
    has determinant +1, preserving handedness. One origin, scale and depth cover the motion.
-5. The renderer trims each PNG. The library pastes it at the recorded crop origin on a
+5. Rust draws each pose with its vector renderer and exports a trimmed PNG.
+   The library pastes it at the recorded crop origin on a
    640 x 640 transparent canvas. One padded rectangle enclosing all frames then sets the
    final size. Centering each trimmed frame separately would make the molecule drift.
 6. The library compares the coordinate and renderer hashes before and after rendering.
@@ -67,7 +68,7 @@ Myoglobin, crambin and triose phosphate isomerase use the same method.
 ## Composing the replication fork
 
 [build_replication_fork.py](../builders/build_replication_fork.py) uses two original
-mmCIF files. The Rust `protein_svg` example renders a new pose when an enzyme tilts.
+mmCIF files. The Rust `illustrate` command writes an SVG for each distinct enzyme tilt.
 The SVG library keeps each binding site at the origin of its group and gives its
 gradients unique names. The builder can then move the group along the DNA without
 rendering the same protein again.
@@ -100,8 +101,9 @@ frames. These checks address different questions from a visual inspection or sli
 
 The [showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
 records structural selections, visual corrections, decoding, browser and Impress playback
-and a complete rebuild. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for the evidence to
-collect when adapting a builder.
+and a complete rebuild. The [fork verification](../examples/replication_fork/README.md#verification-on-2026-12-23)
+also covers SVG projections and vector playback. See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
+for the evidence to collect when adapting a builder.
 
 ## Extension points
 

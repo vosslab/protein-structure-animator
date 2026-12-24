@@ -46,9 +46,10 @@ Open `output/showcase/index.html` in a browser. The gallery reads ten clips from
 side by side. The [quaternary comparison](../quaternary/README.md) has its own page at
 `output/quaternary/index.html`.
 
-Each builder writes a transparent WebP and poster, an MP4 and GIF on white, PNG frames,
-native scenes, crop metadata and a render record. [render.py](render.py) calls the same
-builders as the individual commands and copies both gallery pages after rendering.
+Each builder writes a transparent WebP loop and poster at quality 95, an MP4 and GIF
+on white, PNG frames, native scenes, crop metadata and a render record.
+[render.py](render.py) calls the individual builders and copies both gallery pages
+after rendering.
 
 ## Teaching questions and selections
 
@@ -116,7 +117,8 @@ compares every field of the selected atom table after writing and reloading `sel
   the recorded disulfides at 2.004, 2.035 and 2.051 angstroms. Each highlighted DNA pair
   combined complementary bases on opposite strands.
 - Compared adaptive and reference outlines on trypsin, crambin, hemoglobin and the nucleosome.
-  Used the updated Rust default for all twelve. The first trypsin swing hid benzamidine.
+  Rebuilt all twelve with the vector default in the SVG-capable `illustrate` 26.12.0.
+  The first trypsin swing hid benzamidine.
   A 26-degree offset and a 22-degree swing kept pink visible. Shifting the lysozyme camera
   kept both Glu35 and Asp52 visible. Calcium can still disappear behind trypsin.
 - Rendered all 2,050 frames with a single Rust executable. Five fresh renders per builder,
@@ -125,15 +127,15 @@ compares every field of the selected atom table after writing and reloading `sel
 - Decoded every MP4, GIF and WebP and inspected intermediate frames and loop seams.
   Hemoglobin uses 150 frames at 10 fps and collagen uses 300 at 20 fps, both for 15 seconds.
   The other ten use 160 frames at 16 fps for 10 seconds (9.999 seconds in WebP). GIFs and
-  WebPs loop continuously. WebPs retained transparent margins. All 48 classroom media files
-  were under 20 MiB.
+  WebPs loop continuously. The quality-95 WebPs retained the source alpha across all
+  2,050 frames. The largest of the 48 files was the 15.43 MiB hemoglobin GIF.
 - Chrome played all twelve local MP4s. Checked pause, four filters, enlargement, resume
   and reduced-motion start. A second hemoglobin build replaced an earlier 300-frame
   sequence with 150 frames and left unrelated files in place.
-- On a local rendering of the README, Chrome 159 and Firefox 162 played all fifteen
+- On a local rendering of the README, Chrome 159 and Firefox 162 played all sixteen
   loops past the first cycle and selected stills for reduced motion. The four tables
   fit desktop and phone widths. All twelve classroom previews retained transparent
-  margins, and the largest preview was 1.89 MiB.
+  margins. The largest quality-90 preview in this set was hemoglobin at 1.87 MiB.
 - LibreOffice Impress 26.8.4.1 on macOS played all twelve embedded MP4s in a windowed
   slideshow with one movie per slide. The slides advanced every four seconds.
   Captures showed changing views on each slide. With all twelve movies on a single

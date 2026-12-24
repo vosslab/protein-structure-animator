@@ -7,18 +7,19 @@ Watch a replication fork open, trace the base pairs in DNA or look inside a turn
 
 ## Opening a DNA replication fork
 
-Watch the bracket above the DNA. How does the width of one turn change as helicase advances?
+How can helicase keep opening DNA when each turn adds strain ahead of the fork?
 
 <a href="docs/screenshots/replication_fork_demo.webp">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/replication_fork_poster.webp">
     <img src="docs/screenshots/replication_fork_demo.webp" width="896"
-      alt="Gold helicase opens the strands to the right. Purple topoisomerase relieves extra twist ahead.">
+      alt="Gold helicase separates DNA as purple topoisomerase relieves extra twist ahead. The bracket narrows and widens while the fork advances.">
   </picture>
 </a>
 
-This 14-second schematic combines Rust SVG views of two bacterial enzymes with drawn DNA.
-The bracket narrows as twist builds up and widens as topoisomerase relieves it.
+Watch both enzymes work in this 14-second schematic. Gold helicase separates the strands.
+Purple topoisomerase relieves strain ahead of the moving fork. The bracket spans one turn.
+Its dashed end marks the original width.
 
 [Build the animated SVG and slide video](examples/replication_fork/README.md) |
 [See the builder](builders/build_replication_fork.py) |

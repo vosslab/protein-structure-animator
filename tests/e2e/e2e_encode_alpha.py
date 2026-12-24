@@ -34,10 +34,10 @@ def main() -> None:
 			assert animation.n_frames == 125 and animation.info['loop'] == 0
 			for index, source in enumerate(sources):
 				animation.seek(index)
-				assert animation.convert('RGBA').tobytes() == source.tobytes(), index
+				assert animation.getchannel('A').tobytes() == source.getchannel('A').tobytes(), index
 				assert animation.info['duration'] == 40, index
 		with PIL.Image.open(out / 'poster.webp') as poster:
-			assert poster.convert('RGBA').tobytes() == sources[0].tobytes()
+			assert poster.getchannel('A').tobytes() == sources[0].getchannel('A').tobytes()
 		with PIL.Image.open(out / 'animation.gif') as animation:
 			assert animation.n_frames == 125 and animation.info['loop'] == 0
 			for index in range(125):
@@ -64,7 +64,7 @@ def main() -> None:
 			pixel = frame.getpixel((24, 40))
 			assert all(abs(value - expected) <= 10
 				for value, expected in zip(pixel, (127, 127, 255))), (index, pixel)
-		print('PASS: 125 frames at 40 ms; WebP/poster exact RGBA; GIF opaque white; '
+		print('PASS: 125 frames at 40 ms; WebP/poster exact alpha; GIF opaque white; '
 			'MP4 white background and semitransparent blue composite (tolerance 10).')
 
 

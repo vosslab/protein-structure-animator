@@ -21,6 +21,7 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 
 - For the README motion preview, use animated WebP instead of GIF.
 - I want actual transparency in animated WebP, with tighter framing around each protein.
+- I prefer WebP at quality 95 (`-q 95`) over lossless WebP. Quality 90 is fine too.
 - I approved the ATP synthase motor proposal: a fixed camera, rotor moving against stator,
   membrane context, a shaft-revealing cutaway, and a few labels.
 
@@ -52,3 +53,5 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
   [PYTEST_STYLE.md](PYTEST_STYLE.md).
 - I want schematic DNA with helicase and topoisomerase coming in to show the first stage
   of DNA replication. I prefer the Rust renderer's SVG output to its raster output.
+- Check the research on how topoisomerase relieves strain as helicase unwinds DNA.
+  The timing can differ from the lecture slides.

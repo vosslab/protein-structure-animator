@@ -23,6 +23,8 @@ shared by the classroom builders and GroEL.
 See [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) for what to check before teaching
 with a clip. Each example records its own scientific interpretation and limits.
 
+- [Replication fork](../examples/replication_fork/README.md#verification-on-2026-12-23)
+  checks native SVG poses, the schematic helix, browser animation and the slide loop.
 - [examples/showcase/README.md](../examples/showcase/README.md#verification-on-2026-12-23)
   records selections, visibility, decoding, browser and Impress playback and sampled fresh renders.
 - [oxillustrate_integration.md](active_plans/workstreams/oxillustrate_integration.md)

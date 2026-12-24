@@ -2,8 +2,8 @@
 """Refresh README images from the example frames available on this machine.
 
 Run: source source_me.sh && python3 devel/capture_readme_visuals.py
-Requires the declared Pillow dependency with WebP support and cwebp on PATH. Each clip keeps
-one fixed canvas and framing; molecular images are never enlarged or re-rendered here.
+Requires Pillow with WebP support. Each clip keeps one fixed canvas and framing.
+Molecular images are never enlarged or re-rendered here.
 """
 
 # Standard Library
@@ -65,9 +65,7 @@ def save_pair(work: pathlib.Path, frames: list[PIL.Image.Image], durations: list
 	"""Write an infinite WebP loop and one matching reduced-motion view."""
 	frames[0].save(work / animation, save_all=True, append_images=frames[1:],
 		quality=90, loop=0, duration=durations)
-	frames[still].save(work / "poster.png")
-	subprocess.run(["cwebp", "-quiet", "-q", "90", str(work / "poster.png"),
-		"-o", str(work / poster)], check=True)
+	frames[still].save(work / poster, quality=90)
 	for name in (animation, poster):
 		size = (work / name).stat().st_size
 		if size >= 20 * 1024 * 1024:
@@ -113,8 +111,6 @@ def classroom_previews(work: pathlib.Path) -> None:
 #============================================
 def main() -> None:
 	"""Leave the Markdown and all previews without source frames intact."""
-	if shutil.which("cwebp") is None:
-		raise RuntimeError("Install cwebp before capturing README visuals.")
 	if not PIL.features.check("webp"):
 		raise RuntimeError("Install Pillow with WebP support before capturing README visuals.")
 	# Sample the five-second source uniformly without duplicating the loop endpoint.

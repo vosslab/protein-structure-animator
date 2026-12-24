@@ -24,11 +24,12 @@ authoritative code or contract document, rather than a person.
 
 ### A schematic replication fork with native SVG proteins
 
-**Decision.** Draw the parental DNA and use the Rust `protein_svg` exporter for each
-enzyme pose. Place each pose by its DNA binding site on a single fixed canvas.
+**Decision.** Draw the parental DNA and use Rust `illustrate` to export each enzyme
+pose as SVG. Overlap the enzymes' approaches and show one continuous fork advance.
 
-**Why.** A drawn helix makes the change in twist legible. The deposited coordinates give
-the enzymes their distinct shapes. Reusing the SVG poses keeps the vector loop under 20 MiB.
+**Why.** A pause before topoisomerase arrives suggests an obligatory wait. The evidence
+supports overlapping activity. The bracket shows how one turn of constrained DNA
+changes as helicase advances. Reusing the SVG poses keeps the vector loop under 20 MiB.
 
 **Consequence.** The protein scales and timing serve the diagram. Identify the structural
 sources, omissions and staged motion beside the example. Keep the fork separate from the
@@ -56,13 +57,15 @@ assets and their capture records.
 
 ### Preserve native alpha and registration
 
-**Decision.** Preserve native straight alpha through PNG, animated WebP and posters. Reconstruct
-fixed Rust animation canvases using the native crop origin while retaining unconditional trimming.
-Use one whole-motion union crop and padding, with fixed scale and aspect. MP4 and GIF composite
-explicitly onto white.
+**Decision.** Use WebP quality 95 for full-size loops and posters, and quality 90
+for README previews and stills. Keep the original alpha.
+Place each trimmed Rust frame on the fixed canvas using the recorded crop origin.
+Use one padded crop for the whole motion. Composite MP4 and GIF onto white.
 
-**Why.** Native alpha preserves white atoms and outline coverage. Independently centering trimmed
-frames can introduce wobble; equal image dimensions alone do not establish registration.
+**Why.** The moving fork exceeded 20 MiB with lossless color. Quality 95 keeps the
+resolution and frame rate. Quality 90 cut the thirteen new README loops by 15 percent
+with the labels and highlighted atoms still legible. Native alpha preserves white atoms and outline coverage.
+Centering each trimmed frame separately can make the molecule wobble.
 
 **Consequence.** Require the current sibling metadata interface rather than obsolete `trim:false`
 scenes. Avoid chromakey and fake structural anchors. Native GroEL and Mol* hexokinase alpha

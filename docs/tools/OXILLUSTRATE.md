@@ -1,7 +1,7 @@
 # Canonical Goodsell rendering
 
 The external `goodsell-oxillustrate-rs` CLI is the canonical Goodsell renderer for
-this project. It draws atom spheres in a single PNG or lossless WebP. Python supplies
+this project. It draws atom spheres in SVG, PNG or WebP. Python supplies
 the camera or moving coordinates for each frame. Use [MOLSTAR.md](MOLSTAR.md) for
 smooth surfaces and interactive views.
 
@@ -18,10 +18,11 @@ For the classroom inputs, run one builder from the project root.
 source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
-The twelve gallery builders require `--illustrate`. They use the Rust renderer's default
-outlines. The 2026-12-23 build uses adaptive outlines that adjust to the size of
-the projected spheres. To see the effect, compare the edges around the trypsin pocket
-in the [README](../../README.md#look-inside-a-pocket).
+The [twelve gallery builders](../../README.md#twelve-structures-in-motion) use the
+renderer's default style. The build used here draws SVG with ambient lighting
+and hierarchical outlines, then rasterizes the result internally for PNG frames.
+Earlier builds used adaptive Goodsell outlines. The executable hash in `render.json`
+identifies the build used.
 
 Most builders invoke the CLI once per frame. For a translucent view, the builder also
 renders the highlighted atoms alone, using the same camera. [USAGE.md](../USAGE.md)
@@ -31,8 +32,8 @@ coordinate checks.
 
 ## Vector illustrations
 
-The [replication fork](../../examples/replication_fork/README.md) calls the Rust
-`protein_svg` example with an input mmCIF and scene JSON. Its ambient lighting and
+The [replication fork](../../examples/replication_fork/README.md) calls `illustrate`
+with an input mmCIF, a scene JSON and an `.svg` output path. Ambient lighting and
 hierarchical outlines are part of the vector artwork. See the
 [build command](../INSTALL.md#svg-tools-for-the-replication-fork).
 
@@ -76,7 +77,7 @@ adds MP4, GIF, animated WebP and a poster in the same parent directory.
 
 ## Native scene contract
 
-The CLI takes positional local input, `--scene` JSON and `--output` PNG/WebP. Native input support
+The CLI takes positional local input, `--scene` JSON and `--output` SVG, PNG or WebP. Native input support
 includes mmCIF, PDB and PDBML; model and assembly selection are explicit native capabilities.
 Scene rules control selection/coloring, orientation and framing. Current native output always
 trims; `trim:false` is obsolete and rejected. Optional `--metadata PATH` writes

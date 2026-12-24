@@ -15,7 +15,7 @@ supply `--count` and `--fps` automatically.
 | Sequence | Frames | Frames per second | Duration |
 | --- | --- | --- | --- |
 | [Replication fork](../../examples/replication_fork/README.md) slide media | 280 | 20 | 14 seconds |
-| Replication fork animated SVG and README preview | 140 | 10 | 14 seconds |
+| Replication fork animated SVG and README preview | 140 samples | 10 | 14 seconds |
 | ATP synthase, hexokinase or short GroEL | 125 | 25 | 5 seconds |
 | Ten structures in `output/showcase/` | 160 | 16 | 10 seconds |
 | Hemoglobin in `output/quaternary/2HHB/` | 150 | 10 | 15 seconds |
@@ -31,28 +31,30 @@ source source_me.sh && python3 tools/encode_loop.py output/showcase/3PTB/frames 
 source source_me.sh && python3 tools/encode_loop.py output/groel_rotation_oxillustrate/frames
 ```
 
-The standalone encoder writes H.264 MP4 with yuv420p and faststart, lossless animated
-WebP, palette GIF and a static WebP poster. GIF and WebP request continuous looping.
+The standalone encoder writes H.264 MP4 with yuv420p and faststart, animated WebP,
+palette GIF and a static WebP poster. GIF and WebP request continuous looping.
 Enable repeat in the MP4 player. For the separate 20-second GroEL course version,
 [biochem.py](../../examples/groel_rotation/biochem.py) checks 500 frames, then runs
 FFmpeg itself to encode an opaque, lossy WebP at 25 fps.
 
 ## Transparency and previews
 
-Animated WebP and its poster retain source alpha. MP4 and GIF explicitly composite onto white
-before encoding; neither is the transparent delivery. Use native transparent source frames rather
-than removing white from opaque molecular images. The real-codec regression command is
-`source source_me.sh && python3 tests/e2e/e2e_encode_alpha.py`; its synthetic 125-frame probe
-checks exact decoded WebP/poster RGBA, opaque GIF, and white-composited MP4. See
-[atp_synthase_encoder.md](../active_plans/reports/atp_synthase_encoder.md) for measured limits.
-Native ATP delivery also verifies exact alpha, exact RGB wherever alpha is nonzero and exact
-light/dark composites. Lossless WebP can normalize invisible RGB under alpha zero; raw RGBA
-identity at fully transparent pixels is not promised for native sources.
+The shared encoder uses WebP quality 95 for full-size loops and posters
+(`-quality 95` in FFmpeg's `libwebp_anim` and `quality=95` in Pillow).
+The README helper uses `quality=90` for loops and stills, matching the
+[screenshot setting](../REPO_STYLE.md#screenshot-format) of `cwebp -q 90`.
+Both settings compress color and preserve alpha. Always start from the transparent
+PNG frames. MP4 and GIF composite onto white.
+
+Run `source source_me.sh && python3 tests/e2e/e2e_encode_alpha.py` to check the
+codecs with 125 synthetic frames. It checks the decoded WebP and poster alpha,
+opaque GIF and white-composited MP4. The [original ATP report](../active_plans/reports/atp_synthase_encoder.md)
+records measurements from the earlier lossless encoder.
 
 Transparent source examples use `output/groel_rotation_alpha/frames` and
 `output/hexokinase_closure_alpha/frames`; ATP uses `output/atp_synthase_motor/frames`.
-These three README loops each use 60 samples totaling five seconds at 12 fps average, quality-90 color and exact
-source alpha. Fixed canvases are 480 x 720 ATP, 640 x 480 GroEL and 360 x 540 hexokinase. See
+These three README loops each use 60 samples totaling five seconds at 12 fps average.
+Fixed canvases are 480 x 720 ATP, 640 x 480 GroEL and 360 x 540 hexokinase. See
 [atp_synthase_gallery.md](../active_plans/reports/atp_synthase_gallery.md) for crops and checks.
 A preview uses one union crop across the full motion, including outlines and labels, with one
 fixed aspect and scale. Paste RGBA without an extra mask: applying alpha twice changes edge
@@ -63,8 +65,8 @@ acceptance checks; a synthetic codec pass does not establish them.
 ## Refresh the README loops
 
 Run the [classroom build](../USAGE.md#compare-several-molecules) or the separate
-[fork builder](../USAGE.md#open-a-replication-fork) first. With `cwebp` on
-your path, run the capture helper at the checkout root.
+[fork builder](../USAGE.md#open-a-replication-fork) first. Run the capture helper at
+the checkout root with Pillow's WebP support enabled.
 
 ```bash
 source source_me.sh && python3 devel/capture_readme_visuals.py
@@ -80,7 +82,8 @@ the feature in the reduced-motion view, even when the first frame hides it.
 
 The [fork preview](../../README.md#opening-a-dna-replication-fork) keeps the full
 diagram at 896 x 448 pixels. It samples every second frame. Its reduced-motion image
-shows both enzymes at eight seconds.
+shows both enzymes at eight seconds. WebP may combine identical frames and retain their
+total display time.
 
 The [classroom gallery](../../examples/showcase/README.md) plays the full MP4s. Keep each
 showcase file under 20 MiB. The [collection verification](../../examples/showcase/README.md#verification-on-2026-12-23)

@@ -2,9 +2,8 @@
 
 Watch the [replication fork](../README.md#opening-a-dna-replication-fork) and
 [twelve structure views](../README.md#twelve-structures-in-motion) in the README.
-Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root. The commands below
-assume the classroom inputs are in
-`output/inputs/`. Run `bash examples/showcase/download_inputs.sh` to fetch missing files.
+Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root. Run
+`bash examples/showcase/download_inputs.sh` to fetch missing files into `output/inputs/`.
 
 ## Render one animation
 
@@ -21,7 +20,7 @@ ten seconds. The other files in that directory serve different purposes.
 | File | Use |
 | --- | --- |
 | `animation.mp4` | H.264 video on white for a player or slide deck |
-| `animation.webp` | Transparent loop for a browser |
+| `animation.webp` | Transparent browser loop at quality 95 |
 | `animation.gif` | Loop on white with a limited palette |
 | `poster.webp` | Transparent first frame for a static slide |
 | `render.json` | Source and executable hashes, atom count, crop, dimensions and timing |
@@ -44,7 +43,7 @@ encoding. Rerun that builder once both files are stable.
 Use the [SVG tools](INSTALL.md#svg-tools-for-the-replication-fork) and the same classroom inputs.
 
 ```bash
-source source_me.sh && python3 builders/build_replication_fork.py --protein-svg "$protein_svg"
+source source_me.sh && python3 builders/build_replication_fork.py --illustrate "$illustrate"
 ```
 
 In `output/replication_fork/`, open `animation.svg` in a browser or insert

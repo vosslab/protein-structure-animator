@@ -29,7 +29,11 @@ when removing the trimmed viewBox. For native PNGs, reconstruct a fixed
 RGBA canvas from native crop-origin metadata; never independently recenter trimmed frames or
 restore the obsolete `trim:false` scene key. Preserve native alpha rather than inferring it from
 white pixels. Use one whole-motion union crop, including outlines and labels, with fixed padding
-and one aspect per clip. Flatten MP4 and GIF explicitly onto white; retain alpha in WebP/posters.
+and one aspect per clip. Flatten MP4 and GIF onto white.
+
+Use WebP quality 95 for full-size loops and posters. Use
+[quality 90](REPO_STYLE.md#screenshot-format) for README previews, stills and screenshots.
+Keep the original alpha. See [MEDIA.md](tools/MEDIA.md) for the encoder settings.
 
 1. Identify the protein, experimental states or trajectory, biological assembly, intended teaching
    point and requested media. Verify primary structural records rather than trusting a familiar PDB

@@ -1,9 +1,8 @@
-"""Compose native protein_svg artwork on a fixed vector canvas."""
+"""Compose native illustrate SVGs on a fixed vector canvas."""
 
 import json
 import pathlib
 import subprocess
-import xml.etree.ElementTree as ET
 
 import numpy
 
@@ -17,22 +16,20 @@ def protein(binary: pathlib.Path, source: pathlib.Path, settings: pathlib.Path,
 	center[2] += scene['width'] / scene['framing']['scale']
 	scene['framing']['center'] = center.tolist()
 	settings.write_text(json.dumps(scene, indent=2) + '\n')
-	svg = subprocess.check_output([binary, source, settings], text=True)
+	drawing_path = settings.with_suffix('.svg')
+	subprocess.run([binary, source, '--scene', settings, '--output', drawing_path], check=True)
+	svg = drawing_path.read_text()
 	# Rust trims the viewBox but leaves all geometry in original canvas coordinates.
 	# Prefix the gradient and group IDs so two enzymes can share a document.
 	prefix = 'p' + source.stem + '-'
 	svg = svg.replace('id="', f'id="{prefix}').replace('url(#', f'url(#{prefix}')
-	root = ET.fromstring(svg)
-	root.tag = 'g'
+	# Keep the native markup intact, dropping only the outer SVG viewport.
+	_, viewport = svg.split('<svg ', 1)
+	body, _ = viewport.split('>', 1)[1].rsplit('</svg>', 1)
 	shift = f"translate({-scene['width'] / 2} {-scene['height'] / 2})"
-	root.attrib = {'id': 'p' + source.stem, 'transform': shift}
-	ET.register_namespace('', 'http://www.w3.org/2000/svg')
 	# Keep gradients outside the pose. Otherwise SVG <use> clones all of them on every tick.
-	art = ''
-	for gradients in root.findall('{*}defs'):
-		root.remove(gradients)
-		art += ET.tostring(gradients, encoding='unicode')
-	art += ET.tostring(root, encoding='unicode')
+	definitions, end, drawing = body.rpartition('</defs>')
+	art = definitions + end + f'<g id="p{source.stem}" transform="{shift}">{drawing}</g>'
 	return art
 
 

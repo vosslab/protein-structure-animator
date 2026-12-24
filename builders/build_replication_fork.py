@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Open a bacterial replication fork with two native Rust protein SVGs."""
 
+import collections.abc
 import functools
 import json
 import math
@@ -15,10 +16,12 @@ import protein_animator.svg as svg
 FPS = 20
 COUNT = 14 * FPS
 OUT = native.ROOT / 'output/replication_fork'
-START, GATE, PITCH = 310, 970, 220
+START, PITCH = 280, 182
+GATE = START + 4 * PITCH
 CY, RADIUS = 290, 46
 BLUE = ('#113e77', '#288cdb', '#93dbff')
 TEAL = ('#01534f', '#12b5a3', '#8df1db')
+Protein = collections.abc.Callable[[str, float], str]
 
 
 def ease(x: float, start: float, end: float) -> float:
@@ -28,10 +31,12 @@ def ease(x: float, start: float, end: float) -> float:
 
 
 def fork_geometry(t: float) -> tuple[float, float]:
-	"""Keep three turns ahead of the moving fork until gyrase releases the extra turn."""
-	fork = START + PITCH * ease(t, 2.8, 6.7) + 160 * ease(t, 10.2, 12.8)
-	turns = 3 - ease(t, 7.9, 10.1)
-	pitch = (GATE - fork) / turns if t < 10.1 else PITCH
+	"""Show one continuous advance as gyrase relieves strain on the paired DNA."""
+	unwound = 2 * ease(t, 2.8, 12.8)
+	fork = START + PITCH * unwound
+	# First the turns accumulate ahead. Then relief catches up with unwinding.
+	turns = 4 - unwound * ease(t, 6.6, 10.4)
+	pitch = (GATE - fork) / turns
 	return fork, pitch
 
 
@@ -66,7 +71,7 @@ def dna(fork: float, pitch: float, opening: float) -> str:
 	"""A right-handed helix. Blue crosses in front on each descending half turn."""
 	points = [(x, height(x, fork, pitch, opening)) for x in range(90, 1191, 2)]
 	art = '<g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="11">'
-	for x, offset in points[5::10]:
+	for x, offset in points[5::9]:
 		# Base halves stay attached to their respective strands as the fork opens.
 		span = min(RADIUS - 3, offset)
 		for sign, color in ((1, '#76bce9'), (-1, '#59ccbc')):
@@ -117,7 +122,7 @@ def label(text: str, x: float, y: float, size: int, color: str) -> str:
 	return art
 
 
-def illustration(t: float, protein) -> str:
+def illustration(t: float, protein: Protein) -> str:
 	fork, pitch = fork_geometry(t)
 	opening = ease(t, .2, 1.8)
 	art = dna(fork, pitch, opening)
@@ -126,17 +131,20 @@ def illustration(t: float, protein) -> str:
 		art += label(f'{upper}&#8242;', x, CY - offset + 11, 34, BLUE[0])
 		art += label(f'{lower}&#8242;', x, CY + offset + 11, 34, TEAL[0])
 	# Follow the distance between two consecutive blue crests.
-	if 2.4 < t < 10.9:
-		alpha = ease(t, 2.4, 2.9) - ease(t, 10.4, 10.9)
-		ink = '#a33d26' if pitch < 190 else '#384c65'
+	if t > 2.4:
+		alpha = ease(t, 2.4, 2.9)
+		ink = '#a33d26' if t < 7.8 else '#6335a3'
 		art += f'<g opacity="{alpha:.3f}">'
+		# The dashed end marks the original pitch as the bracket narrows.
+		art += f'<path d="M{fork:.1f} 187h{PITCH}v26" stroke="#637a92"'
+		art += ' fill="none" stroke-width="4" stroke-dasharray="7 6"/>'
 		bracket = f'<path d="M{fork:.1f} 213v-26h{pitch:.1f}v26" fill="none" stroke-linecap="round"'
 		art += bracket + ' stroke="white" stroke-width="9"/>'
 		art += bracket + f' stroke="{ink}" stroke-width="4"/>'
 		art += label('One turn', fork + pitch / 2, 166, 30, ink) + '</g>'
-	if 4.25 < t < 6.8 or 10.2 < t < 13.1:
-		alpha = ease(t, 4.25, 4.7) - ease(t, 6.2, 6.8) + ease(t, 10.2, 10.8) - ease(t, 12.6, 13.1)
-		art += f'<g transform="translate({fork - 250:.1f} 300)" opacity="{alpha:.3f}">'
+	if t > 6:
+		alpha = ease(t, 6, 6.5)
+		art += f'<g transform="translate({fork - 235:.1f} 300)" opacity="{alpha:.3f}">'
 		art += label('Fork direction', 0, -19, 28, '#294965')
 		arrow = '<path d="M-56 0h112m-16 -15l16 15 -16 15" fill="none" stroke-linecap="round"'
 		art += arrow + ' stroke="white" stroke-width="12"/>'
@@ -150,21 +158,20 @@ def illustration(t: float, protein) -> str:
 		art += protein('4ESV', ease(t, 1.8, 2.8)) + '</g></g>'
 		art += f'<g opacity="{ease(t, 2.4, 2.8):.3f}">'
 		art += label('Helicase', x, 545, 34, '#934700') + '</g>'
-	if t > 6:
-		land = ease(t, 6, 7.8)
+	if t > .9:
+		land = ease(t, .9, 2.7)
 		x = GATE + 84 * (1 - land)
 		y = CY + 9 - 163 * (1 - land)
-		art += f'<g opacity="{ease(t, 6, 6.6):.3f}">'
+		art += f'<g opacity="{ease(t, .9, 1.5):.3f}">'
 		art += f'<g transform="translate({x:.1f} {y:.1f}) scale({.58 + .42 * land:.3f})">'
 		art += protein('6RKS', land) + '</g></g>'
-		art += f'<g opacity="{ease(t, 7.1, 7.5):.3f}">'
+		art += f'<g opacity="{ease(t, 2.35, 2.75):.3f}">'
 		art += label('Topoisomerase', x, 96, 34, '#6335a3') + '</g>'
 	captions = [(0, 'DNA opens at the origin.'),
-		(1.8, 'Helicase binds one exposed strand.'),
-		(3.6, 'Helicase separates the two strands.'),
-		(5.5, 'The DNA ahead winds tighter.'),
+		(2, 'Helicase encircles one strand. Topoisomerase binds ahead.'),
+		(4.9, 'Helicase unwinds DNA. Twist builds ahead.'),
 		(7.8, 'Topoisomerase relieves the extra twist.'),
-		(10.6, 'The fork moves forward.')]
+		(10.6, 'Relieving the strain keeps the fork moving.')]
 	caption = next(line for start, line in reversed(captions) if t >= start)
 	art += label(caption, 640, 608, 40, '#152d45')
 	return art
@@ -180,7 +187,7 @@ def document(art: str) -> str:
 	return scene
 
 
-def frame(t: float, protein) -> str:
+def frame(t: float, protein: Protein) -> str:
 	# Fade out between plays so two captions never overlap or imply reverse motion.
 	if t > 13.1:
 		opacity = ease(abs(t - 13.525), 0, .425)
@@ -191,7 +198,7 @@ def frame(t: float, protein) -> str:
 	return scene
 
 
-def vector_loop(protein) -> str:
+def vector_loop(protein: Protein) -> str:
 	"""Reuse each native pose. At 10 fps the standalone SVG stays under 20 MiB."""
 	poses = []
 
@@ -228,4 +235,4 @@ def build(binary: pathlib.Path) -> None:
 
 
 if __name__ == '__main__':
-	build(protein_animator.cli.renderer(__doc__, '--protein-svg'))
+	build(protein_animator.cli.renderer(__doc__))

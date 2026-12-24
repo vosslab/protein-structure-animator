@@ -41,7 +41,7 @@ to their locations. Keep the two output directories side by side when copying th
 | --- | --- |
 | `inputs/` | Original RCSB mmCIF downloads, including expanded assemblies where requested |
 | `showcase/index.html` | All twelve animations |
-| `replication_fork/` | Animated and still SVGs, enzyme scene settings, frames, slide media and render record |
+| `replication_fork/` | Animated SVG, still, both enzyme SVGs and settings, frames, slide media and render record |
 | `showcase/<ID>/` | Ten individual builds, each with a generated `selected.cif` |
 | `quaternary/index.html` | Two-structure comparison |
 | `quaternary/2HHB/` and `quaternary/1BKV/` | Two builds rendered directly from the deposits |

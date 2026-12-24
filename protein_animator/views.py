@@ -111,7 +111,7 @@ def render_views(binary: pathlib.Path, source: pathlib.Path, xyz: numpy.ndarray,
 	template = ROOT / 'examples/groel_rotation/oxillustrate.json'
 	scene = json.loads(template.read_text())
 	scene['background'] = None
-	# Use the renderer's scale-aware outline defaults at each molecule's scale.
+	# Use the renderer's own outlines instead of the GroEL scene's settings.
 	del scene['outlines']
 	origin, scale, depth = native.fixed_framing(xyz)
 	frames, scenes = out / 'frames', out / 'scenes'

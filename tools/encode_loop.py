@@ -54,14 +54,14 @@ def encode(frames: pathlib.Path, count: int, fps: int) -> None:
 	subprocess.run(opaque_command + ['-filter_complex', composite,
 		'-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p',
 		'-movflags', '+faststart', str(out / 'animation.mp4')], check=True)
-	subprocess.run(command + ['-c:v', 'libwebp_anim', '-lossless', '1', '-loop', '0',
+	subprocess.run(command + ['-c:v', 'libwebp_anim', '-quality', '95', '-loop', '0',
 		str(out / 'animation.webp')], check=True)
 	subprocess.run(opaque_command + ['-filter_complex',
 		composite + ',split[a][b];[a]palettegen=stats_mode=full[p];'
 		'[b][p]paletteuse=dither=sierra2_4a',
 		'-loop', '0', str(out / 'animation.gif')], check=True)
 	with PIL.Image.open(frames / 'frame_000.png') as image:
-		image.save(out / 'poster.webp', lossless=True)
+		image.save(out / 'poster.webp', quality=95)
 
 
 if __name__ == '__main__':
