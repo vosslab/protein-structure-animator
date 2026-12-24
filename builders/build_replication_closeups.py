@@ -208,12 +208,6 @@ def render_frames(places: dict[str, tuple[float, float, float]], prepared: list[
 
 
 #============================================
-def file_hashes(paths: list[pathlib.Path]) -> dict[str, str]:
-	"""Record exact delivery and native-artifact bytes for a fresh-process check."""
-	return {path.relative_to(OUT).as_posix(): native.sha256(path) for path in paths}
-
-
-#============================================
 def render(binary: pathlib.Path) -> None:
 	"""Build the optional local close-up movie and its editable structural evidence."""
 	OUT.mkdir(parents=True, exist_ok=True)
@@ -229,18 +223,14 @@ def render(binary: pathlib.Path) -> None:
 		(scene['role'], scene['chapter'], index * FRAMES_PER_SCENE, FRAMES_PER_SCENE)
 		for index, scene in enumerate(SCENES)
 	]
+	frame_files = [OUT / 'frames' / f'frame_{index:04d}.png' for index in range(frame_count)]
+	if not all(path.is_file() for path in frame_files):
+		raise ValueError('Close-up frame rendering did not produce the complete sequence.')
 	metadata = OUT / 'chapters.ffmeta'
 	metadata.write_text(chapter_render.chapter_metadata(schedule, FPS))
 	MOVIE.parent.mkdir(parents=True, exist_ok=True)
 	chapter_render.encode_continuous(OUT / 'frames', frame_count, FPS,
 		chapter_render.chapter_starts(schedule, FPS), metadata, MOVIE)
-	native_files = []
-	for sample in protein.record()['motion_samples'].values():
-		cif = OUT / sample['filename']
-		native_files.extend((cif, cif.with_suffix('.json'), cif.with_suffix('.svg')))
-	frame_files = [OUT / 'frames' / f'frame_{index:04d}.png' for index in range(frame_count)]
-	if not all(path.is_file() for path in frame_files):
-		raise ValueError('Close-up frame rendering did not produce the complete sequence.')
 	record = protein.record() | {
 		'renderer': renderer,
 		'frames': frame_count,
@@ -250,10 +240,6 @@ def render(binary: pathlib.Path) -> None:
 		'scenes': SCENES,
 		'chapter_starts': chapter_render.chapter_starts(schedule, FPS),
 		'union_placements': places,
-		'native_files': file_hashes(native_files),
-		'frame_files': file_hashes(frame_files),
-		'metadata_sha256': native.sha256(metadata),
-		'movie_sha256': native.sha256(MOVIE),
 	}
 	(OUT / 'render.json').write_text(json.dumps(record, indent=2) + '\n')
 

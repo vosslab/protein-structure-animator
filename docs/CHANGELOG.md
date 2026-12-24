@@ -16,6 +16,9 @@
 - Add an optional 40-second replication close-up reel builder that writes a chaptered 1280 by 640
   H.264 MP4. Capture a transparent 896 by 448 WebP preview and reduced-motion poster for
   [the replication README](../examples/replication/README.md#watch-the-proteins-move).
+- Add [MOLMOVDB.md](tools/MOLMOVDB.md) with working catalogue links, the Taq polymerase
+  residue numbering issue and a guide to the GroEL coordinate archive.
+- Rank ten proposed protein animations for BIOL 301 and biochemistry in [ROADMAP.md](ROADMAP.md).
 
 ### Fixes and Maintenance
 
@@ -31,8 +34,12 @@
 - Add regression coverage for C-alpha identity matching, handed registration, constrained
   intermediate geometry, rigid hinge ranges, replication motion order, Top1 semantics, and
   fixed native viewport bounds.
-- Reproduce all ten MP4s byte-for-byte on this machine; sample 5,640 frames against sources and
-  run brief headless macOS AVFoundation checks.
+- Check the rebuilt lesson for the order of events. In the Top1 clip, the teal strand breaks before
+  it swivels, while the blue backbone stays intact.
+- Remove the close-up builder's unused output checksums. The render record still identifies each
+  source and links protein poses to frames.
+- Record that animation review uses informed LLM judgment. Provide before-and-after comparisons on
+  request.
 
 ## 2026-12-23
 

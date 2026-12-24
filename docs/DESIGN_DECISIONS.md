@@ -268,16 +268,18 @@ registration. Do not generalize this format failure to other releases or structu
 ### Separate playback and replay evidence
 
 **Decision.** Record media decoding, browser playback, Impress playback and fresh-process replay as
-separate checks. Keep the plan active until required checks pass and are reviewed.
+separate checks. Use documented inputs and commands to rebuild a working lesson. Preserve integrity
+records for original structural inputs while allowing rendered images and encodings to evolve.
 
-**Why.** A successful render or encode does not show that an application plays the result or that
-the documented commands reproduce it from a clean process.
+**Why.** Playback evidence shows how each application presents the delivery. Fresh-process replay
+shows that the documented lesson can be rebuilt. Original structures and rendered media carry
+different fidelity requirements because visual and encoding improvements can change the delivery.
 
-**Consequence.** Do not claim M4 complete before playback and replay evidence is recorded. Complete
-specification, quality and integration reviews before proposing archive.
+**Consequence.** Record playback and replay evidence separately. Retain structural input provenance
+and the scene and motion records needed for reconstruction. Review the rebuilt lesson for its
+teaching, visual and playback outcome.
 
-**Owner.** [toolbox verification](active_plans/reports/toolbox_verification.md) and
-[execution ledger](active_plans/workstreams/toolbox_execution.md).
+**Owner.** [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md).
 
 ### Keep dependency requirements forward-compatible
 

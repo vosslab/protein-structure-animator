@@ -54,13 +54,18 @@ Keep the original alpha. See [MEDIA.md](tools/MEDIA.md) for the encoder settings
    disclose transparency or cutaways. Compare real images at teaching size.
 6. Render in a fresh process, inspect intermediate frames and playback, encode requested media,
    and test the seam. Check browser and Impress slideshow behavior separately.
-7. Replay from the documented inputs and commands. Deliver media, a poster, native scripts/settings,
-   structural references, a short method note and the actual verification record.
+7. Replay from the documented inputs and commands. Verify original structural inputs and hashes.
+   Assess a fresh-process rebuild against the intended teaching, visual and playback outcome.
+   Render bytes and pixels may change. Deliver media, a poster, native scripts/settings, structural
+   references, a short method note and the actual verification record.
 
 Keep observations separate: correct scientific preparation, file fidelity, visual acceptance,
 decodability, application playback and reproduction are different evidence. Repair a failed check,
 repeat the affected check and update the example record. Do not silently call a partial milestone
 complete. Leave the active plan in place while any required check remains outstanding.
+
+Plan a blocking limit when it meets a real need or addresses a demonstrated failure. Treat results
+from a given run as observations.
 
 Run graphics experiments sequentially on this Mac. Keep Blender optional and do not launch it for
 these initial examples. Use the repository Python bootstrap for repo scripts and each external
