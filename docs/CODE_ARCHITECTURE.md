@@ -16,7 +16,7 @@ Shared rendering and delivery live in [protein_animator/](../protein_animator/).
   copies the quaternary page.
 - [capture_readme_visuals.py](../devel/capture_readme_visuals.py) samples rendered media to make
   the WebP loops and stills for the topical galleries. The README highlights use those same files.
-- [inputs.py](../protein_animator/inputs.py) handles both download commands and checks deposits.
+- [inputs.py](../protein_animator/inputs.py) handles the download commands and checks deposits.
   The downloads and the GroEL and ATP builders share `read_assembly` checks for 1OEL and 8DBU.
   When both mmCIF identity fields are `XXXX`, the check compares the assembly remapping's
   polymer entity and original author chain pairs with the accessioned companion deposit.
@@ -35,8 +35,8 @@ Shared rendering and delivery live in [protein_animator/](../protein_animator/).
   [loop encoder](../tools/encode_loop.py) for PNG sequence checks, media and posters.
   Its helpers withdraw the previous completion record before replacing outputs, remove surplus
   numbered files after rendering and publish a new record after validation and encoding.
-  The bacterial film and the protein-only reel use `chapter_schedule` and `encode_chaptered`
-  to place chapter markers and keyframes at the chapter starts.
+  The bacterial film, protein-only reel and molecular motion reel use `chapter_schedule` and
+  `encode_chaptered` to place chapter markers and keyframes at the chapter starts.
 
 ## Data flow through trypsin
 
@@ -151,6 +151,26 @@ second. The 18-second human Top1 clip has its own delivery. The optional
 chapter encoder. It frames each of its eight roles with a whole-motion union box and writes
 `output/replication/protein_motion.mp4`.
 
+## Building a molecular motion study
+
+Each `build_motion_<slug>.py` script selects atoms, matches anchors and authors the teaching
+cues for one study. [landmarks.py](../protein_animator/landmarks.py) reads source identities,
+writes derived coordinate selections and provides `fit(mobile, *, moving_anchors, fixed_anchors)`.
+`Registration` returns the aligned atoms, proper rotation, translation and anchor RMSD. The
+builder owns the correspondence and decides whether to supply an interpolated state between
+the fixed experimental poses in [study.py](../protein_animator/study.py).
+
+[study_projection.py](../protein_animator/study_projection.py) fits the overview and inset
+independently across their full pose sets and restores native base and focus exposures using
+the recorded crop origins. [study_art.py](../protein_animator/study_art.py) uses those same
+projections for the drawn annotation and composites the panels in RGBA.
+[study_delivery.py](../protein_animator/study_delivery.py) owns the shared timeline, encodes media
+and records cameras, poses, phases and input hashes. The
+[reel driver](../examples/molecular_motions/render.py) runs the builders in
+[motion_catalog.py](../builders/motion_catalog.py) order in fresh processes, then uses the completed
+receipts and frames to assemble the reel. The reviewed selections and scientific limits are in
+[STRUCTURES.md](../examples/molecular_motions/STRUCTURES.md).
+
 ## Other animation paths
 
 - The two [GroEL rotations](../examples/groel_rotation/README.md) call `groel.render_rotation`
@@ -181,15 +201,17 @@ exact frame sequence, including indices above `999`.
 The [showcase verification](../examples/showcase/README.md#verification-on-2026-12-23)
 records structural selections, visual corrections, decoding, playback and fresh-render samples
 for the classroom clips. The [replication series verification](../examples/replication/VERIFICATION.md)
-records the chapter evidence. Follow [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md)
-when adapting a builder.
+and [molecular motion verification](../examples/molecular_motions/VERIFICATION.md) record the
+chapter evidence. Follow [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) when adapting a builder.
 
 ## Extension points
 
-Keep the new example's omissions, colors, camera and timing in its builder. Add a new deposit's
-reviewed PDB ID to [inputs.txt](../examples/showcase/inputs.txt). For a second lesson from a
-known deposit, choose a distinct clip name and gallery preview stem. For a classroom molecule,
-add the builder's `CLIP`, `build` function and card to
+Keep the new example's omissions, colors, camera and teaching sequence in its builder. Add any
+new deposit's reviewed PDB ID to the [example's input manifest](FILE_STRUCTURE.md#where-to-add-work).
+For a second lesson from a known deposit, choose a distinct clip name and gallery preview stem.
+For a rotating classroom molecule, add the builder's `CLIP`, `build` function and card to
 [molecule_catalog.py](../builders/molecule_catalog.py). For a capsid, keep the prompt in the
 builder's `CAPSID`. Import a gallery-only declaration in
 [capsid_catalog.py](../builders/capsid_catalog.py) and append it with `CAPSIDS = COMPARISON + (NEW,)`.
+For a motion study included in the reel, add the builder's slug in teaching order to
+[motion_catalog.py](../builders/motion_catalog.py).

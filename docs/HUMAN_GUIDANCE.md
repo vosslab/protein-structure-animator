@@ -98,3 +98,5 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
   grounded in the structure and the builder's assumptions.
 - I want more reusable tools for animation work. Build shared capabilities around tasks the
   examples have in common.
+- I want watchable studies for all ten molecular motions on the Gerstein-inspired list, with
+  experimental poses and teaching notes.

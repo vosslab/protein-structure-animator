@@ -173,6 +173,29 @@ the contiguous PNG sequence starting at `frame_0000.png` to `delivery.encode_cha
 write a chaptered MP4. The replication combiner shows the whole handoff.
 [render.py](../../examples/replication/render.py)
 
+## Compare experimental poses
+
+Give one study its own builder. Select corresponding sites on a stable region in each pose and
+pass them in matched order to `landmarks.fit` as `moving_anchors` and `fixed_anchors`. Use
+`Registration.atoms` for the aligned mobile pose and record the transform and anchor RMSD.
+Keep each state's source label and the selections, colors and teaching cues in the builder.
+[build_motion_hemoglobin.py](../../builders/build_motion_hemoglobin.py)
+
+Frame the whole structure and the feature of interest in separate panels. Define the main and
+inset directions with `study.angles(toward, up)`. Each view keeps its own orientation, scale
+and crop across all poses. Place labels and guides using landmarks from the aligned coordinates.
+For emphasis during a fixed hold, add a native focus rule for the feature and a `wash` amount
+for the rest of the structure. The base and focus exposures share the camera and preserve native
+alpha, so the emphasis can change while the coordinates stay fixed.
+[study.py](../../protein_animator/study.py), [study_projection.py](../../protein_animator/study_projection.py)
+
+Use the opening question to direct attention to something students can check in the labeled
+poses. Supply `Study.interpolate` when the lesson needs an illustrative transition between
+matched endpoints. Leave the states as explicit cuts when a change of occupancy, chemistry or
+experimental context is the point. `study_delivery.render` handles the prediction, explanation,
+return to the opening frame and media. Follow the build and evidence links in the
+[motion study teaching guide](../../examples/molecular_motions/README.md).
+
 ## Build and check the clip
 
 Run from the checkout root in Bash. Download the inputs using the

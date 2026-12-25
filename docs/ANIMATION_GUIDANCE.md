@@ -12,6 +12,14 @@ The classroom downloader reads [inputs.txt](../examples/showcase/inputs.txt). Th
 in [inputs.py](../protein_animator/inputs.py). See
 [CODE_ARCHITECTURE.md](CODE_ARCHITECTURE.md) for how builders call the library.
 
+For a conformational comparison, use the fixed overview and close-up in the
+[molecular motion studies](../examples/molecular_motions/README.md). Register the reviewed
+poses on a stable region, then frame each view across the whole study. Use a fixed inset
+camera chosen to show the feature named in the opening question. Identify when a hold or
+cut shows a deposited pose and when an interpolation illustrates a change. Keep visual
+emphasis tied to the teaching question and check that it leaves the pose and landmark
+positions unchanged. [Animation builder recipe](tools/ANIMATION_BUILDERS.md#compare-experimental-poses)
+
 For an illustrated process, see the [replication fork](../examples/replication_fork/README.md).
 It combines two native Rust SVG projections with drawn DNA. Identify which geometry comes
 from a deposit, what was drawn and which interactions the animation leaves out.

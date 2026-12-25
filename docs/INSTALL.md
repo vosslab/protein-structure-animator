@@ -54,14 +54,34 @@ The [replication series](../examples/replication/README.md) uses the same `illus
 Check that its help lists SVG output. The [SVG tools above](#svg-tools-for-capsid-labels)
 also render the replication drawings and labels for slides.
 
+### Fonts for molecular motion studies
+
+Use `rsvg-convert` for the studies' drawn backdrops. Install Fontconfig and make `fc-match`
+available to the builder. On macOS, `brew install librsvg fontconfig` provides both commands.
+Install [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next)
+for captions and labels, and [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic)
+as a fallback for symbols such as the superscript plus in Ca<sup>2+</sup>.
+Check the matches after installing the fonts.
+
+```bash
+rsvg-convert --version
+fc-match -f '%{family}\n' 'Atkinson Hyperlegible Next:style=Regular'
+fc-match -f '%{family}\n' 'Atkinson Hyperlegible Next:style=Bold'
+fc-match -f '%{family}\n' ':charset=207a'
+```
+
 ## Choose the input set
 
-Both downloaders fetch missing structures from RCSB and preserve local originals in
-`output/inputs/`. The commands serve different examples.
+The downloaders fetch missing structures from RCSB and preserve local originals in
+`output/inputs/`.
 
 - For the 21 gallery builders, seven bacterial replication chapters, type IB companion and
   optional capsid geometry illustration, run `bash examples/showcase/download_inputs.sh`.
   Continue to [USAGE.md](USAGE.md).
+- For the ten molecular motion studies, run `bash examples/molecular_motions/download_inputs.sh`.
+  The `motions` group fetches the 20 deposits in
+  [inputs.txt](../examples/molecular_motions/inputs.txt) and assembly 1 for oxyhemoglobin (2DN1).
+  Continue to [USAGE.md](USAGE.md#build-the-molecular-motion-studies).
 - For GroEL, ATP synthase, hexokinase or 3N0G, run `bash examples/download_inputs.sh`.
   The seven-file set includes assembly downloads used by the original examples. Its source URLs
   are in [inputs.py](../protein_animator/inputs.py).

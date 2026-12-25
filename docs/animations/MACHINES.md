@@ -1,6 +1,7 @@
 # Molecular machines
 
-[Animation highlights](../../README.md#animation-highlights) | [DNA replication](REPLICATION.md) | [Virus capsids](CAPSIDS.md) | [Molecular structures](STRUCTURES.md) | **Molecular machines**
+[Animation highlights](../../README.md#animation-highlights) | [DNA replication](REPLICATION.md) | [Virus capsids](CAPSIDS.md) |
+[Molecular structures](STRUCTURES.md) | **Molecular machines** | [Molecular motions](MOTIONS.md)
 
 ## What actually moves?
 

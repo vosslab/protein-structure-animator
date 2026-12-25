@@ -1,7 +1,7 @@
 # DNA replication
 
 [Animation highlights](../../README.md#animation-highlights) | **DNA replication** | [Virus capsids](CAPSIDS.md) |
-[Molecular structures](STRUCTURES.md) | [Molecular machines](MACHINES.md)
+[Molecular structures](STRUCTURES.md) | [Molecular machines](MACHINES.md) | [Molecular motions](MOTIONS.md)
 
 Follow a bacterial chromosome from the first opening at its origin to two separate daughter
 circles. Each loop zooms in on one job, from threading a strand into helicase to making and

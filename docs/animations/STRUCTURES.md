@@ -1,6 +1,7 @@
 # Molecular structures
 
-[Animation highlights](../../README.md#animation-highlights) | [DNA replication](REPLICATION.md) | [Virus capsids](CAPSIDS.md) | **Molecular structures** | [Molecular machines](MACHINES.md)
+[Animation highlights](../../README.md#animation-highlights) | [DNA replication](REPLICATION.md) | [Virus capsids](CAPSIDS.md) |
+**Molecular structures** | [Molecular machines](MACHINES.md) | [Molecular motions](MOTIONS.md)
 
 Follow a base pair, find a buried ligand, or count the chains in an assembly. These twelve
 classroom loops change the viewpoint, color, or opacity while keeping the selected atom coordinates

@@ -82,13 +82,14 @@ def render_frame(binary: pathlib.Path, source: pathlib.Path, scene: dict,
 
 
 #============================================
-def canvas_image(filename: pathlib.Path, bounds_path: pathlib.Path, alpha: bool) -> PIL.Image.Image:
+def canvas_image(filename: pathlib.Path, bounds_path: pathlib.Path, alpha: bool, *,
+	expected_size: int = CANVAS_SIZE) -> PIL.Image.Image:
 	"""Reinsert the native trimmed pixels at their original raster position."""
 	bounds = json.loads(bounds_path.read_text())
 	canvas = tuple(bounds['canvas'])
 	left, top = bounds['crop_origin']
 	with PIL.Image.open(filename) as image:
-		if canvas != (CANVAS_SIZE, CANVAS_SIZE) or left < 0 or top < 0:
+		if canvas != (expected_size, expected_size) or left < 0 or top < 0:
 			raise ValueError(f'Unexpected native canvas metadata: {bounds}')
 		if left + image.width > canvas[0] or top + image.height > canvas[1]:
 			raise ValueError(f'Native crop exceeds its canvas: {bounds}, {image.size}')

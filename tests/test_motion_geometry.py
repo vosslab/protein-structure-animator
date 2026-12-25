@@ -7,6 +7,7 @@ import numpy
 import pytest
 import scipy.spatial.transform
 
+import protein_animator.landmarks as landmarks
 import protein_animator.morph as morph
 import protein_animator.motion as motion
 import protein_animator.motion_sites as motion_sites
@@ -63,6 +64,33 @@ def test_prepare_registers_nonsymmetric_endpoints_with_proper_handedness() -> No
 	assert prepared.sites.keys == (keys[0], keys[1], keys[2], keys[4])
 	assert 'label sequence ID' in prepared.record['identity_convention']
 	assert numpy.allclose(prepared.coordinates(0), prepared.coordinates(1), rtol=0, atol=1e-12)
+
+
+def test_landmark_fit_uses_paired_anchors_for_alignment_and_rmsd() -> None:
+	"""A source row reorder preserves the fit evidence and the ligand's alignment."""
+	anchors = tuple(landmarks.Atom(
+		chain='A', label='A', number=row + 1, insert='', component='GLY', name='CA', element='C',
+		alt='', occupancy=1.0, position=row + 1, polymer=True, id=str(row + 1), row=row,
+	) for row in range(4))
+	ligand = landmarks.Atom(
+		chain='A', label='B', number=5, insert='', component='ATP', name='PA', element='P',
+		alt='', occupancy=1.0, position=None, polymer=False, id='5', row=4,
+	)
+	moving_xyz = numpy.array([[-2, 0, 0], [2, 0, 0], [0, -3, 0], [0, 3, 0], [1, 2, 4]])
+	rotation = numpy.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+	translation = numpy.array([7, -5, 11])
+	# Stretch the x-axis pair by one Angstrom per site without changing the fit's center or axes.
+	fixed_xyz = (moving_xyz[:4] * [1.5, 1, 1]) @ rotation + translation
+	mobile = landmarks.Atoms(pathlib.Path('mobile.cif'), 'mobile', (*anchors, ligand), moving_xyz, {}, ())
+	reference = landmarks.Atoms(pathlib.Path('reference.cif'), 'reference', anchors, fixed_xyz, {}, ())
+	fixed, moving = reference.take((2, 0, 3, 1)).match(mobile, lambda atom: atom.residue)
+
+	fit = landmarks.fit(mobile, moving_anchors=moving, fixed_anchors=fixed)
+
+	numpy.testing.assert_allclose(fit.rotation, rotation, rtol=0, atol=1e-12)
+	numpy.testing.assert_allclose(fit.translation, translation)
+	numpy.testing.assert_allclose(fit.atoms.point(lambda atom: atom == ligand), [9, -6, 15])
+	assert fit.rmsd == pytest.approx(numpy.sqrt(2 / 4))
 
 
 def test_path_preserves_exact_endpoints_and_does_not_span_a_missing_site() -> None:

@@ -571,3 +571,42 @@ comparison builder can find the per-structure sources.
 
 **Owner.** [capsids.py](../protein_animator/capsids.py), [encode_loop.py](../tools/encode_loop.py)
 and [index.html](../examples/showcase/index.html).
+
+### Register experimental motion poses
+
+**Decision.** Build ten local studies from original RCSB coordinates. Seven take leads from
+MolMovDB reports. Ribosome, nucleosome and proteasome use newer structural studies. Use
+`landmarks.fit` to register poses on ordered, paired anchors with a proper rigid transform.
+Share fixed overview and inset framing, annotation projection and visual emphasis across
+the studies. Keep the anatomy, selections, anchor pairs and measurements in each builder.
+
+**Why.** A common reference region and fixed cameras make structural differences easier to
+see. Each comparison needs a choice of anchor and landmarks specific to the teaching question.
+
+**Consequence.** Preserve deposited mmCIF files and record input hashes for each run.
+Hemoglobin, GroEL, Taq and adenylate kinase use illustrative endpoint interpolation. The
+other six cut between registered experimental poses. Document selections, omissions and
+the limits of the displayed motion beside the studies.
+
+**Owner.** [landmarks.py](../protein_animator/landmarks.py),
+[study_projection.py](../protein_animator/study_projection.py),
+[study_art.py](../protein_animator/study_art.py) and
+[STRUCTURES.md](../examples/molecular_motions/STRUCTURES.md).
+
+### Teach with motion comparisons
+
+**Decision.** Give each study an independently runnable builder and a 15-second loop
+that asks a question and reveals the labeled poses. Publish transparent loops and
+reduced-motion posters in a fifth animation gallery. Assemble a seekable 150-second reel
+that replaces each loop's return to the question with its final explanatory hold.
+
+**Why.** One study gives students time to predict and compare. The chaptered reel lets
+instructors seek to the question and keep the answer visible until the next chapter.
+
+**Consequence.** Use the common chapter order for building and preview capture. Keep the
+native uracil excision chemistry in a standalone SVG alongside the UDG analog poses and
+link to the human Top1 comparison for the backbone nick.
+
+**Owner.** [study_delivery.py](../protein_animator/study_delivery.py),
+[motion_catalog.py](../builders/motion_catalog.py), [render.py](../examples/molecular_motions/render.py)
+and [MOTIONS.md](animations/MOTIONS.md).

@@ -9,6 +9,7 @@ Choose other tools according to the representation and the motion you want to te
 | Combine drawn DNA with reviewed protein poses | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication series](../examples/replication/README.md) |
 | Teach type II backbone passage or type IB nick-and-swivel | [Rust SVG](tools/OXILLUSTRATE.md#vector-illustrations) | [Replication mechanisms](../examples/replication/README.md) |
 | Illustrate registered endpoint or authored hinge motion | [USAGE.md](USAGE.md#build-the-replication-series) | [Replication series](../examples/replication/README.md) |
+| Compare experimental conformations in a fixed overview and close-up | [Animation builder recipe](tools/ANIMATION_BUILDERS.md#compare-experimental-poses) | [Molecular motion studies](animations/MOTIONS.md) |
 | Find a documented conformational change and candidate PDB endpoints | [MOLMOVDB.md](tools/MOLMOVDB.md) | [Taq polymerase](tools/MOLMOVDB.md#taq-polymerase) |
 | Turn a structure, trace a sequence or reveal a buried group | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md) | [Molecular structures](animations/STRUCTURES.md) |
 | Compare symmetry axes and lattice classes across nine capsids | [OXILLUSTRATE.md](tools/OXILLUSTRATE.md#capsid-symmetry-tours) | [Virus capsid tours](animations/CAPSIDS.md) |
@@ -35,6 +36,9 @@ with a clip. Each example records its own scientific interpretation and limits.
 - [Replication series](../examples/replication/README.md) identifies seven bacterial lessons and
   the separate type IB companion. It links the structure record. Run the evidence checks in
   [ANIMATION_GUIDANCE.md](ANIMATION_GUIDANCE.md) after a fresh delivery build.
+- [Molecular motion verification](../examples/molecular_motions/VERIFICATION.md) records
+  checks of the ten studies and their chaptered reel. The
+  [structure record](../examples/molecular_motions/STRUCTURES.md) documents the selections and fits.
 - [examples/showcase/README.md](../examples/showcase/README.md#verification-on-2026-12-23)
   records selections, visibility, decoding, browser and Impress playback and sampled fresh renders
   for the original twelve clips.

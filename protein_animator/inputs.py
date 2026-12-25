@@ -19,7 +19,12 @@ import protein_animator.native as native
 #============================================
 def showcase_ids(root: pathlib.Path) -> list[str]:
 	"""Read the accession inventory for the classroom builders."""
-	inventory = root / 'examples/showcase/inputs.txt'
+	return _inventory_ids(root / 'examples/showcase/inputs.txt')
+
+
+#============================================
+def _inventory_ids(inventory: pathlib.Path) -> list[str]:
+	"""Read a list containing one unique four-character accession per line."""
 	codes = inventory.read_text().splitlines()
 	valid_codes = all(re.fullmatch(r'[0-9][A-Z0-9]{3}', code) for code in codes)
 	if not codes or not valid_codes or len(codes) != len(set(codes)):
@@ -148,21 +153,26 @@ def _download(target: pathlib.Path, code: str, url: str,
 #============================================
 def download(root: pathlib.Path, group: str) -> None:
 	"""Retrieve missing entries and validate the retained local files."""
-	if group == 'showcase':
-		files = [(code, f'{code}.cif', f'{code}.cif', False) for code in showcase_ids(root)]
+	files: list[tuple[str, str, str, str | None]]
+	if group in ('showcase', 'motions'):
+		codes = showcase_ids(root) if group == 'showcase' else _inventory_ids(
+			root / 'examples/molecular_motions/inputs.txt')
+		files = [(code, f'{code}.cif', f'{code}.cif', None) for code in codes]
+		if group == 'motions':
+			files.append(('2DN1', '2DN1-assembly1.cif', '2DN1-assembly1.cif', '2DN1.cif'))
 	elif group == 'examples':
 		assembly_codes = ('1OEL', '8DBU')
-		files = [(code, f'{code}.cif', f'{code.lower()}.cif', False)
+		files = [(code, f'{code}.cif', f'{code.lower()}.cif', None)
 			for code in ('3O80', '3O8M', '3N0G') + assembly_codes]
-		files += [(code, f'{code}-assembly1.cif', f'{code.lower()}_assembly1.cif', True)
+		files += [(code, f'{code}-assembly1.cif', f'{code.lower()}_assembly1.cif', f'{code.lower()}.cif')
 			for code in assembly_codes]
 	else:
 		raise ValueError(f'Unknown input group {group}')
 	target_directory = root / 'output/inputs'
 	target_directory.mkdir(parents=True, exist_ok=True)
-	for code, remote_name, local_name, assembly in files:
+	for code, remote_name, local_name, companion_name in files:
 		target = target_directory / local_name
-		companion = target_directory / f'{code.lower()}.cif' if assembly else None
+		companion = target_directory / companion_name if companion_name is not None else None
 		if target.exists():
 			_read_structure(target, code, companion)
 		else:
@@ -173,7 +183,7 @@ def download(root: pathlib.Path, group: str) -> None:
 #============================================
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__)
-	parser.add_argument('group', choices=('showcase', 'examples'))
+	parser.add_argument('group', choices=('showcase', 'examples', 'motions'))
 	args = parser.parse_args()
 	try:
 		download(native.ROOT, args.group)

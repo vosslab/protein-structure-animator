@@ -1,6 +1,7 @@
 # Icosahedral virus capsids
 
-[Animation highlights](../../README.md#animation-highlights) | [DNA replication](REPLICATION.md) | **Virus capsids** | [Molecular structures](STRUCTURES.md) | [Molecular machines](MACHINES.md)
+[Animation highlights](../../README.md#animation-highlights) | [DNA replication](REPLICATION.md) | **Virus capsids** |
+[Molecular structures](STRUCTURES.md) | [Molecular machines](MACHINES.md) | [Molecular motions](MOTIONS.md)
 
 Watch the camera orbit fixed coat models from the Protein Data Bank. Keep your eyes on the
 center of each shell as the camera pauses at a **fivefold vertex**, a **twofold edge midpoint**

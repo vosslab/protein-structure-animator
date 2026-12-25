@@ -1,12 +1,13 @@
 # Building teaching animations
 
 Browse the published previews for [DNA replication](animations/REPLICATION.md),
-[virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md)
-and [molecular machines](animations/MACHINES.md). To filter, pause or scrub the classroom
-clips, [build the local browser gallery](#compare-several-molecules).
+[molecular motion](animations/MOTIONS.md), [virus capsids](animations/CAPSIDS.md),
+[molecular structures](animations/STRUCTURES.md) and [molecular machines](animations/MACHINES.md).
+To filter, pause or scrub the showcase clips, [build the local browser gallery](#compare-several-molecules).
+For the chaptered reel, [build the ten motion studies](#build-the-molecular-motion-studies).
 
-Start with [INSTALL.md](INSTALL.md). Use Bash at the checkout root. Run
-`bash examples/showcase/download_inputs.sh` to fetch missing files into `output/inputs/`.
+Use Bash at the checkout root. Install the tools and download the inputs for the collection
+you want to build. [INSTALL.md](INSTALL.md)
 
 ## Render one animation
 
@@ -14,6 +15,7 @@ Run an individual animation script from [builders/](../builders/). Use
 [build_trypsin.py](../builders/build_trypsin.py) to look into a binding pocket.
 
 ```bash
+bash examples/showcase/download_inputs.sh
 source source_me.sh && python3 builders/build_trypsin.py --illustrate "$illustrate"
 ```
 
@@ -71,6 +73,22 @@ for its teaching focus.
 ```bash
 source source_me.sh && python3 builders/build_replication_closeups.py --illustrate "$illustrate"
 ```
+
+## Build the molecular motion studies
+
+With the [native renderer](INSTALL.md#native-rust-renderer) and
+[motion study fonts and SVG tools](INSTALL.md#fonts-for-molecular-motion-studies), build
+the ten 15-second studies and the silent 2-minute 30-second chaptered reel.
+
+```bash
+bash examples/molecular_motions/download_inputs.sh
+source source_me.sh && python3 -m examples.molecular_motions.render --illustrate "$illustrate"
+```
+
+Open `output/molecular_motions/motions.mp4` and pause on each opening question. Individual
+clips, transparent WebP loops and posters are in `output/molecular_motions/<slug>/`.
+For the chapter times, single-study commands and reel-only assembly, see the
+[motion study teaching guide](../examples/molecular_motions/README.md).
 
 ## Compare several molecules
 

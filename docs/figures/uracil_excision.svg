@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="608"
+     viewBox="0 0 1320 608" role="img"
+     aria-labelledby="udg-excision-title udg-excision-description">
+  <title id="udg-excision-title">How UDG removes uracil from DNA</title>
+  <desc id="udg-excision-description">
+    Three schematic views of native DNA. First, uracil pairs with adenine between the two
+    DNA strands. Second, the uracil sits in the gold active-site pocket of uracil-DNA
+    glycosylase, still connected by its N1 to the deoxyribose C1 prime. Third, hydrolysis
+    breaks this N-glycosidic bond. Detached uracil remains in the pocket, while the
+    deoxyribose gains a hydroxyl and stays connected to both neighboring phosphates.
+    Both DNA strands remain continuous. Pentagons show sugars, circles show phosphates,
+    and dotted lines between bases show base pairing.
+  </desc>
+  <metadata>
+    Native-DNA schematic, not to scale. Parikh et al. (2000), doi:10.1073/pnas.97.10.5083.
+    The 1EMH trapped analog and the 1EMJ products have different starting chemistries.
+  </metadata>
+
+  <defs>
+    <style>
+      text { font-family: "Atkinson Hyperlegible Next", sans-serif; fill: #17353f; }
+      .state-heading { font-size: 32px; font-weight: 700; }
+      .annotation { font-size: 24px; }
+      .emphasis { font-weight: 700; }
+      .uracil-ink { fill: #7e1a50; }
+      .enzyme-ink { fill: #5a390c; }
+      .blue-ink { fill: #244e70; }
+      .teal-ink { fill: #155960; }
+      .leader { fill: none; stroke: #57717b; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .bases { font-size: 23px; font-weight: 700; text-anchor: middle; }
+      .target { stroke: #207178; fill: #d5f1ed; }
+      .complement { stroke: #375f84; fill: #e0edf9; }
+      .strand { fill: none; stroke-width: 5.5; stroke-linecap: round; }
+      .nucleotide { stroke-width: 2.8; stroke-linejoin: round; }
+      .pair { fill: none; stroke: #778d96; stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 2 5.5; }
+    </style>
+
+    <path id="udg-excision-sugar" d="M-17-14H17L23 7 0 22-23 7Z"/>
+    <circle id="udg-excision-phosphate" r="10.5"/>
+    <rect id="udg-excision-adjacent-base" x="-24" y="-13" width="48" height="26" rx="6"/>
+    <g id="udg-excision-uracil">
+      <path d="M0-26 22.5-13V13L0 26-22.5 13V-13Z"
+            fill="#f7cae0" stroke="#a12b67" stroke-width="3" stroke-linejoin="round"/>
+      <text x="0" y="8" class="bases uracil-ink">U</text>
+    </g>
+
+    <!-- These positions stay in register across all three drawings. -->
+    <g id="udg-excision-flanking-dna" class="nucleotide">
+      <path class="target strand" d="M5 332H121M259 332H375"/>
+      <path class="complement strand" d="M5 495H375"/>
+
+      <g class="target">
+        <use href="#udg-excision-phosphate" x="121" y="332"/>
+        <use href="#udg-excision-phosphate" x="259" y="332"/>
+        <use href="#udg-excision-sugar" x="52" y="340"/>
+        <use href="#udg-excision-sugar" x="328" y="340"/>
+        <path d="M52 362V378M328 362V378" fill="none"/>
+        <use href="#udg-excision-adjacent-base" x="52" y="391"/>
+        <use href="#udg-excision-adjacent-base" x="328" y="391"/>
+      </g>
+
+      <g class="complement">
+        <use href="#udg-excision-phosphate" x="121" y="495"/>
+        <use href="#udg-excision-phosphate" x="259" y="495"/>
+        <use href="#udg-excision-sugar" transform="translate(52 487) scale(1 -1)"/>
+        <use href="#udg-excision-sugar" transform="translate(190 487) scale(1 -1)"/>
+        <use href="#udg-excision-sugar" transform="translate(328 487) scale(1 -1)"/>
+        <path d="M52 465V456M190 465V456M328 465V456" fill="none"/>
+        <use href="#udg-excision-adjacent-base" x="52" y="443"/>
+        <use href="#udg-excision-adjacent-base" x="190" y="443"/>
+        <use href="#udg-excision-adjacent-base" x="328" y="443"/>
+      </g>
+
+      <path class="pair" d="M48 409V425M56 409V425M324 409V425M332 409V425"/>
+      <g class="bases">
+        <text x="52" y="399" class="teal-ink">T</text>
+        <text x="328" y="399" class="teal-ink">A</text>
+        <text x="52" y="451" class="blue-ink">A</text>
+        <text x="190" y="451" class="blue-ink">A</text>
+        <text x="328" y="451" class="blue-ink">T</text>
+      </g>
+    </g>
+    <g id="udg-excision-turned-sugar" class="target nucleotide">
+      <path d="M132 332C148 335 153 345 174 346M206 346C227 345 234 335 248 332"
+            class="target strand"/>
+      <use href="#udg-excision-sugar" transform="translate(190 332) scale(1 -1)"/>
+    </g>
+
+    <!-- The gold silhouette is a schematic pocket, independent of the crystal coordinates. -->
+    <g id="udg-excision-pocket">
+      <path d="M101 290C85 288 72 277 70 262C67 245 77 232 94 224
+               C110 216 117 198 141 194C169 189 184 203 209 202
+               C239 200 253 185 282 191C310 197 310 212 326 222
+               C344 233 355 247 352 263C349 281 329 288 311 285
+               C295 282 284 300 259 300C245 300 244 287 241 269
+               C237 243 216 228 190 228C165 228 146 245 145 269
+               C144 290 126 295 101 290Z"
+            fill="#f6d68e" stroke="#b17c30" stroke-width="2.8"/>
+      <path d="M88 251C99 229 118 233 132 215C146 199 170 207 184 212
+               M220 214C244 211 264 198 281 203C297 206 302 218 310 223"
+            fill="none" stroke="#fff0c9" stroke-width="4" stroke-linecap="round"/>
+      <text x="250" y="258" font-size="30" class="enzyme-ink emphasis">UDG</text>
+    </g>
+  </defs>
+
+  <rect width="1320" height="608" fill="#fff"/>
+  <g id="udg-excision-heading">
+    <text x="38" y="66" font-size="50" font-weight="700">How UDG removes uracil from DNA</text>
+    <text x="39" y="108" font-size="29" fill="#415e65">Native-DNA schematic of uracil-DNA glycosylase</text>
+    <path d="M39 129H1281" stroke="#d8e4e4" stroke-width="2"/>
+  </g>
+
+  <g id="udg-excision-paired" transform="translate(38)">
+    <text x="0" y="174" class="state-heading">Paired in DNA</text>
+    <use href="#udg-excision-flanking-dna"/>
+    <g class="target nucleotide">
+      <path class="target strand" d="M132 332H248"/>
+      <use href="#udg-excision-sugar" x="190" y="340"/>
+      <path d="M190 362V365" fill="none" stroke="#a12b67" stroke-width="5"/>
+    </g>
+    <g id="udg-excision-uracil-adenine">
+      <path class="pair" d="M183 414V426M197 414V426"/>
+      <use href="#udg-excision-uracil" x="190" y="390"/>
+    </g>
+    <g id="udg-excision-dna-key" class="annotation">
+      <text x="0" y="249">Deoxyribose</text>
+      <path class="leader" d="M52 258V319"/>
+      <text x="209" y="249">Phosphate</text>
+      <path class="leader" d="M259 258V316"/>
+      <path class="leader" d="M216 390H222"/>
+      <text x="226" y="398" class="uracil-ink emphasis">Uracil</text>
+      <path class="leader" d="M163 420H168L177 427"/>
+      <text x="159" y="427" text-anchor="end" class="blue-ink">Adenine</text>
+    </g>
+  </g>
+
+  <g id="udg-excision-flipped" transform="translate(469)">
+    <text x="0" y="174" class="state-heading">Flipped into UDG</text>
+    <use href="#udg-excision-pocket"/>
+    <use href="#udg-excision-flanking-dna"/>
+    <use href="#udg-excision-turned-sugar"/>
+    <use href="#udg-excision-uracil" x="190" y="251"/>
+    <g id="udg-excision-n-glycosidic-link">
+      <path d="M190 277V310" stroke="#9c2866" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="190" cy="277" r="4.5" fill="#fff" stroke="#9c2866" stroke-width="2.8"/>
+      <circle cx="190" cy="310" r="4.5" fill="#fff" stroke="#207178" stroke-width="2.8"/>
+      <text x="211" y="290" class="annotation uracil-ink emphasis">N1</text>
+      <text x="205" y="321" class="annotation teal-ink emphasis">C1&#8242;</text>
+      <path d="M154 288H176" class="leader"/>
+      <text x="145" y="287" class="annotation uracil-ink emphasis" text-anchor="end"
+            stroke="#fff" stroke-width="5" paint-order="stroke">N-glycosidic</text>
+      <text x="145" y="311" class="annotation uracil-ink emphasis" text-anchor="end">bond</text>
+    </g>
+  </g>
+
+  <g id="udg-excision-hydrolyzed" transform="translate(900)">
+    <text x="0" y="174" class="state-heading">After hydrolysis</text>
+    <use href="#udg-excision-pocket"/>
+    <use href="#udg-excision-flanking-dna"/>
+    <use href="#udg-excision-turned-sugar"/>
+    <use href="#udg-excision-uracil" x="190" y="251"/>
+
+    <g id="udg-excision-detached-base">
+      <text x="101" y="207" text-anchor="end" style="font-size:22px"
+            class="annotation uracil-ink emphasis">Detached</text>
+      <text x="91" y="230" text-anchor="end" style="font-size:22px"
+            class="annotation uracil-ink emphasis">uracil</text>
+      <path d="M99 225H119L163 247" class="leader"/>
+    </g>
+    <g id="udg-excision-abasic-sugar">
+      <path d="M190 310L199 292" fill="none" stroke="#207178" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="201" y="299" class="annotation teal-ink emphasis">OH</text>
+      <path class="leader" d="M210 353L227 379"/>
+      <text x="190" y="397" text-anchor="middle" class="annotation teal-ink emphasis">Abasic site</text>
+    </g>
+  </g>
+
+  <g id="udg-excision-progress" fill="none" stroke="#57717b" stroke-width="3.4"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M424 393H455M445 383L455 393 445 403"/>
+    <path d="M855 393H886M876 383L886 393 876 403"/>
+  </g>
+  <text x="870" y="366" text-anchor="middle" class="annotation">H&#8322;O</text>
+
+  <g id="udg-excision-backbone-takeaway">
+    <rect x="38" y="529" width="1244" height="49" rx="8" fill="#eaf5f3"/>
+    <text x="660" y="563" text-anchor="middle" font-size="29" class="teal-ink emphasis">
+      The abasic sugar still links both neighboring phosphates.
+    </text>
+  </g>
+</svg>

@@ -181,7 +181,7 @@ def render_views(binary: pathlib.Path, structure: structures.Structure, views: l
 
 
 #============================================
-def _gallery_scene(assembly: str | None) -> dict:
+def gallery_scene(assembly: str | None) -> dict:
 	"""Set the teaching gallery's fixed defaults for native raster scenes."""
 	return {
 		'width': native.CANVAS_SIZE, 'height': native.CANVAS_SIZE, 'dpi': 300,
@@ -203,7 +203,7 @@ def render_framed_views(binary: pathlib.Path, source: pathlib.Path, views: list[
 		raise ValueError(f'Input changed after preparation: {source}. Prepare the structure again.')
 	renderer_hash = native.sha256(binary)
 	delivery.invalidate_render(out)
-	scene = _gallery_scene(assembly)
+	scene = gallery_scene(assembly)
 	frames, scenes = out / 'frames', out / 'scenes'
 	frames.mkdir(parents=True, exist_ok=True)
 	scenes.mkdir(exist_ok=True)

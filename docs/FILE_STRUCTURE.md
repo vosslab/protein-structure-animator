@@ -4,7 +4,7 @@
 
 | Location | What lives here |
 | --- | --- |
-| [builders/](../builders/) | Runnable animation scripts and catalogs for classroom molecules and capsids |
+| [builders/](../builders/) | Runnable scripts and catalogs for classroom animations |
 | [protein_animator/](../protein_animator/) | Importable functions for structures, CA motion, cameras, rendering and delivery |
 | [examples/](../examples/) | Input manifests, galleries, teaching notes and specialized examples |
 | [tools/](../tools/) | Standalone utilities, including [encode_loop.py](../tools/encode_loop.py) |
@@ -34,6 +34,9 @@
   [examples/replication_origin/README.md](../examples/replication_origin/README.md) and
   [examples/replication_fork/README.md](../examples/replication_fork/README.md) retain their
   chapter notes.
+- [examples/molecular_motions/README.md](../examples/molecular_motions/README.md) holds the input manifest,
+  teaching guide, structure and verification records, and reel driver. Each study has a
+  `build_motion_<slug>.py` script in [builders/](../builders/).
 - [examples/groel_rotation/](../examples/groel_rotation/) contains the short and course
   rotations and their shared [oxillustrate.json](../examples/groel_rotation/oxillustrate.json).
   Gallery scene defaults live in [views.py](../protein_animator/views.py).
@@ -59,6 +62,8 @@ full local gallery.
 | `replication/replication.mp4` | Seven-chapter bacterial classroom film built from the recorded PNG frames |
 | `replication/protein_motion.mp4` | Optional 40-second, 20 fps reel of eight protein-only close-ups |
 | `replication/closeups/` | Reel frames, per-role union placements and native coordinate, settings and SVG handoffs |
+| `molecular_motions/motions.mp4` | Ten molecular motion studies in a chaptered classroom reel |
+| `molecular_motions/<slug>/` | One study's media, composited frames, native exposures and derived selections, crop metadata and receipt |
 | `showcase/<ID>/` | Frames, scenes and render records for ten selected structures and nine capsid tours |
 | `showcase/capsids/` | Numbered MP4, WebP and GIF loops with matching WebP posters for the individual tours |
 | `showcase/capsids.mp4` and `showcase/capsids_poster.webp` | Nine synchronized tours in a 3 x 3 comparison movie, with a still |
@@ -73,9 +78,12 @@ there. The ten selected structures in `showcase/<ID>/` include a generated `sele
 ## Documentation media
 
 [docs/animations/](animations/) holds the [DNA replication](animations/REPLICATION.md),
-[virus capsids](animations/CAPSIDS.md), [molecular structures](animations/STRUCTURES.md)
-and [molecular machines](animations/MACHINES.md) galleries, with preview loops and
-reduced-motion posters.
+[molecular motion](animations/MOTIONS.md), [virus capsids](animations/CAPSIDS.md),
+[molecular structures](animations/STRUCTURES.md) and [molecular machines](animations/MACHINES.md)
+galleries, with preview loops and reduced-motion posters.
+[capture_motion_studies.py](../devel/capture_motion_studies.py) refreshes the study pairs in
+`docs/animations/motions/` from local renders; [MOTIONS.md](animations/MOTIONS.md) documents
+the gallery.
 [docs/animations/capsids/](animations/capsids/) holds the numbered capsid pairs and
 `capsid_comparison_demo.webp` with `capsid_comparison_poster.webp`.
 [capture_readme_visuals.py](../devel/capture_readme_visuals.py) refreshes these assets
@@ -93,9 +101,11 @@ document both capture commands. The 3N0G stills live beside their
 - Start a new example in [builders/](../builders/) using the
   [animation builder recipes](tools/ANIMATION_BUILDERS.md). Keep shared functions
   in [protein_animator/](../protein_animator/).
-- Add the PDB ID to [inputs.txt](../examples/showcase/inputs.txt) and record
-  selections in [showcase/README.md](../examples/showcase/README.md) or
-  [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
+- Add reviewed PDB IDs to the example's input manifest. For the rotating views and symmetry
+  tours, use [showcase/inputs.txt](../examples/showcase/inputs.txt) and record selections in
+  [showcase/README.md](../examples/showcase/README.md) or [CAPSIDS.md](../examples/showcase/CAPSIDS.md).
+  For the motion studies, use [molecular_motions/inputs.txt](../examples/molecular_motions/inputs.txt)
+  and [molecular_motions/STRUCTURES.md](../examples/molecular_motions/STRUCTURES.md).
 - Keep one-time checks in `output/` or `tests/_temp/`. Use [PYTEST_STYLE.md](PYTEST_STYLE.md)
   to decide what belongs in [tests/](../tests/).
 

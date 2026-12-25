@@ -4,6 +4,18 @@
 
 ### Additions and New Features
 
+- Add ten runnable molecular motion studies from seven MolMovDB catalogue leads and three newer
+  structural studies. Register local RCSB deposits with shared landmark fitting, fixed overview
+  and inset cameras, and projected annotations. Record selections, measurements and input hashes.
+  Four studies illustrate an endpoint interpolation and six cut between experimental poses.
+  [STRUCTURES.md](../examples/molecular_motions/STRUCTURES.md)
+- Deliver 15-second prediction-and-answer loops with transparent WebP previews and reduced-motion
+  posters. Build a seekable 150-second MP4 that holds each final explanation in place of the
+  standalone loop's return to the question. Add the ten studies as a fifth gallery alongside
+  the existing 35 loops. [MOTIONS.md](animations/MOTIONS.md)
+- Illustrate native uracil excision in a standalone SVG and pair it with the Top1 backbone nick
+  lesson. The UDG study shows the deposited analog and product poses.
+  [uracil_excision.svg](figures/uracil_excision.svg)
 - Feature ten looping highlights in the [README](../README.md#animation-highlights), including
   bacterial gyrase at the fork alongside human Top1. Group 35 loops in the galleries for
   [DNA replication](animations/REPLICATION.md),
@@ -130,6 +142,11 @@
 
 ### Developer Tests and Notes
 
+- Cover registration with matched anchors in a different order from the source file. Check
+  the transformed full molecule and RMSD of the paired anchors.
+  [test_motion_geometry.py](../tests/test_motion_geometry.py)
+- Record molecular motion checks for coordinates, presentation, playback and reproduction.
+  [VERIFICATION.md](../examples/molecular_motions/VERIFICATION.md)
 - Cover a displaced assembly center and the Class I and III lattices that share T = 49.
   [test_capsid_shell.py](../tests/test_capsid_shell.py)
 - Check that scaled WebP and GIF loops retain motion and their respective transparency and white

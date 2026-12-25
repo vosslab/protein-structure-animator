@@ -8,6 +8,7 @@ can hide.
 [Virus capsids](docs/animations/CAPSIDS.md) &middot;
 [Molecular structures](docs/animations/STRUCTURES.md) &middot;
 [Molecular machines](docs/animations/MACHINES.md) &middot;
+[Molecular motions](docs/animations/MOTIONS.md) &middot;
 [Quick start](#quick-start)
 
 ## Animation highlights
@@ -185,6 +186,25 @@ Which part turns in the ATP synthase cutaway, and which parts shift as hexokinas
 The cutaway reveals the ATP synthase shaft. At some staged angles the rotor overlaps the frozen
 head. Hexokinase interpolates between two experimental structures around fixed, staged glucose.
 The intermediate shapes illustrate closure, and the five-second timing is a presentation choice.
+
+### Molecular motions
+
+**[Explore all ten motion studies](docs/animations/MOTIONS.md)** to see how molecules change shape,
+from a hemoglobin dimer turning to a ribosome shifting its grip on tRNA.
+
+As the gold dimer turns in hemoglobin, which pair of residues moves apart and which comes together?
+
+<a href="docs/animations/motions/hemoglobin_demo.webp">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/animations/motions/hemoglobin_poster.webp">
+    <img src="docs/animations/motions/hemoglobin_demo.webp" width="960"
+      alt="Hemoglobin's gold dimer turns against a teal reference. An inset shows Tyr42 and Asp99 moving apart as Asp94 and Asn102 come together.">
+  </picture>
+</a>
+
+The 15-second loop aligns two experimental structures on the teal dimer and illustrates the shift
+between them. The inset tracks two contacts across the interface between the dimers.
+[Hemoglobin structures and measurements](examples/molecular_motions/STRUCTURES.md#hemoglobin)
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
 <!-- screenshots:end -->
